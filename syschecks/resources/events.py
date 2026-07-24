@@ -8,3 +8,9 @@ class Events:
     def __init__(self, client) -> None:
         self._client = client
 
+
+
+class AsyncEvents:
+    def __init__(self, client) -> None:
+        self._client = client
+

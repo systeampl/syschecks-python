@@ -23,3 +23,17 @@ class ActionItems:
 
     def update_action_item(self, org_id: int, item_id: int, *, body: ActionItemUpdate) -> Any | HTTPValidationError | None:
         return _update_action_item.sync(client=self._client, org_id=org_id, item_id=item_id, body=body)
+
+
+class AsyncActionItems:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def get_action_items_summary(self, org_id: int) -> Any | HTTPValidationError | None:
+        return await _get_action_items_summary.asyncio(client=self._client, org_id=org_id)
+
+    async def list_action_items(self, org_id: int, *, status: str | Unset | None = UNSET, assignee_user_id: int | Unset | None = UNSET, priority: str | Unset | None = UNSET, postmortem_id: int | Unset | None = UNSET, page: int | Unset = 1, per_page: int | Unset = 50) -> Any | HTTPValidationError | None:
+        return await _list_action_items.asyncio(client=self._client, org_id=org_id, status=status, assignee_user_id=assignee_user_id, priority=priority, postmortem_id=postmortem_id, page=page, per_page=per_page)
+
+    async def update_action_item(self, org_id: int, item_id: int, *, body: ActionItemUpdate) -> Any | HTTPValidationError | None:
+        return await _update_action_item.asyncio(client=self._client, org_id=org_id, item_id=item_id, body=body)

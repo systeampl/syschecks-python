@@ -51,3 +51,35 @@ class ContactMethods:
 
     def verify_contact_method(self, method_id: int, *, body: VerifyRequest) -> ContactMethodVerifyResponse | HTTPValidationError | None:
         return _verify_contact_method.sync(client=self._client, method_id=method_id, body=body)
+
+
+class AsyncContactMethods:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def create_contact_method(self, *, body: ContactMethodCreate) -> ContactMethodResponse | HTTPValidationError | None:
+        return await _create_contact_method.asyncio(client=self._client, body=body)
+
+    async def delete_contact_method(self, method_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_contact_method.asyncio(client=self._client, method_id=method_id)
+
+    async def list_contact_methods(self) -> list[ContactMethodResponse] | None:
+        return await _list_contact_methods.asyncio(client=self._client)
+
+    async def list_notification_rules(self) -> list[NotificationRuleItem] | None:
+        return await _list_notification_rules.asyncio(client=self._client)
+
+    async def replace_notification_rules(self, *, body: NotificationRulesUpdate) -> HTTPValidationError | list[NotificationRuleItem] | None:
+        return await _replace_notification_rules.asyncio(client=self._client, body=body)
+
+    async def resend_verification(self, method_id: int) -> ContactMethodVerifyResponse | HTTPValidationError | None:
+        return await _resend_verification.asyncio(client=self._client, method_id=method_id)
+
+    async def test_contact_method(self, method_id: int) -> ContactMethodVerifyResponse | HTTPValidationError | None:
+        return await _test_contact_method.asyncio(client=self._client, method_id=method_id)
+
+    async def update_contact_method(self, method_id: int, *, body: ContactMethodUpdate) -> ContactMethodResponse | HTTPValidationError | None:
+        return await _update_contact_method.asyncio(client=self._client, method_id=method_id, body=body)
+
+    async def verify_contact_method(self, method_id: int, *, body: VerifyRequest) -> ContactMethodVerifyResponse | HTTPValidationError | None:
+        return await _verify_contact_method.asyncio(client=self._client, method_id=method_id, body=body)

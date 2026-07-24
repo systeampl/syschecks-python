@@ -94,3 +94,68 @@ class StatusPages:
 
     def verify_custom_domain(self, page_id: int) -> Any | HTTPValidationError | None:
         return _verify_custom_domain.sync(client=self._client, page_id=page_id)
+
+
+class AsyncStatusPages:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def confirm_subscription(self, slug: str, token: str) -> Any | HTTPValidationError | None:
+        return await _confirm_subscription.asyncio(client=self._client, slug=slug, token=token)
+
+    async def create_status_page(self, *, body: StatusPageCreate) -> HTTPValidationError | StatusPageResponse | None:
+        return await _create_status_page.asyncio(client=self._client, body=body)
+
+    async def delete_status_page(self, page_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_status_page.asyncio(client=self._client, page_id=page_id)
+
+    async def domain_check(self) -> syschecks._sdk.types.Response[typing.Any]:
+        return await _domain_check.asyncio_detailed(client=self._client)
+
+    async def download_public_report(self, slug: str, *, format_: str | Unset = 'csv', period: str | Unset = '30d') -> Any | HTTPValidationError | None:
+        return await _download_public_report.asyncio(client=self._client, slug=slug, format_=format_, period=period)
+
+    async def get_domain_status(self, page_id: int) -> Any | HTTPValidationError | None:
+        return await _get_domain_status.asyncio(client=self._client, page_id=page_id)
+
+    async def get_private_status_page(self, slug: str) -> Any | HTTPValidationError | None:
+        return await _get_private_status_page.asyncio(client=self._client, slug=slug)
+
+    async def get_public_daily_status(self, slug: str, *, days: int | Unset = 90) -> Any | HTTPValidationError | None:
+        return await _get_public_daily_status.asyncio(client=self._client, slug=slug, days=days)
+
+    async def get_public_incidents(self, slug: str, *, days: int | Unset = 30, day: str | Unset = UNSET) -> Any | HTTPValidationError | None:
+        return await _get_public_incidents.asyncio(client=self._client, slug=slug, days=days, day=day)
+
+    async def get_public_status_page(self, slug: str) -> Any | HTTPValidationError | None:
+        return await _get_public_status_page.asyncio(client=self._client, slug=slug)
+
+    async def get_public_uptime(self, slug: str) -> Any | HTTPValidationError | None:
+        return await _get_public_uptime.asyncio(client=self._client, slug=slug)
+
+    async def get_status_page(self, page_id: int) -> HTTPValidationError | StatusPageResponse | None:
+        return await _get_status_page.asyncio(client=self._client, page_id=page_id)
+
+    async def get_status_page_atom_feed(self, slug: str) -> Any | HTTPValidationError | None:
+        return await _get_status_page_atom_feed.asyncio(client=self._client, slug=slug)
+
+    async def get_status_page_by_domain(self, domain: str) -> Any | HTTPValidationError | None:
+        return await _get_status_page_by_domain.asyncio(client=self._client, domain=domain)
+
+    async def list_status_pages(self, *, organization_id: int | Unset | None = UNSET) -> HTTPValidationError | list[StatusPageResponse] | None:
+        return await _list_status_pages.asyncio(client=self._client, organization_id=organization_id)
+
+    async def list_verified_domains(self) -> syschecks._sdk.types.Response[typing.Any]:
+        return await _list_verified_domains.asyncio_detailed(client=self._client)
+
+    async def subscribe_to_status_page(self, slug: str, *, body: SubscribeRequest) -> Any | HTTPValidationError | None:
+        return await _subscribe_to_status_page.asyncio(client=self._client, slug=slug, body=body)
+
+    async def unsubscribe(self, slug: str, token: str) -> Any | HTTPValidationError | None:
+        return await _unsubscribe.asyncio(client=self._client, slug=slug, token=token)
+
+    async def update_status_page(self, page_id: int, *, body: StatusPageUpdate) -> HTTPValidationError | StatusPageResponse | None:
+        return await _update_status_page.asyncio(client=self._client, page_id=page_id, body=body)
+
+    async def verify_custom_domain(self, page_id: int) -> Any | HTTPValidationError | None:
+        return await _verify_custom_domain.asyncio(client=self._client, page_id=page_id)

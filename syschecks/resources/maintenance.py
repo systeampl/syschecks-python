@@ -41,3 +41,29 @@ class Maintenance:
 
     def update_maintenance_window(self, window_id: int, *, body: MaintenanceWindowUpdate) -> HTTPValidationError | MaintenanceWindowResponse | None:
         return _update_maintenance_window.sync(client=self._client, window_id=window_id, body=body)
+
+
+class AsyncMaintenance:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def check_maintenance_status(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _check_maintenance_status.asyncio(client=self._client, check_id=check_id)
+
+    async def create_maintenance_window(self, *, body: MaintenanceWindowCreate) -> HTTPValidationError | MaintenanceWindowResponse | None:
+        return await _create_maintenance_window.asyncio(client=self._client, body=body)
+
+    async def delete_maintenance_window(self, window_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_maintenance_window.asyncio(client=self._client, window_id=window_id)
+
+    async def get_maintenance_window(self, window_id: int) -> HTTPValidationError | MaintenanceWindowResponse | None:
+        return await _get_maintenance_window.asyncio(client=self._client, window_id=window_id)
+
+    async def list_active_maintenance_windows(self) -> list[MaintenanceWindowResponse] | None:
+        return await _list_active_maintenance_windows.asyncio(client=self._client)
+
+    async def list_maintenance_windows(self, *, active_only: bool | Unset = False, organization_id: int | Unset | None = UNSET) -> HTTPValidationError | list[MaintenanceWindowResponse] | None:
+        return await _list_maintenance_windows.asyncio(client=self._client, active_only=active_only, organization_id=organization_id)
+
+    async def update_maintenance_window(self, window_id: int, *, body: MaintenanceWindowUpdate) -> HTTPValidationError | MaintenanceWindowResponse | None:
+        return await _update_maintenance_window.asyncio(client=self._client, window_id=window_id, body=body)

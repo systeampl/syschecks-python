@@ -69,3 +69,50 @@ class Incidents:
 
     def unstar_timeline_event(self, org_id: int, incident_type: str, ref_id: int, activity_id: int) -> Any | HTTPValidationError | None:
         return _unstar_timeline_event.sync(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id, activity_id=activity_id)
+
+
+class AsyncIncidents:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def acknowledge_incident(self, check_id: int, log_id: int, *, body: BodyAcknowledgeIncidentApiChecksCheckIdIncidentsLogIdAckPost | Unset = UNSET) -> Any | HTTPValidationError | None:
+        return await _acknowledge_incident.asyncio(client=self._client, check_id=check_id, log_id=log_id, body=body)
+
+    async def acknowledge_incident_by_token(self, token: str) -> HTTPValidationError | str | None:
+        return await _acknowledge_incident_by_token.asyncio(client=self._client, token=token)
+
+    async def acknowledge_incident_page(self, token: str) -> HTTPValidationError | str | None:
+        return await _acknowledge_incident_page.asyncio(client=self._client, token=token)
+
+    async def add_incident_note(self, org_id: int, incident_type: str, ref_id: int, *, body: NoteCreate) -> Any | HTTPValidationError | None:
+        return await _add_incident_note.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id, body=body)
+
+    async def assign_incident_role(self, org_id: int, incident_type: str, ref_id: int, *, body: RoleAssignRequest) -> Any | HTTPValidationError | None:
+        return await _assign_incident_role.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id, body=body)
+
+    async def get_incident_acknowledgments(self, check_id: int, log_id: int) -> Any | HTTPValidationError | None:
+        return await _get_incident_acknowledgments.asyncio(client=self._client, check_id=check_id, log_id=log_id)
+
+    async def get_incident_notification_deliveries(self, org_id: int, incident_type: str, ref_id: int) -> Any | HTTPValidationError | None:
+        return await _get_incident_notification_deliveries.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id)
+
+    async def get_incident_timeline(self, org_id: int, incident_type: str, ref_id: int) -> Any | HTTPValidationError | None:
+        return await _get_incident_timeline.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id)
+
+    async def list_incident_notes(self, org_id: int, incident_type: str, ref_id: int) -> Any | HTTPValidationError | None:
+        return await _list_incident_notes.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id)
+
+    async def list_incident_roles(self, org_id: int, incident_type: str, ref_id: int) -> Any | HTTPValidationError | None:
+        return await _list_incident_roles.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id)
+
+    async def list_incidents(self, *, period: str | Unset = '30d', status: str | Unset | None = UNSET, acknowledged: str | Unset | None = UNSET, search: str | Unset | None = UNSET, sort_key: str | Unset | None = UNSET, sort_dir: str | Unset | None = 'desc', limit: int | Unset = 50, offset: int | Unset = 0, organization_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+        return await _list_incidents.asyncio(client=self._client, period=period, status=status, acknowledged=acknowledged, search=search, sort_key=sort_key, sort_dir=sort_dir, limit=limit, offset=offset, organization_id=organization_id)
+
+    async def star_timeline_event(self, org_id: int, incident_type: str, ref_id: int, activity_id: int) -> Any | HTTPValidationError | None:
+        return await _star_timeline_event.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id, activity_id=activity_id)
+
+    async def unassign_incident_role(self, org_id: int, incident_type: str, ref_id: int, assignment_id: int) -> Any | HTTPValidationError | None:
+        return await _unassign_incident_role.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id, assignment_id=assignment_id)
+
+    async def unstar_timeline_event(self, org_id: int, incident_type: str, ref_id: int, activity_id: int) -> Any | HTTPValidationError | None:
+        return await _unstar_timeline_event.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id, activity_id=activity_id)

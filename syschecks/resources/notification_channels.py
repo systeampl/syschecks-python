@@ -47,3 +47,32 @@ class NotificationChannels:
 
     def update_channel(self, channel_id: int, *, body: NotificationChannelUpdate) -> HTTPValidationError | NotificationChannelResponse | None:
         return _update_channel.sync(client=self._client, channel_id=channel_id, body=body)
+
+
+class AsyncNotificationChannels:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def create_channel(self, *, body: NotificationChannelCreate) -> HTTPValidationError | NotificationChannelResponse | None:
+        return await _create_channel.asyncio(client=self._client, body=body)
+
+    async def delete_channel(self, channel_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_channel.asyncio(client=self._client, channel_id=channel_id)
+
+    async def get_channel(self, channel_id: int) -> HTTPValidationError | NotificationChannelResponse | None:
+        return await _get_channel.asyncio(client=self._client, channel_id=channel_id)
+
+    async def list_channels(self, *, org_id: int | Unset | None = UNSET, include_personal: bool | Unset = True, include_org: bool | Unset = True) -> HTTPValidationError | list[NotificationChannelResponse] | None:
+        return await _list_channels.asyncio(client=self._client, org_id=org_id, include_personal=include_personal, include_org=include_org)
+
+    async def rotate_webhook_secret(self, channel_id: int) -> Any | HTTPValidationError | None:
+        return await _rotate_webhook_secret.asyncio(client=self._client, channel_id=channel_id)
+
+    async def test_channel(self, channel_id: int) -> ChannelTestResponse | HTTPValidationError | None:
+        return await _test_channel.asyncio(client=self._client, channel_id=channel_id)
+
+    async def test_smtp_connection(self, *, body: TestSmtpConnectionBody) -> ChannelTestResponse | HTTPValidationError | None:
+        return await _test_smtp_connection.asyncio(client=self._client, body=body)
+
+    async def update_channel(self, channel_id: int, *, body: NotificationChannelUpdate) -> HTTPValidationError | NotificationChannelResponse | None:
+        return await _update_channel.asyncio(client=self._client, channel_id=channel_id, body=body)

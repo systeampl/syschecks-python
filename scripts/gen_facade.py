@@ -96,7 +96,7 @@ def render_default(default, imports: set) -> str:
     return "UNSET"
 
 
-def build_method(op: str, fn, imports: set, call: str) -> str:
+def build_method(op: str, fn, imports: set, call: str, is_async: bool = False) -> str:
     sig = inspect.signature(fn)
     positional, kwonly, forward = [], [], []
     for pname, p in sig.parameters.items():
@@ -119,16 +119,15 @@ def build_method(op: str, fn, imports: set, call: str) -> str:
     params = ["self"] + positional + (["*"] + kwonly if kwonly else [])
     ret_hint = f" -> {ret}" if ret else ""
     call_args = ", ".join(["client=self._client"] + forward)
-    body_ret = f"        return _{op}.{call}({call_args})"
+    kw, await_ = ("async ", "await ") if is_async else ("", "")
     return (
-        f"    def {op}(" + ", ".join(params) + f"){ret_hint}:\n"
-        f"{body_ret}\n"
+        f"    {kw}def {op}(" + ", ".join(params) + f"){ret_hint}:\n"
+        f"        return {await_}_{op}.{call}({call_args})\n"
     )
 
 
 def gen_group(tag: str) -> tuple[str, str]:
-    """Return (class_name, source) for one resource group."""
-    grp_mod = importlib.import_module(f"syschecks._sdk.api.{tag}")
+    """Return (sync_class, async_class, source) for one resource group."""
     # endpoint modules = every .py file in the group dir (except __init__)
     op_names = sorted(
         f.stem
@@ -136,24 +135,32 @@ def gen_group(tag: str) -> tuple[str, str]:
         if f.stem != "__init__"
     )
     imports: set = set()
-    methods, op_imports = [], []
+    sync_methods, async_methods, op_imports = [], [], []
     for op in op_names:
         if op in SSE_SKIP:
             SKIPPED.append(f"{tag}.{op} (SSE stream)")
             continue
         mod = importlib.import_module(f"syschecks._sdk.api.{tag}.{op}")
         # Prefer the typed `sync`; fall back to `sync_detailed` (Response[Any])
-        # for endpoints whose backend route has no response_model yet.
-        fn, call = getattr(mod, "sync", None), "sync"
+        # for endpoints whose backend route has no response_model yet. The
+        # async variant mirrors whichever sync variant we picked.
+        fn, sync_call, async_call = getattr(mod, "sync", None), "sync", "asyncio"
         if fn is None:
-            fn, call = getattr(mod, "sync_detailed", None), "sync_detailed"
+            fn, sync_call, async_call = (
+                getattr(mod, "sync_detailed", None),
+                "sync_detailed",
+                "asyncio_detailed",
+            )
         if fn is None:
             SKIPPED.append(f"{tag}.{op} (no sync/sync_detailed)")
             continue
         op_imports.append(f"from .._sdk.api.{tag} import {op} as _{op}")
-        methods.append(build_method(op, fn, imports, call))
+        # signatures are identical across sync/async variants -> one sig source
+        sync_methods.append(build_method(op, fn, imports, sync_call, is_async=False))
+        async_methods.append(build_method(op, fn, imports, async_call, is_async=True))
 
     cls = pascal(tag)
+    acls = f"Async{cls}"
     import_lines = "\n".join(
         f"from {m} import {n}" for m, n in sorted(imports)
     )
@@ -163,13 +170,19 @@ def gen_group(tag: str) -> tuple[str, str]:
         + import_lines + ("\n" if import_lines else "")
         + "\n".join(op_imports) + "\n\n\n"
     )
-    body = (
+    sync_body = (
         f"class {cls}:\n"
         f"    def __init__(self, client) -> None:\n"
         f"        self._client = client\n\n"
-        + "\n".join(methods)
+        + "\n".join(sync_methods)
     )
-    return cls, header + body
+    async_body = (
+        f"class {acls}:\n"
+        f"    def __init__(self, client) -> None:\n"
+        f"        self._client = client\n\n"
+        + "\n".join(async_methods)
+    )
+    return cls, acls, header + sync_body + "\n\n" + async_body
 
 
 SKIP_GROUPS = {"__pycache__", "default"}  # default = API root only, not a resource
@@ -187,18 +200,21 @@ def main() -> None:
     resources_dir.mkdir(exist_ok=True)
     (resources_dir / "__init__.py").write_text("")
 
-    registry = []  # (tag, class_name)
+    registry = []  # (tag, sync_class, async_class)
     for tag in tags:
-        cls, src = gen_group(tag)
+        cls, acls, src = gen_group(tag)
         (resources_dir / f"{tag}.py").write_text(src)
-        registry.append((tag, cls))
+        registry.append((tag, cls, acls))
 
-    # client.py -- the fluent root
+    # client.py -- the fluent roots (sync + async)
     client_imports = "\n".join(
-        f"from .resources.{tag} import {cls}" for tag, cls in registry
+        f"from .resources.{tag} import {cls}, {acls}" for tag, cls, acls in registry
     )
-    attrs = "\n".join(
-        f"        self.{tag} = {cls}(self._client)" for tag, cls in registry
+    sync_attrs = "\n".join(
+        f"        self.{tag} = {cls}(self._client)" for tag, cls, _ in registry
+    )
+    async_attrs = "\n".join(
+        f"        self.{tag} = {acls}(self._client)" for tag, _, acls in registry
     )
     client_src = f'''"""Auto-generated. Do not edit by hand."""
 from __future__ import annotations
@@ -208,33 +224,108 @@ from ._sdk.client import AuthenticatedClient
 
 
 class SyschecksClient:
-    """Fluent client for the Syschecks API.
+    """Fluent, typed client for the Syschecks API.
 
     Example::
 
-        sc = SyschecksClient(base_url="https://api.syschecks.com", token="...")
+        sc = SyschecksClient(base_url="https://api.syschecks.com", token="sk_...")
         sc.checks.list_checks()
+
+    On an unexpected HTTP status the underlying call raises ``SyschecksError``.
+    Pass ``raise_on_unexpected_status=False`` to opt out, or ``timeout=`` /
+    ``httpx_args=`` to tune the transport.
     """
 
-    def __init__(self, *, base_url: str, token: str, **kwargs) -> None:
-        self._client = AuthenticatedClient(base_url=base_url, token=token, **kwargs)
-{attrs}
+    def __init__(
+        self,
+        *,
+        base_url: str,
+        token: str,
+        raise_on_unexpected_status: bool = True,
+        **kwargs,
+    ) -> None:
+        self._client = AuthenticatedClient(
+            base_url=base_url,
+            token=token,
+            raise_on_unexpected_status=raise_on_unexpected_status,
+            **kwargs,
+        )
+{sync_attrs}
+
+
+class AsyncSyschecksClient:
+    """Async counterpart of :class:`SyschecksClient` -- every method is awaitable.
+
+    Example::
+
+        async with AsyncSyschecksClient(base_url="...", token="sk_...") as sc:
+            await sc.checks.list_checks()
+    """
+
+    def __init__(
+        self,
+        *,
+        base_url: str,
+        token: str,
+        raise_on_unexpected_status: bool = True,
+        **kwargs,
+    ) -> None:
+        self._client = AuthenticatedClient(
+            base_url=base_url,
+            token=token,
+            raise_on_unexpected_status=raise_on_unexpected_status,
+            **kwargs,
+        )
+{async_attrs}
+
+    async def __aenter__(self) -> "AsyncSyschecksClient":
+        await self._client.__aenter__()
+        return self
+
+    async def __aexit__(self, *exc) -> None:
+        await self._client.__aexit__(*exc)
 '''
     (PKG / "client.py").write_text(client_src)
 
-    init_src = '''"""Syschecks Python SDK."""
-from .client import SyschecksClient
+    init_src = '''"""Syschecks -- official Python SDK for the Syschecks API."""
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _version
 
-__all__ = ["SyschecksClient"]
+from ._sdk.errors import UnexpectedStatus as SyschecksError
+from ._sdk.types import UNSET, Response, Unset
+from .client import AsyncSyschecksClient, SyschecksClient
+
+try:
+    __version__ = _version("syschecks")
+except PackageNotFoundError:  # pragma: no cover - source checkout
+    __version__ = "0.0.0"
+
+__all__ = [
+    "SyschecksClient",
+    "AsyncSyschecksClient",
+    "SyschecksError",
+    "Response",
+    "UNSET",
+    "Unset",
+    "__version__",
+]
 '''
     (PKG / "__init__.py").write_text(init_src)
+
+    # Clean public model surface: `from syschecks.models import CheckCreate`
+    # instead of reaching into the private `_sdk`.
+    models_src = '''"""Public request/response models for the Syschecks SDK."""
+from ._sdk.models import *  # noqa: F401,F403
+from ._sdk.models import __all__ as __all__  # re-export the model names
+'''
+    (PKG / "models.py").write_text(models_src)
 
     # PEP 561 marker so consumers' type checkers see our annotations.
     (PKG / "py.typed").write_text("")
 
-    print(f"facade: {len(registry)} resource groups")
-    for tag, cls in registry:
-        print(f"  {tag:24} -> sc.{tag} ({cls})")
+    print(f"facade: {len(registry)} resource groups (sync + async)")
+    for tag, cls, acls in registry:
+        print(f"  {tag:24} -> sc.{tag} ({cls} / {acls})")
     if SKIPPED:
         print(f"\nintentionally omitted ({len(SKIPPED)}):")
         for s in SKIPPED:

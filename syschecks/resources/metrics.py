@@ -32,3 +32,23 @@ class Metrics:
 
     def rotate_metrics_key(self, project_id: int, key_id: int) -> HTTPValidationError | MetricsKeyCreatedResponse | None:
         return _rotate_metrics_key.sync(client=self._client, project_id=project_id, key_id=key_id)
+
+
+class AsyncMetrics:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def create_metrics_key(self, project_id: int, *, body: MetricsKeyCreate) -> HTTPValidationError | MetricsKeyCreatedResponse | None:
+        return await _create_metrics_key.asyncio(client=self._client, project_id=project_id, body=body)
+
+    async def deactivate_metrics_key(self, project_id: int, key_id: int) -> Any | HTTPValidationError | None:
+        return await _deactivate_metrics_key.asyncio(client=self._client, project_id=project_id, key_id=key_id)
+
+    async def get_metrics_by_key(self, metrics_key: str, *, format_: str | Unset = 'prometheus') -> Any | HTTPValidationError | None:
+        return await _get_metrics_by_key.asyncio(client=self._client, metrics_key=metrics_key, format_=format_)
+
+    async def list_metrics_keys(self, project_id: int) -> HTTPValidationError | list[MetricsKeyResponse] | None:
+        return await _list_metrics_keys.asyncio(client=self._client, project_id=project_id)
+
+    async def rotate_metrics_key(self, project_id: int, key_id: int) -> HTTPValidationError | MetricsKeyCreatedResponse | None:
+        return await _rotate_metrics_key.asyncio(client=self._client, project_id=project_id, key_id=key_id)

@@ -1,7 +1,11 @@
 # syschecks — Python SDK
 
+[![PyPI version](https://img.shields.io/pypi/v/syschecks.svg)](https://pypi.org/project/syschecks/)
+[![Python versions](https://img.shields.io/pypi/pyversions/syschecks.svg)](https://pypi.org/project/syschecks/)
+[![License: MIT](https://img.shields.io/pypi/l/syschecks.svg)](https://github.com/systeampl/syschecks-python/blob/main/LICENSE)
+
 Official Python client for the [Syschecks](https://syschecks.com) API — monitoring,
-incidents, on-call, status pages, playbooks and more.
+incidents, on-call, status pages, playbooks and more. Fully typed, sync **and** async.
 
 ```bash
 pip install syschecks
@@ -15,7 +19,6 @@ from syschecks.models import CheckCreate
 
 sc = SyschecksClient(base_url="https://api.syschecks.com", token="sk_...")
 
-# fluent, typed, autocompleted — one client, resource namespaces
 checks = sc.checks.list_checks()
 check = sc.checks.create_new_check(body=CheckCreate(name="api-prod", ...))
 sc.incidents.list_incidents()
@@ -25,7 +28,32 @@ sc.playbooks.create_playbook(org_id=1, body=...)
 
 Every endpoint is a method on its resource namespace (`sc.<resource>.<operation>()`),
 mirroring Stripe / Anthropic-style SDKs. Path parameters are positional, request
-bodies and query filters are keyword arguments — all fully typed.
+bodies and query filters are keyword arguments — all fully typed with autocomplete.
+
+### Async
+
+```python
+from syschecks import AsyncSyschecksClient
+
+async with AsyncSyschecksClient(base_url="https://api.syschecks.com", token="sk_...") as sc:
+    checks = await sc.checks.list_checks()
+```
+
+### Errors
+
+Unexpected HTTP statuses raise `SyschecksError`:
+
+```python
+from syschecks import SyschecksError
+
+try:
+    sc.checks.get_check_details(check_id=999999)
+except SyschecksError as exc:
+    print(exc.status_code)
+```
+
+Pass `raise_on_unexpected_status=False` to opt out, or `timeout=` / `httpx_args=`
+to tune the underlying transport.
 
 ## Architecture
 
@@ -33,9 +61,10 @@ This SDK is **generated** from the curated OpenAPI spec (the source of truth):
 
 - `syschecks/_sdk/` — typed HTTP core + models, produced by
   [`openapi-python-client`](https://github.com/openapi-generators/openapi-python-client).
-- `syschecks/resources/` — the fluent facade (`Checks`, `Incidents`, …), generated
+- `syschecks/resources/` — the fluent facade (`Checks` / `AsyncChecks`, …), generated
   by `scripts/gen_facade.py`, each method delegating to the core with `client` injected.
-- `syschecks/client.py` — `SyschecksClient`, wiring the namespaces together.
+- `syschecks/client.py` — `SyschecksClient` / `AsyncSyschecksClient`, wiring the namespaces.
+- `syschecks/models.py` — the public request/response model surface.
 
 Nothing under `syschecks/` is hand-edited. Regenerate after a spec change:
 
@@ -44,13 +73,11 @@ Nothing under `syschecks/` is hand-edited. Regenerate after a spec change:
 ./scripts/generate.sh path/to/spec.json
 ```
 
-## Known gaps
+## Stability
 
-- **SSE streams** (`events.event_stream`, `sse_metrics`, `sse_stats`) are omitted —
-  streaming is out of scope for v1.
-- A handful of endpoints whose backend routes lack a `response_model` return a raw
-  `Response[Any]` (e.g. `cloud_status.list_cloud_statuses`, `checks.get_slo_summary`)
-  until the backend annotates them.
+`0.x` releases are alpha: the surface may change before `1.0`. Streaming (SSE)
+endpoints are not yet exposed, and a few endpoints return a raw `Response` until
+their schemas are finalized.
 
 ## Development
 

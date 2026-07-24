@@ -210,3 +210,146 @@ class Checks:
 
     def update_ssl_alerts(self, check_id: int, *, ssl_alert_enabled: bool, ssl_alert_days: str | Unset = '30,14,3', ssl_alert_channel_ids: str | Unset | None = UNSET) -> Any | HTTPValidationError | None:
         return _update_ssl_alerts.sync(client=self._client, check_id=check_id, ssl_alert_enabled=ssl_alert_enabled, ssl_alert_days=ssl_alert_days, ssl_alert_channel_ids=ssl_alert_channel_ids)
+
+
+class AsyncChecks:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def add_check_dependency(self, check_id: int, *, body: AddCheckDependencyBody) -> Any | HTTPValidationError | None:
+        return await _add_check_dependency.asyncio(client=self._client, check_id=check_id, body=body)
+
+    async def add_check_provider_dependency(self, check_id: int, *, body: BodyAddCheckProviderDependencyApiChecksCheckIdProviderDependenciesPost) -> Any | HTTPValidationError | None:
+        return await _add_check_provider_dependency.asyncio(client=self._client, check_id=check_id, body=body)
+
+    async def approve_dns_snapshot(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _approve_dns_snapshot.asyncio(client=self._client, check_id=check_id)
+
+    async def clone_check(self, check_id: int) -> CheckResponse | HTTPValidationError | None:
+        return await _clone_check.asyncio(client=self._client, check_id=check_id)
+
+    async def create_check_slo(self, check_id: int, *, body: SLOCreate) -> Any | HTTPValidationError | None:
+        return await _create_check_slo.asyncio(client=self._client, check_id=check_id, body=body)
+
+    async def create_new_check(self, *, body: CheckCreate) -> CheckResponse | HTTPValidationError | None:
+        return await _create_new_check.asyncio(client=self._client, body=body)
+
+    async def delete_check_provider_dependency(self, check_id: int, link_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_check_provider_dependency.asyncio(client=self._client, check_id=check_id, link_id=link_id)
+
+    async def delete_check_slo(self, check_id: int, slo_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_check_slo.asyncio(client=self._client, check_id=check_id, slo_id=slo_id)
+
+    async def export_check_incidents_csv(self, check_id: int, *, period: str | Unset = '90d') -> Any | HTTPValidationError | None:
+        return await _export_check_incidents_csv.asyncio(client=self._client, check_id=check_id, period=period)
+
+    async def export_check_logs_csv(self, check_id: int, *, limit: int | Unset = 500) -> Any | HTTPValidationError | None:
+        return await _export_check_logs_csv.asyncio(client=self._client, check_id=check_id, limit=limit)
+
+    async def get_check_channels(self, check_id: int) -> HTTPValidationError | list[NotificationChannelBrief] | None:
+        return await _get_check_channels.asyncio(client=self._client, check_id=check_id)
+
+    async def get_check_dependencies(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _get_check_dependencies.asyncio(client=self._client, check_id=check_id)
+
+    async def get_check_details(self, check_id: int) -> CheckResponse | HTTPValidationError | None:
+        return await _get_check_details.asyncio(client=self._client, check_id=check_id)
+
+    async def get_check_incident_detail(self, check_id: int, log_id: int) -> Any | HTTPValidationError | None:
+        return await _get_check_incident_detail.asyncio(client=self._client, check_id=check_id, log_id=log_id)
+
+    async def get_check_incidents(self, check_id: int, *, limit: int | Unset = 20, period: str | Unset = '90d') -> Any | HTTPValidationError | None:
+        return await _get_check_incidents.asyncio(client=self._client, check_id=check_id, limit=limit, period=period)
+
+    async def get_check_logs(self, check_id: int, *, limit: int | Unset = 100, offset: int | Unset = 0, period: str | Unset = '24h') -> CheckLogPaginatedResponse | HTTPValidationError | None:
+        return await _get_check_logs.asyncio(client=self._client, check_id=check_id, limit=limit, offset=offset, period=period)
+
+    async def get_check_pagespeed_history(self, check_id: int, *, days: int | Unset = 30) -> Any | HTTPValidationError | None:
+        return await _get_check_pagespeed_history.asyncio(client=self._client, check_id=check_id, days=days)
+
+    async def get_check_preferences(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _get_check_preferences.asyncio(client=self._client, check_id=check_id)
+
+    async def get_check_provider_dependencies(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _get_check_provider_dependencies.asyncio(client=self._client, check_id=check_id)
+
+    async def get_check_sla(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _get_check_sla.asyncio(client=self._client, check_id=check_id)
+
+    async def get_check_slo(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _get_check_slo.asyncio(client=self._client, check_id=check_id)
+
+    async def get_check_stats(self, check_id: int, *, period: str | Unset = '24h') -> Any | HTTPValidationError | None:
+        return await _get_check_stats.asyncio(client=self._client, check_id=check_id, period=period)
+
+    async def get_check_timeseries(self, check_id: int, *, period: str | Unset = '24h') -> Any | HTTPValidationError | None:
+        return await _get_check_timeseries.asyncio(client=self._client, check_id=check_id, period=period)
+
+    async def get_check_timeseries_range(self, check_id: int, *, start_time: datetime, end_time: datetime, max_points: int | Unset = 200) -> Any | HTTPValidationError | None:
+        return await _get_check_timeseries_range.asyncio(client=self._client, check_id=check_id, start_time=start_time, end_time=end_time, max_points=max_points)
+
+    async def get_dns_multi_record(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _get_dns_multi_record.asyncio(client=self._client, check_id=check_id)
+
+    async def get_dns_snapshot(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _get_dns_snapshot.asyncio(client=self._client, check_id=check_id)
+
+    async def get_geo_histogram(self, check_id: int, *, locations: str | Unset | None = UNSET, period: str | Unset = '24h') -> Any | HTTPValidationError | None:
+        return await _get_geo_histogram.asyncio(client=self._client, check_id=check_id, locations=locations, period=period)
+
+    async def get_oidc_realm_statuses(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _get_oidc_realm_statuses.asyncio(client=self._client, check_id=check_id)
+
+    async def get_slo_summary(self) -> syschecks._sdk.types.Response[typing.Any]:
+        return await _get_slo_summary.asyncio_detailed(client=self._client)
+
+    async def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> Any | HTTPValidationError | None:
+        return await _list_checks.asyncio(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, limit=limit, offset=offset)
+
+    async def refresh_check_slo(self, check_id: int, slo_id: int) -> Any | HTTPValidationError | None:
+        return await _refresh_check_slo.asyncio(client=self._client, check_id=check_id, slo_id=slo_id)
+
+    async def remove_check(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _remove_check.asyncio(client=self._client, check_id=check_id)
+
+    async def remove_check_dependency(self, check_id: int, dep_id: int) -> Any | HTTPValidationError | None:
+        return await _remove_check_dependency.asyncio(client=self._client, check_id=check_id, dep_id=dep_id)
+
+    async def resolve_check_incident(self, check_id: int, log_id: int) -> Any | HTTPValidationError | None:
+        return await _resolve_check_incident.asyncio(client=self._client, check_id=check_id, log_id=log_id)
+
+    async def rotate_check_uuid(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _rotate_check_uuid.asyncio(client=self._client, check_id=check_id)
+
+    async def run_check_now(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _run_check_now.asyncio(client=self._client, check_id=check_id)
+
+    async def send_test_alert(self, check_id: int, *, body: TestAlertRequest) -> Any | HTTPValidationError | None:
+        return await _send_test_alert.asyncio(client=self._client, check_id=check_id, body=body)
+
+    async def set_check_channels(self, check_id: int, *, body: CheckChannelAssignment) -> HTTPValidationError | list[NotificationChannelBrief] | None:
+        return await _set_check_channels.asyncio(client=self._client, check_id=check_id, body=body)
+
+    async def update_check(self, check_id: int, *, body: CheckUpdate) -> CheckResponse | HTTPValidationError | None:
+        return await _update_check.asyncio(client=self._client, check_id=check_id, body=body)
+
+    async def update_check_preferences(self, check_id: int, *, body: CheckPreferencesUpdate) -> Any | HTTPValidationError | None:
+        return await _update_check_preferences.asyncio(client=self._client, check_id=check_id, body=body)
+
+    async def update_check_provider_dependency(self, check_id: int, link_id: int, *, body: BodyUpdateCheckProviderDependencyApiChecksCheckIdProviderDependenciesLinkIdPut | Unset = UNSET) -> Any | HTTPValidationError | None:
+        return await _update_check_provider_dependency.asyncio(client=self._client, check_id=check_id, link_id=link_id, body=body)
+
+    async def update_check_slo(self, check_id: int, slo_id: int, *, body: SLOUpdate) -> Any | HTTPValidationError | None:
+        return await _update_check_slo.asyncio(client=self._client, check_id=check_id, slo_id=slo_id, body=body)
+
+    async def update_dns_hijack_alerts(self, check_id: int, *, body: DnsHijackAlertConfig) -> Any | HTTPValidationError | None:
+        return await _update_dns_hijack_alerts.asyncio(client=self._client, check_id=check_id, body=body)
+
+    async def update_dns_multi_record(self, check_id: int, *, body: DnsMultiRecordConfig) -> Any | HTTPValidationError | None:
+        return await _update_dns_multi_record.asyncio(client=self._client, check_id=check_id, body=body)
+
+    async def update_domain_alerts(self, check_id: int, *, domain_alert_enabled: bool, domain_alert_days: str | Unset = '30,14,7', domain_alert_channel_ids: str | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+        return await _update_domain_alerts.asyncio(client=self._client, check_id=check_id, domain_alert_enabled=domain_alert_enabled, domain_alert_days=domain_alert_days, domain_alert_channel_ids=domain_alert_channel_ids)
+
+    async def update_ssl_alerts(self, check_id: int, *, ssl_alert_enabled: bool, ssl_alert_days: str | Unset = '30,14,3', ssl_alert_channel_ids: str | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+        return await _update_ssl_alerts.asyncio(client=self._client, check_id=check_id, ssl_alert_enabled=ssl_alert_enabled, ssl_alert_days=ssl_alert_days, ssl_alert_channel_ids=ssl_alert_channel_ids)

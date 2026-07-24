@@ -63,3 +63,47 @@ class CloudStatus:
 
     def upsert_cloud_subscription(self, org_id: int, *, body: CloudSubscriptionUpsert) -> Any | HTTPValidationError | None:
         return _upsert_cloud_subscription.sync(client=self._client, org_id=org_id, body=body)
+
+
+class AsyncCloudStatus:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def create_custom_status_page(self, org_id: int, *, body: CustomStatusPageCreate) -> Any | HTTPValidationError | None:
+        return await _create_custom_status_page.asyncio(client=self._client, org_id=org_id, body=body)
+
+    async def delete_cloud_subscription(self, org_id: int, provider: str) -> Any | HTTPValidationError | None:
+        return await _delete_cloud_subscription.asyncio(client=self._client, org_id=org_id, provider=provider)
+
+    async def delete_custom_status_page(self, org_id: int, page_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_custom_status_page.asyncio(client=self._client, org_id=org_id, page_id=page_id)
+
+    async def get_check_cloud_context(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _get_check_cloud_context.asyncio(client=self._client, check_id=check_id)
+
+    async def get_cloud_correlation(self, org_id: int) -> Any | HTTPValidationError | None:
+        return await _get_cloud_correlation.asyncio(client=self._client, org_id=org_id)
+
+    async def get_cloud_status_detail(self, provider: str) -> Any | HTTPValidationError | None:
+        return await _get_cloud_status_detail.asyncio(client=self._client, provider=provider)
+
+    async def get_early_warnings(self) -> syschecks._sdk.types.Response[typing.Any]:
+        return await _get_early_warnings.asyncio_detailed(client=self._client)
+
+    async def list_cloud_statuses(self) -> syschecks._sdk.types.Response[typing.Any]:
+        return await _list_cloud_statuses.asyncio_detailed(client=self._client)
+
+    async def list_cloud_subscriptions(self, org_id: int) -> Any | HTTPValidationError | None:
+        return await _list_cloud_subscriptions.asyncio(client=self._client, org_id=org_id)
+
+    async def list_custom_status_pages(self, org_id: int) -> Any | HTTPValidationError | None:
+        return await _list_custom_status_pages.asyncio(client=self._client, org_id=org_id)
+
+    async def test_custom_status_page(self, org_id: int, page_id: int) -> Any | HTTPValidationError | None:
+        return await _test_custom_status_page.asyncio(client=self._client, org_id=org_id, page_id=page_id)
+
+    async def update_custom_status_page(self, org_id: int, page_id: int, *, body: CustomStatusPageUpdate) -> Any | HTTPValidationError | None:
+        return await _update_custom_status_page.asyncio(client=self._client, org_id=org_id, page_id=page_id, body=body)
+
+    async def upsert_cloud_subscription(self, org_id: int, *, body: CloudSubscriptionUpsert) -> Any | HTTPValidationError | None:
+        return await _upsert_cloud_subscription.asyncio(client=self._client, org_id=org_id, body=body)

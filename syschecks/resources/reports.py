@@ -54,3 +54,38 @@ class Reports:
 
     def update_scheduled_report(self, report_id: int, *, body: ScheduledReportUpdate) -> HTTPValidationError | ScheduledReportResponse | None:
         return _update_scheduled_report.sync(client=self._client, report_id=report_id, body=body)
+
+
+class AsyncReports:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def create_scheduled_report(self, *, body: ScheduledReportCreate) -> HTTPValidationError | ScheduledReportResponse | None:
+        return await _create_scheduled_report.asyncio(client=self._client, body=body)
+
+    async def delete_report(self, report_uuid: str) -> Any | HTTPValidationError | None:
+        return await _delete_report.asyncio(client=self._client, report_uuid=report_uuid)
+
+    async def delete_scheduled_report(self, report_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_scheduled_report.asyncio(client=self._client, report_id=report_id)
+
+    async def download_report(self, report_uuid: str) -> Any | HTTPValidationError | None:
+        return await _download_report.asyncio(client=self._client, report_uuid=report_uuid)
+
+    async def generate_report(self, *, body: ReportGenerateRequest) -> Any | HTTPValidationError | None:
+        return await _generate_report.asyncio(client=self._client, body=body)
+
+    async def get_report_status(self, report_uuid: str) -> HTTPValidationError | ReportStatusResponse | None:
+        return await _get_report_status.asyncio(client=self._client, report_uuid=report_uuid)
+
+    async def list_reports(self) -> list[ReportResponse] | None:
+        return await _list_reports.asyncio(client=self._client)
+
+    async def list_scheduled_reports(self) -> list[ScheduledReportResponse] | None:
+        return await _list_scheduled_reports.asyncio(client=self._client)
+
+    async def send_scheduled_report_now_endpoint(self, report_id: int) -> Any | HTTPValidationError | None:
+        return await _send_scheduled_report_now_endpoint.asyncio(client=self._client, report_id=report_id)
+
+    async def update_scheduled_report(self, report_id: int, *, body: ScheduledReportUpdate) -> HTTPValidationError | ScheduledReportResponse | None:
+        return await _update_scheduled_report.asyncio(client=self._client, report_id=report_id, body=body)

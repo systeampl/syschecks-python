@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
+the public surface may change before `1.0`.
+
+## [0.1.0a2] - 2026-07-24
+
+### Added
+- `AsyncSyschecksClient` — every resource method is awaitable; usable as an
+  async context manager.
+- Public model surface: `from syschecks.models import ...` (no more reaching
+  into the private `_sdk`).
+- `SyschecksError` and `raise_on_unexpected_status=True` by default — unexpected
+  HTTP statuses raise instead of returning `None`.
+- `syschecks.__version__`, resolved from installed package metadata.
+
+### Changed
+- README documents async usage, error handling and badges.
+
+## [0.1.0a1] - 2026-07-24
+
+### Added
+- Initial alpha: fluent, typed `SyschecksClient` generated from the curated
+  OpenAPI spec — 22 resource namespaces, 273 methods.
+- Reproducible generation pipeline (`scripts/generate.sh`).
+- Publishing via PyPI Trusted Publishing (OIDC).
+
+[0.1.0a2]: https://github.com/systeampl/syschecks-python/releases/tag/v0.1.0a2
+[0.1.0a1]: https://github.com/systeampl/syschecks-python/releases/tag/v0.1.0a1

@@ -22,3 +22,17 @@ class Profile:
 
     def update_profile(self, *, body: UserProfileUpdate) -> HTTPValidationError | UserResponse | None:
         return _update_profile.sync(client=self._client, body=body)
+
+
+class AsyncProfile:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def get_profile(self) -> UserResponse | None:
+        return await _get_profile.asyncio(client=self._client)
+
+    async def update_password(self, *, body: UserPasswordUpdate) -> HTTPValidationError | UserResponse | None:
+        return await _update_password.asyncio(client=self._client, body=body)
+
+    async def update_profile(self, *, body: UserProfileUpdate) -> HTTPValidationError | UserResponse | None:
+        return await _update_profile.asyncio(client=self._client, body=body)

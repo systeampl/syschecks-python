@@ -53,3 +53,38 @@ class Teams:
 
     def update_team_member_role(self, org_id: int, team_id: int, user_id: int, *, body: MemberRoleUpdate) -> Any | HTTPValidationError | None:
         return _update_team_member_role.sync(client=self._client, org_id=org_id, team_id=team_id, user_id=user_id, body=body)
+
+
+class AsyncTeams:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def add_team_member(self, org_id: int, team_id: int, *, body: MemberAdd) -> Any | HTTPValidationError | None:
+        return await _add_team_member.asyncio(client=self._client, org_id=org_id, team_id=team_id, body=body)
+
+    async def assign_team_resources(self, org_id: int, team_id: int, *, body: ResourceAssign) -> Any | HTTPValidationError | None:
+        return await _assign_team_resources.asyncio(client=self._client, org_id=org_id, team_id=team_id, body=body)
+
+    async def create_team(self, org_id: int, *, body: TeamCreate) -> Any | HTTPValidationError | None:
+        return await _create_team.asyncio(client=self._client, org_id=org_id, body=body)
+
+    async def delete_team(self, org_id: int, team_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_team.asyncio(client=self._client, org_id=org_id, team_id=team_id)
+
+    async def get_team(self, org_id: int, team_id: int) -> Any | HTTPValidationError | None:
+        return await _get_team.asyncio(client=self._client, org_id=org_id, team_id=team_id)
+
+    async def get_team_resources(self, org_id: int, team_id: int) -> Any | HTTPValidationError | None:
+        return await _get_team_resources.asyncio(client=self._client, org_id=org_id, team_id=team_id)
+
+    async def list_teams(self, org_id: int) -> Any | HTTPValidationError | None:
+        return await _list_teams.asyncio(client=self._client, org_id=org_id)
+
+    async def remove_team_member(self, org_id: int, team_id: int, user_id: int) -> Any | HTTPValidationError | None:
+        return await _remove_team_member.asyncio(client=self._client, org_id=org_id, team_id=team_id, user_id=user_id)
+
+    async def update_team(self, org_id: int, team_id: int, *, body: TeamUpdate) -> Any | HTTPValidationError | None:
+        return await _update_team.asyncio(client=self._client, org_id=org_id, team_id=team_id, body=body)
+
+    async def update_team_member_role(self, org_id: int, team_id: int, user_id: int, *, body: MemberRoleUpdate) -> Any | HTTPValidationError | None:
+        return await _update_team_member_role.asyncio(client=self._client, org_id=org_id, team_id=team_id, user_id=user_id, body=body)

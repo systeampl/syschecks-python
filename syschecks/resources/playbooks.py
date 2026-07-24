@@ -57,3 +57,41 @@ class Playbooks:
 
     def update_playbook(self, org_id: int, playbook_id: int, *, body: PlaybookUpdate) -> Any | HTTPValidationError | None:
         return _update_playbook.sync(client=self._client, org_id=org_id, playbook_id=playbook_id, body=body)
+
+
+class AsyncPlaybooks:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def cancel_execution(self, org_id: int, execution_id: int) -> Any | HTTPValidationError | None:
+        return await _cancel_execution.asyncio(client=self._client, org_id=org_id, execution_id=execution_id)
+
+    async def complete_manual_step(self, org_id: int, execution_id: int, step_order: int) -> Any | HTTPValidationError | None:
+        return await _complete_manual_step.asyncio(client=self._client, org_id=org_id, execution_id=execution_id, step_order=step_order)
+
+    async def create_playbook(self, org_id: int, *, body: PlaybookCreate) -> Any | HTTPValidationError | None:
+        return await _create_playbook.asyncio(client=self._client, org_id=org_id, body=body)
+
+    async def delete_playbook(self, org_id: int, playbook_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_playbook.asyncio(client=self._client, org_id=org_id, playbook_id=playbook_id)
+
+    async def duplicate_playbook(self, org_id: int, playbook_id: int) -> Any | HTTPValidationError | None:
+        return await _duplicate_playbook.asyncio(client=self._client, org_id=org_id, playbook_id=playbook_id)
+
+    async def execute_playbook(self, org_id: int, playbook_id: int, *, body: ManualExecuteRequest) -> Any | HTTPValidationError | None:
+        return await _execute_playbook.asyncio(client=self._client, org_id=org_id, playbook_id=playbook_id, body=body)
+
+    async def get_execution(self, org_id: int, execution_id: int) -> Any | HTTPValidationError | None:
+        return await _get_execution.asyncio(client=self._client, org_id=org_id, execution_id=execution_id)
+
+    async def get_playbook(self, org_id: int, playbook_id: int) -> Any | HTTPValidationError | None:
+        return await _get_playbook.asyncio(client=self._client, org_id=org_id, playbook_id=playbook_id)
+
+    async def list_executions(self, org_id: int, *, playbook_id: int | Unset | None = UNSET, status: str | Unset | None = UNSET, incident_type: str | Unset | None = UNSET, incident_ref_id: int | Unset | None = UNSET, limit: int | Unset = 50, offset: int | Unset = 0) -> Any | HTTPValidationError | None:
+        return await _list_executions.asyncio(client=self._client, org_id=org_id, playbook_id=playbook_id, status=status, incident_type=incident_type, incident_ref_id=incident_ref_id, limit=limit, offset=offset)
+
+    async def list_playbooks(self, org_id: int, *, is_active: bool | Unset | None = UNSET, trigger_type: str | Unset | None = UNSET, service_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+        return await _list_playbooks.asyncio(client=self._client, org_id=org_id, is_active=is_active, trigger_type=trigger_type, service_id=service_id)
+
+    async def update_playbook(self, org_id: int, playbook_id: int, *, body: PlaybookUpdate) -> Any | HTTPValidationError | None:
+        return await _update_playbook.asyncio(client=self._client, org_id=org_id, playbook_id=playbook_id, body=body)

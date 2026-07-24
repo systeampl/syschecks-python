@@ -87,3 +87,62 @@ class WarRooms:
 
     def upload_attachment(self, org_id: int, room_id: int, *, body: BodyUploadAttachmentApiOrganizationsOrgIdWarRoomsRoomIdAttachmentsPost) -> Any | HTTPValidationError | None:
         return _upload_attachment.sync(client=self._client, org_id=org_id, room_id=room_id, body=body)
+
+
+class AsyncWarRooms:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def add_war_room_member(self, org_id: int, room_id: int, *, body: WarRoomMemberAdd) -> Any | HTTPValidationError | None:
+        return await _add_war_room_member.asyncio(client=self._client, org_id=org_id, room_id=room_id, body=body)
+
+    async def close_war_room(self, org_id: int, room_id: int) -> Any | HTTPValidationError | None:
+        return await _close_war_room.asyncio(client=self._client, org_id=org_id, room_id=room_id)
+
+    async def create_war_room(self, org_id: int, *, body: WarRoomCreate) -> Any | HTTPValidationError | None:
+        return await _create_war_room.asyncio(client=self._client, org_id=org_id, body=body)
+
+    async def delete_war_room(self, org_id: int, room_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_war_room.asyncio(client=self._client, org_id=org_id, room_id=room_id)
+
+    async def download_attachment(self, org_id: int, room_id: int, attachment_id: int) -> Any | HTTPValidationError | None:
+        return await _download_attachment.asyncio(client=self._client, org_id=org_id, room_id=room_id, attachment_id=attachment_id)
+
+    async def get_presence(self, org_id: int, room_id: int) -> Any | HTTPValidationError | None:
+        return await _get_presence.asyncio(client=self._client, org_id=org_id, room_id=room_id)
+
+    async def get_war_room(self, org_id: int, room_id: int) -> Any | HTTPValidationError | None:
+        return await _get_war_room.asyncio(client=self._client, org_id=org_id, room_id=room_id)
+
+    async def leave_presence(self, org_id: int, room_id: int) -> Any | HTTPValidationError | None:
+        return await _leave_presence.asyncio(client=self._client, org_id=org_id, room_id=room_id)
+
+    async def list_messages(self, org_id: int, room_id: int, *, limit: int | Unset = 50, before_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+        return await _list_messages.asyncio(client=self._client, org_id=org_id, room_id=room_id, limit=limit, before_id=before_id)
+
+    async def list_war_room_members(self, org_id: int, room_id: int) -> Any | HTTPValidationError | None:
+        return await _list_war_room_members.asyncio(client=self._client, org_id=org_id, room_id=room_id)
+
+    async def list_war_rooms(self, org_id: int, *, incident_type: str | Unset | None = UNSET, incident_ref_id: int | Unset | None = UNSET, active_only: bool | Unset = False) -> Any | HTTPValidationError | None:
+        return await _list_war_rooms.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, incident_ref_id=incident_ref_id, active_only=active_only)
+
+    async def ping_presence(self, org_id: int, room_id: int) -> Any | HTTPValidationError | None:
+        return await _ping_presence.asyncio(client=self._client, org_id=org_id, room_id=room_id)
+
+    async def post_message(self, org_id: int, room_id: int, *, body: PostMessageBody) -> Any | HTTPValidationError | None:
+        return await _post_message.asyncio(client=self._client, org_id=org_id, room_id=room_id, body=body)
+
+    async def remove_war_room_member(self, org_id: int, room_id: int, member_id: int) -> Any | HTTPValidationError | None:
+        return await _remove_war_room_member.asyncio(client=self._client, org_id=org_id, room_id=room_id, member_id=member_id)
+
+    async def test_warroom_bot(self, org_id: int) -> Any | HTTPValidationError | None:
+        return await _test_warroom_bot.asyncio(client=self._client, org_id=org_id)
+
+    async def unfurl_link(self, org_id: int, room_id: int, *, url_query: str) -> Any | HTTPValidationError | None:
+        return await _unfurl_link.asyncio(client=self._client, org_id=org_id, room_id=room_id, url_query=url_query)
+
+    async def update_war_room(self, org_id: int, room_id: int, *, body: WarRoomUpdate) -> Any | HTTPValidationError | None:
+        return await _update_war_room.asyncio(client=self._client, org_id=org_id, room_id=room_id, body=body)
+
+    async def upload_attachment(self, org_id: int, room_id: int, *, body: BodyUploadAttachmentApiOrganizationsOrgIdWarRoomsRoomIdAttachmentsPost) -> Any | HTTPValidationError | None:
+        return await _upload_attachment.asyncio(client=self._client, org_id=org_id, room_id=room_id, body=body)

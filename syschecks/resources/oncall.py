@@ -122,3 +122,86 @@ class Oncall:
 
     def update_schedule(self, org_id: int, schedule_id: int, *, body: ScheduleUpdate) -> Any | HTTPValidationError | None:
         return _update_schedule.sync(client=self._client, org_id=org_id, schedule_id=schedule_id, body=body)
+
+
+class AsyncOncall:
+    def __init__(self, client) -> None:
+        self._client = client
+
+    async def accept_cover_request(self, org_id: int, cr_id: int) -> Any | HTTPValidationError | None:
+        return await _accept_cover_request.asyncio(client=self._client, org_id=org_id, cr_id=cr_id)
+
+    async def create_cover_request(self, org_id: int, schedule_id: int, *, body: CoverRequestCreate) -> Any | HTTPValidationError | None:
+        return await _create_cover_request.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id, body=body)
+
+    async def create_layer(self, org_id: int, schedule_id: int, *, body: LayerCreate) -> Any | HTTPValidationError | None:
+        return await _create_layer.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id, body=body)
+
+    async def create_override(self, org_id: int, schedule_id: int, *, body: OverrideCreate) -> Any | HTTPValidationError | None:
+        return await _create_override.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id, body=body)
+
+    async def create_policy(self, org_id: int, *, body: EscalationPolicyCreate) -> Any | HTTPValidationError | None:
+        return await _create_policy.asyncio(client=self._client, org_id=org_id, body=body)
+
+    async def create_schedule(self, org_id: int, *, body: ScheduleCreate) -> Any | HTTPValidationError | None:
+        return await _create_schedule.asyncio(client=self._client, org_id=org_id, body=body)
+
+    async def decline_cover_request(self, org_id: int, cr_id: int) -> Any | HTTPValidationError | None:
+        return await _decline_cover_request.asyncio(client=self._client, org_id=org_id, cr_id=cr_id)
+
+    async def delete_layer(self, org_id: int, schedule_id: int, layer_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_layer.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id, layer_id=layer_id)
+
+    async def delete_override(self, org_id: int, override_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_override.asyncio(client=self._client, org_id=org_id, override_id=override_id)
+
+    async def delete_policy(self, org_id: int, policy_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_policy.asyncio(client=self._client, org_id=org_id, policy_id=policy_id)
+
+    async def delete_schedule(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
+        return await _delete_schedule.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id)
+
+    async def get_current_oncall(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
+        return await _get_current_oncall.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id)
+
+    async def get_oncall_handoff(self, org_id: int) -> Any | HTTPValidationError | None:
+        return await _get_oncall_handoff.asyncio(client=self._client, org_id=org_id)
+
+    async def get_oncall_health(self, org_id: int, *, period_days: int | Unset = 30, compare: bool | Unset = True) -> Any | HTTPValidationError | None:
+        return await _get_oncall_health.asyncio(client=self._client, org_id=org_id, period_days=period_days, compare=compare)
+
+    async def get_policy(self, org_id: int, policy_id: int) -> Any | HTTPValidationError | None:
+        return await _get_policy.asyncio(client=self._client, org_id=org_id, policy_id=policy_id)
+
+    async def get_schedule(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
+        return await _get_schedule.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id)
+
+    async def get_schedule_contacts(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
+        return await _get_schedule_contacts.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id)
+
+    async def get_schedule_quality(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
+        return await _get_schedule_quality.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id)
+
+    async def get_schedule_timeline(self, org_id: int, schedule_id: int, *, start: str | Unset | None = UNSET, end: str | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+        return await _get_schedule_timeline.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id, start=start, end=end)
+
+    async def list_cover_requests(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
+        return await _list_cover_requests.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id)
+
+    async def list_policies(self, org_id: int, *, team_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+        return await _list_policies.asyncio(client=self._client, org_id=org_id, team_id=team_id)
+
+    async def list_schedules(self, org_id: int, *, team_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+        return await _list_schedules.asyncio(client=self._client, org_id=org_id, team_id=team_id)
+
+    async def mark_unavailable(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
+        return await _mark_unavailable.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id)
+
+    async def update_layer(self, org_id: int, schedule_id: int, layer_id: int, *, body: LayerUpdate) -> Any | HTTPValidationError | None:
+        return await _update_layer.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id, layer_id=layer_id, body=body)
+
+    async def update_policy(self, org_id: int, policy_id: int, *, body: EscalationPolicyUpdate) -> Any | HTTPValidationError | None:
+        return await _update_policy.asyncio(client=self._client, org_id=org_id, policy_id=policy_id, body=body)
+
+    async def update_schedule(self, org_id: int, schedule_id: int, *, body: ScheduleUpdate) -> Any | HTTPValidationError | None:
+        return await _update_schedule.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id, body=body)
