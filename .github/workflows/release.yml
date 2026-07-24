@@ -1,0 +1,67 @@
+name: release
+
+# Cut a release by pushing a semver tag, e.g.:
+#   git tag v0.1.0a1 && git push origin v0.1.0a1
+#
+# Publishing uses PyPI Trusted Publishing (OIDC) — no API token/secret needed.
+# One-time PyPI setup (https://pypi.org/manage/account/publishing/):
+#   Add a "pending publisher" for project `syschecks`:
+#     Owner: systeampl | Repo: syschecks-python
+#     Workflow: release.yml | Environment: pypi
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # Stamp the tag into pyproject so the artifact version == the git tag.
+      - name: Stamp version from tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          sed -i "s/^version = \".*\"\$/version = \"${VERSION}\"/" pyproject.toml
+          grep -n '^version' pyproject.toml
+
+      - name: Build sdist + wheel
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+
+      # Install the freshly built wheel and run the structural smoke tests
+      # against it — never publish a wheel we haven't imported.
+      - name: Test the built wheel
+        run: |
+          python -m pip install "$(ls dist/*.whl)" pytest
+          python -m pytest tests/ -q
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write   # OIDC token for Trusted Publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
