@@ -1,9 +1,11 @@
 """Auto-generated resource facade. Do not edit by hand."""
 from __future__ import annotations
 
+from syschecks._sdk.models.cloud_provider_status_item import CloudProviderStatusItem
 from syschecks._sdk.models.cloud_subscription_upsert import CloudSubscriptionUpsert
 from syschecks._sdk.models.custom_status_page_create import CustomStatusPageCreate
 from syschecks._sdk.models.custom_status_page_update import CustomStatusPageUpdate
+from syschecks._sdk.models.early_warnings_response import EarlyWarningsResponse
 from syschecks._sdk.models.http_validation_error import HTTPValidationError
 from typing import Any
 from .._sdk.api.cloud_status import create_custom_status_page as _create_custom_status_page
@@ -43,11 +45,11 @@ class CloudStatus:
     def get_cloud_status_detail(self, provider: str) -> Any | HTTPValidationError | None:
         return _get_cloud_status_detail.sync(client=self._client, provider=provider)
 
-    def get_early_warnings(self) -> syschecks._sdk.types.Response[typing.Any]:
-        return _get_early_warnings.sync_detailed(client=self._client)
+    def get_early_warnings(self) -> EarlyWarningsResponse | None:
+        return _get_early_warnings.sync(client=self._client)
 
-    def list_cloud_statuses(self) -> syschecks._sdk.types.Response[typing.Any]:
-        return _list_cloud_statuses.sync_detailed(client=self._client)
+    def list_cloud_statuses(self) -> list[CloudProviderStatusItem] | None:
+        return _list_cloud_statuses.sync(client=self._client)
 
     def list_cloud_subscriptions(self, org_id: int) -> Any | HTTPValidationError | None:
         return _list_cloud_subscriptions.sync(client=self._client, org_id=org_id)
@@ -87,11 +89,11 @@ class AsyncCloudStatus:
     async def get_cloud_status_detail(self, provider: str) -> Any | HTTPValidationError | None:
         return await _get_cloud_status_detail.asyncio(client=self._client, provider=provider)
 
-    async def get_early_warnings(self) -> syschecks._sdk.types.Response[typing.Any]:
-        return await _get_early_warnings.asyncio_detailed(client=self._client)
+    async def get_early_warnings(self) -> EarlyWarningsResponse | None:
+        return await _get_early_warnings.asyncio(client=self._client)
 
-    async def list_cloud_statuses(self) -> syschecks._sdk.types.Response[typing.Any]:
-        return await _list_cloud_statuses.asyncio_detailed(client=self._client)
+    async def list_cloud_statuses(self) -> list[CloudProviderStatusItem] | None:
+        return await _list_cloud_statuses.asyncio(client=self._client)
 
     async def list_cloud_subscriptions(self, org_id: int) -> Any | HTTPValidationError | None:
         return await _list_cloud_subscriptions.asyncio(client=self._client, org_id=org_id)

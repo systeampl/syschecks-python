@@ -76,6 +76,39 @@ def test_every_method_has_a_resolvable_signature():
     assert not broken, broken
 
 
+def test_sse_stream_parses_frames_and_skips_heartbeats():
+    from syschecks._streaming import stream_events
+
+    class _Resp:
+        def raise_for_status(self):
+            pass
+
+        def iter_lines(self):
+            return iter(['data: {"n": 1}', "", ": ping", "data: raw", ""])
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    class _Httpx:
+        def stream(self, *a, **k):
+            return _Resp()
+
+    class _Client:
+        def get_httpx_client(self):
+            return _Httpx()
+
+    assert list(stream_events(_Client())) == [{"n": 1}, "raw"]
+
+
+def test_events_resource_exposes_stream():
+    sc, asc = _client(), _async_client()
+    assert hasattr(sc.events, "event_stream")
+    assert hasattr(asc.events, "event_stream")
+
+
 def test_fluent_signatures_are_typed_not_varargs():
     sc = _client()
     sig = inspect.signature(sc.checks.create_new_check)

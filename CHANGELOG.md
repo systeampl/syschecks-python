@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
 the public surface may change before `1.0`.
 
+## [0.1.0a3] - 2026-07-25
+
+### Added
+- SSE streaming: `sc.events.event_stream()` (sync) and `await`-able async
+  iterator on `AsyncSyschecksClient`.
+- Real typed models for 5 endpoints that previously returned a raw `Response`
+  (`get_slo_summary`, `list_cloud_statuses`, `get_early_warnings`,
+  `list_lifecycle_events`, `get_lifecycle_catalogue`) — via backend `responses=`
+  schemas (documentation only, runtime output unchanged).
+
+### Removed
+- Internal endpoints that had leaked into the client surface: the
+  `/internal/` status-page routes and the internal SSE metrics/stats streams.
+
 ## [0.1.0a2] - 2026-07-24
 
 ### Added
@@ -26,5 +40,6 @@ the public surface may change before `1.0`.
 - Reproducible generation pipeline (`scripts/generate.sh`).
 - Publishing via PyPI Trusted Publishing (OIDC).
 
+[0.1.0a3]: https://github.com/systeampl/syschecks-python/releases/tag/v0.1.0a3
 [0.1.0a2]: https://github.com/systeampl/syschecks-python/releases/tag/v0.1.0a2
 [0.1.0a1]: https://github.com/systeampl/syschecks-python/releases/tag/v0.1.0a1

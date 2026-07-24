@@ -12,7 +12,6 @@ from typing import Any
 from .._sdk.api.status_pages import confirm_subscription as _confirm_subscription
 from .._sdk.api.status_pages import create_status_page as _create_status_page
 from .._sdk.api.status_pages import delete_status_page as _delete_status_page
-from .._sdk.api.status_pages import domain_check as _domain_check
 from .._sdk.api.status_pages import download_public_report as _download_public_report
 from .._sdk.api.status_pages import get_domain_status as _get_domain_status
 from .._sdk.api.status_pages import get_private_status_page as _get_private_status_page
@@ -24,7 +23,6 @@ from .._sdk.api.status_pages import get_status_page as _get_status_page
 from .._sdk.api.status_pages import get_status_page_atom_feed as _get_status_page_atom_feed
 from .._sdk.api.status_pages import get_status_page_by_domain as _get_status_page_by_domain
 from .._sdk.api.status_pages import list_status_pages as _list_status_pages
-from .._sdk.api.status_pages import list_verified_domains as _list_verified_domains
 from .._sdk.api.status_pages import subscribe_to_status_page as _subscribe_to_status_page
 from .._sdk.api.status_pages import unsubscribe as _unsubscribe
 from .._sdk.api.status_pages import update_status_page as _update_status_page
@@ -43,9 +41,6 @@ class StatusPages:
 
     def delete_status_page(self, page_id: int) -> Any | HTTPValidationError | None:
         return _delete_status_page.sync(client=self._client, page_id=page_id)
-
-    def domain_check(self) -> syschecks._sdk.types.Response[typing.Any]:
-        return _domain_check.sync_detailed(client=self._client)
 
     def download_public_report(self, slug: str, *, format_: str | Unset = 'csv', period: str | Unset = '30d') -> Any | HTTPValidationError | None:
         return _download_public_report.sync(client=self._client, slug=slug, format_=format_, period=period)
@@ -80,9 +75,6 @@ class StatusPages:
     def list_status_pages(self, *, organization_id: int | Unset | None = UNSET) -> HTTPValidationError | list[StatusPageResponse] | None:
         return _list_status_pages.sync(client=self._client, organization_id=organization_id)
 
-    def list_verified_domains(self) -> syschecks._sdk.types.Response[typing.Any]:
-        return _list_verified_domains.sync_detailed(client=self._client)
-
     def subscribe_to_status_page(self, slug: str, *, body: SubscribeRequest) -> Any | HTTPValidationError | None:
         return _subscribe_to_status_page.sync(client=self._client, slug=slug, body=body)
 
@@ -108,9 +100,6 @@ class AsyncStatusPages:
 
     async def delete_status_page(self, page_id: int) -> Any | HTTPValidationError | None:
         return await _delete_status_page.asyncio(client=self._client, page_id=page_id)
-
-    async def domain_check(self) -> syschecks._sdk.types.Response[typing.Any]:
-        return await _domain_check.asyncio_detailed(client=self._client)
 
     async def download_public_report(self, slug: str, *, format_: str | Unset = 'csv', period: str | Unset = '30d') -> Any | HTTPValidationError | None:
         return await _download_public_report.asyncio(client=self._client, slug=slug, format_=format_, period=period)
@@ -144,9 +133,6 @@ class AsyncStatusPages:
 
     async def list_status_pages(self, *, organization_id: int | Unset | None = UNSET) -> HTTPValidationError | list[StatusPageResponse] | None:
         return await _list_status_pages.asyncio(client=self._client, organization_id=organization_id)
-
-    async def list_verified_domains(self) -> syschecks._sdk.types.Response[typing.Any]:
-        return await _list_verified_domains.asyncio_detailed(client=self._client)
 
     async def subscribe_to_status_page(self, slug: str, *, body: SubscribeRequest) -> Any | HTTPValidationError | None:
         return await _subscribe_to_status_page.asyncio(client=self._client, slug=slug, body=body)

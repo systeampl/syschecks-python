@@ -37,7 +37,6 @@ from .._sdk.api.organizations import accept_invitation_by_token as _accept_invit
 from .._sdk.api.organizations import add_project_member as _add_project_member
 from .._sdk.api.organizations import bulk_add_project_members as _bulk_add_project_members
 from .._sdk.api.organizations import bulk_remove_project_members as _bulk_remove_project_members
-from .._sdk.api.organizations import check_has_paid_public_plans as _check_has_paid_public_plans
 from .._sdk.api.organizations import create_org_agent_registration_token as _create_org_agent_registration_token
 from .._sdk.api.organizations import create_organization as _create_organization
 from .._sdk.api.organizations import create_organization_project as _create_organization_project
@@ -94,9 +93,6 @@ class Organizations:
 
     def bulk_remove_project_members(self, org_id: int, project_id: int, *, body: BulkRemoveMembersRequest) -> Any | HTTPValidationError | None:
         return _bulk_remove_project_members.sync(client=self._client, org_id=org_id, project_id=project_id, body=body)
-
-    def check_has_paid_public_plans(self) -> syschecks._sdk.types.Response[typing.Any]:
-        return _check_has_paid_public_plans.sync_detailed(client=self._client)
 
     def create_org_agent_registration_token(self, org_id: int) -> Any | HTTPValidationError | None:
         return _create_org_agent_registration_token.sync(client=self._client, org_id=org_id)
@@ -225,9 +221,6 @@ class AsyncOrganizations:
 
     async def bulk_remove_project_members(self, org_id: int, project_id: int, *, body: BulkRemoveMembersRequest) -> Any | HTTPValidationError | None:
         return await _bulk_remove_project_members.asyncio(client=self._client, org_id=org_id, project_id=project_id, body=body)
-
-    async def check_has_paid_public_plans(self) -> syschecks._sdk.types.Response[typing.Any]:
-        return await _check_has_paid_public_plans.asyncio_detailed(client=self._client)
 
     async def create_org_agent_registration_token(self, org_id: int) -> Any | HTTPValidationError | None:
         return await _create_org_agent_registration_token.asyncio(client=self._client, org_id=org_id)

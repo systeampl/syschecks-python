@@ -28,6 +28,18 @@ PKG = ROOT / "syschecks"
 API = PKG / "_sdk" / "api"
 
 sys.path.insert(0, str(ROOT))
+
+# Chicken-and-egg: importing `syschecks._sdk` below runs `syschecks/__init__.py`,
+# which imports the PREVIOUS facade. If the spec changed (an endpoint dropped),
+# that stale facade references a now-missing `_sdk` module and import-crashes.
+# Neutralise any prior facade first so the fresh `_sdk` imports cleanly.
+import shutil  # noqa: E402
+
+shutil.rmtree(PKG / "resources", ignore_errors=True)
+for _f in ("client.py", "models.py"):
+    (PKG / _f).unlink(missing_ok=True)
+(PKG / "__init__.py").write_text("")
+
 from syschecks._sdk.types import Unset  # noqa: E402
 
 
@@ -138,7 +150,10 @@ def gen_group(tag: str) -> tuple[str, str]:
     sync_methods, async_methods, op_imports = [], [], []
     for op in op_names:
         if op in SSE_SKIP:
-            SKIPPED.append(f"{tag}.{op} (SSE stream)")
+            # event_stream is re-exposed below via the streaming helper, so it is
+            # not really omitted; only record genuinely-dropped SSE endpoints.
+            if not (tag == "events" and op == "event_stream"):
+                SKIPPED.append(f"{tag}.{op} (SSE stream)")
             continue
         mod = importlib.import_module(f"syschecks._sdk.api.{tag}.{op}")
         # Prefer the typed `sync`; fall back to `sync_detailed` (Response[Any])
@@ -159,6 +174,25 @@ def gen_group(tag: str) -> tuple[str, str]:
         sync_methods.append(build_method(op, fn, imports, sync_call, is_async=False))
         async_methods.append(build_method(op, fn, imports, async_call, is_async=True))
 
+    # Hand-written SSE streaming (the /api/events stream can't be a buffered
+    # request). Injected as a real method on the events resource.
+    stream_import = ""
+    if tag == "events":
+        stream_import = (
+            "from .._streaming import astream_events as _astream_events, "
+            "stream_events as _stream_events\n"
+        )
+        sync_methods.append(
+            "    def event_stream(self, *, timeout=None):\n"
+            '        """Stream events from /api/events as they arrive (SSE)."""\n'
+            "        return _stream_events(self._client, timeout=timeout)\n"
+        )
+        async_methods.append(
+            "    def event_stream(self, *, timeout=None):\n"
+            '        """Stream events from /api/events as they arrive (SSE)."""\n'
+            "        return _astream_events(self._client, timeout=timeout)\n"
+        )
+
     cls = pascal(tag)
     acls = f"Async{cls}"
     import_lines = "\n".join(
@@ -168,7 +202,8 @@ def gen_group(tag: str) -> tuple[str, str]:
         '"""Auto-generated resource facade. Do not edit by hand."""\n'
         "from __future__ import annotations\n\n"
         + import_lines + ("\n" if import_lines else "")
-        + "\n".join(op_imports) + "\n\n\n"
+        + "\n".join(op_imports) + "\n"
+        + stream_import + "\n\n"
     )
     sync_body = (
         f"class {cls}:\n"

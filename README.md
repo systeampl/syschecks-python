@@ -73,11 +73,21 @@ Nothing under `syschecks/` is hand-edited. Regenerate after a spec change:
 ./scripts/generate.sh path/to/spec.json
 ```
 
+### Streaming events
+
+The `/api/events` SSE stream is exposed as an iterator — sync and async:
+
+```python
+for event in sc.events.event_stream():
+    print(event)
+
+async for event in asc.events.event_stream():
+    print(event)
+```
+
 ## Stability
 
-`0.x` releases are alpha: the surface may change before `1.0`. Streaming (SSE)
-endpoints are not yet exposed, and a few endpoints return a raw `Response` until
-their schemas are finalized.
+`0.x` releases are alpha: the surface may change before `1.0`.
 
 ## Development
 
