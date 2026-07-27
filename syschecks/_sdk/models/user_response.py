@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 from typing_extensions import Self
 
 from ..models.user_role import UserRole
@@ -249,9 +248,9 @@ class UserResponse:
 
         is_active = d.pop("is_active")
 
-        created_at = isoparse(d.pop("created_at"))
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
-        updated_at = isoparse(d.pop("updated_at"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
 
         def _parse_role(data: object) -> None | Unset | UserRole:
             if data is None:
@@ -307,7 +306,7 @@ class UserResponse:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                suspended_at_type_0 = isoparse(data)
+                suspended_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return suspended_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -382,7 +381,7 @@ class UserResponse:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_login_at_type_0 = isoparse(data)
+                last_login_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_login_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -403,7 +402,7 @@ class UserResponse:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                mfa_enabled_at_type_0 = isoparse(data)
+                mfa_enabled_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return mfa_enabled_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

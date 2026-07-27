@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 from typing_extensions import Self
 
 from ..models.check_status import CheckStatus
@@ -168,7 +167,7 @@ class CheckLogResponse:
 
         status_new = CheckStatus(d.pop("status_new"))
 
-        timestamp = isoparse(d.pop("timestamp"))
+        timestamp = datetime.datetime.fromisoformat(d.pop("timestamp"))
 
         def _parse_note(data: object) -> None | str | Unset:
             if data is None:

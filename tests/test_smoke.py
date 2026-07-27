@@ -13,7 +13,7 @@ from syschecks import (
     Unset,
 )
 
-EXPECTED_NAMESPACES = 22
+EXPECTED_NAMESPACES = 23
 
 
 def _client():
@@ -50,7 +50,7 @@ def test_public_model_import_path():
 def test_sync_client_constructs_and_exposes_namespaces():
     sc = _client()
     ns = _namespaces(sc)
-    assert {"checks", "incidents", "oncall", "playbooks", "war_rooms"} <= set(ns)
+    assert {"checks", "incidents", "oncall", "playbooks", "war_rooms", "integration_keys"} <= set(ns)
     assert len(ns) == EXPECTED_NAMESPACES
     # errors raise by default -- not silently swallowed
     assert sc._client.raise_on_unexpected_status is True

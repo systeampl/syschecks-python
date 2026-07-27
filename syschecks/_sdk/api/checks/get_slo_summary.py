@@ -5,7 +5,6 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.slo_summary_response import SLOSummaryResponse
 from ...types import Response
 
 
@@ -21,11 +20,9 @@ def _get_kwargs() -> dict[str, Any]:
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> SLOSummaryResponse | None:
+) -> Any | None:
     if response.status_code == 200:
-        response_200 = SLOSummaryResponse.from_dict(response.json())
-
-        return response_200
+        return None
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -35,7 +32,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[SLOSummaryResponse]:
+) -> Response[Any]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -47,7 +44,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[SLOSummaryResponse]:
+) -> Response[Any]:
     """SLO summary for all user-accessible checks
 
      Returns brief SLO status for dashboard display. Only reads cached columns.
@@ -57,7 +54,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SLOSummaryResponse]
+        Response[Any]
     """
 
     kwargs = _get_kwargs()
@@ -69,31 +66,10 @@ def sync_detailed(
     return _build_response(client=client, response=response)
 
 
-def sync(
-    *,
-    client: AuthenticatedClient,
-) -> SLOSummaryResponse | None:
-    """SLO summary for all user-accessible checks
-
-     Returns brief SLO status for dashboard display. Only reads cached columns.
-
-    Raises:
-        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
-
-    Returns:
-        SLOSummaryResponse
-    """
-
-    return sync_detailed(
-        client=client,
-    ).parsed
-
-
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[SLOSummaryResponse]:
+) -> Response[Any]:
     """SLO summary for all user-accessible checks
 
      Returns brief SLO status for dashboard display. Only reads cached columns.
@@ -103,7 +79,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[SLOSummaryResponse]
+        Response[Any]
     """
 
     kwargs = _get_kwargs()
@@ -111,26 +87,3 @@ async def asyncio_detailed(
     response = await client.get_async_httpx_client().request(**kwargs)
 
     return _build_response(client=client, response=response)
-
-
-async def asyncio(
-    *,
-    client: AuthenticatedClient,
-) -> SLOSummaryResponse | None:
-    """SLO summary for all user-accessible checks
-
-     Returns brief SLO status for dashboard display. Only reads cached columns.
-
-    Raises:
-        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
-
-    Returns:
-        SLOSummaryResponse
-    """
-
-    return (
-        await asyncio_detailed(
-            client=client,
-        )
-    ).parsed

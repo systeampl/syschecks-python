@@ -6,7 +6,6 @@ from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 from typing_extensions import Self
 
 from ..models.project_role import ProjectRole
@@ -109,7 +108,7 @@ class ProjectMembershipResponse:
 
         role = ProjectRole(d.pop("role"))
 
-        added_at = isoparse(d.pop("added_at"))
+        added_at = datetime.datetime.fromisoformat(d.pop("added_at"))
 
         def _parse_user_email(data: object) -> None | str | Unset:
             if data is None:

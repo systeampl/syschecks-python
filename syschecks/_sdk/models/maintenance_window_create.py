@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 from typing_extensions import Self
 
 from ..types import UNSET, Unset
@@ -150,9 +149,9 @@ class MaintenanceWindowCreate:
         d = dict(src_dict)
         name = d.pop("name")
 
-        start_time = isoparse(d.pop("start_time"))
+        start_time = datetime.datetime.fromisoformat(d.pop("start_time"))
 
-        end_time = isoparse(d.pop("end_time"))
+        end_time = datetime.datetime.fromisoformat(d.pop("end_time"))
 
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:

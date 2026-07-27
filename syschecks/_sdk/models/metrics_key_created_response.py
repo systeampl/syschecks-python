@@ -6,7 +6,6 @@ from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 from typing_extensions import Self
 
 from ..types import UNSET, Unset
@@ -98,7 +97,7 @@ class MetricsKeyCreatedResponse:
 
         is_active = d.pop("is_active")
 
-        created_at = isoparse(d.pop("created_at"))
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
         key = d.pop("key")
 
@@ -110,7 +109,7 @@ class MetricsKeyCreatedResponse:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                expires_at_type_0 = isoparse(data)
+                expires_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return expires_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -127,7 +126,7 @@ class MetricsKeyCreatedResponse:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_used_at_type_0 = isoparse(data)
+                last_used_at_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_used_at_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

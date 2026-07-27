@@ -10,6 +10,7 @@ from .resources.contact_methods import ContactMethods, AsyncContactMethods
 from .resources.events import Events, AsyncEvents
 from .resources.incident_analytics import IncidentAnalytics, AsyncIncidentAnalytics
 from .resources.incidents import Incidents, AsyncIncidents
+from .resources.integration_keys import IntegrationKeys, AsyncIntegrationKeys
 from .resources.lifecycle import Lifecycle, AsyncLifecycle
 from .resources.maintenance import Maintenance, AsyncMaintenance
 from .resources.metrics import Metrics, AsyncMetrics
@@ -61,6 +62,7 @@ class SyschecksClient:
         self.events = Events(self._client)
         self.incident_analytics = IncidentAnalytics(self._client)
         self.incidents = Incidents(self._client)
+        self.integration_keys = IntegrationKeys(self._client)
         self.lifecycle = Lifecycle(self._client)
         self.maintenance = Maintenance(self._client)
         self.metrics = Metrics(self._client)
@@ -108,6 +110,7 @@ class AsyncSyschecksClient:
         self.events = AsyncEvents(self._client)
         self.incident_analytics = AsyncIncidentAnalytics(self._client)
         self.incidents = AsyncIncidents(self._client)
+        self.integration_keys = AsyncIntegrationKeys(self._client)
         self.lifecycle = AsyncLifecycle(self._client)
         self.maintenance = AsyncMaintenance(self._client)
         self.metrics = AsyncMetrics(self._client)

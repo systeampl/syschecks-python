@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 from typing_extensions import Self
 
 from ..models.auth_method import AuthMethod
@@ -1828,9 +1827,9 @@ class CheckResponse:
 
         status = CheckStatus(d.pop("status"))
 
-        created_at = isoparse(d.pop("created_at"))
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
-        updated_at = isoparse(d.pop("updated_at"))
+        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
 
         def _parse_pagespeed_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -2894,7 +2893,7 @@ class CheckResponse:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_ping_type_0 = isoparse(data)
+                last_ping_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_ping_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -2920,7 +2919,7 @@ class CheckResponse:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                last_start_type_0 = isoparse(data)
+                last_start_type_0 = datetime.datetime.fromisoformat(data)
 
                 return last_start_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -2955,7 +2954,7 @@ class CheckResponse:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                ssl_expiry_type_0 = isoparse(data)
+                ssl_expiry_type_0 = datetime.datetime.fromisoformat(data)
 
                 return ssl_expiry_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -3135,7 +3134,7 @@ class CheckResponse:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                domain_expiry_type_0 = isoparse(data)
+                domain_expiry_type_0 = datetime.datetime.fromisoformat(data)
 
                 return domain_expiry_type_0
             except (TypeError, ValueError, AttributeError, KeyError):

@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
 the public surface may change before `1.0`.
 
+## [0.1.0a4] - 2026-07-27
+
+### Added
+- `sc.integration_keys` — inbound integration key management (`create_integration_key`,
+  `list_integration_keys`, `revoke_integration_key`). This customer-managed resource
+  was previously excluded from the client spec by mistake; it is now covered, restoring
+  full parity with the Go SDK.
+
 ## [0.1.0a3] - 2026-07-25
 
 ### Added

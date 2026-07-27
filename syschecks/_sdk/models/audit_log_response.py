@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from dateutil.parser import isoparse
 from typing_extensions import Self
 
 from ..models.audit_action import AuditAction
@@ -160,7 +159,7 @@ class AuditLogResponse:
 
         action = AuditAction(d.pop("action"))
 
-        created_at = isoparse(d.pop("created_at"))
+        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
         def _parse_user_id(data: object) -> int | None | Unset:
             if data is None:

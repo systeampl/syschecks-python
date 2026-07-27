@@ -16,7 +16,6 @@ from syschecks._sdk.models.dns_multi_record_config import DnsMultiRecordConfig
 from syschecks._sdk.models.http_validation_error import HTTPValidationError
 from syschecks._sdk.models.notification_channel_brief import NotificationChannelBrief
 from syschecks._sdk.models.slo_create import SLOCreate
-from syschecks._sdk.models.slo_summary_response import SLOSummaryResponse
 from syschecks._sdk.models.slo_update import SLOUpdate
 from syschecks._sdk.models.test_alert_request import TestAlertRequest
 from syschecks._sdk.types import UNSET
@@ -158,8 +157,8 @@ class Checks:
     def get_oidc_realm_statuses(self, check_id: int) -> Any | HTTPValidationError | None:
         return _get_oidc_realm_statuses.sync(client=self._client, check_id=check_id)
 
-    def get_slo_summary(self) -> SLOSummaryResponse | None:
-        return _get_slo_summary.sync(client=self._client)
+    def get_slo_summary(self) -> syschecks._sdk.types.Response[typing.Any]:
+        return _get_slo_summary.sync_detailed(client=self._client)
 
     def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> Any | HTTPValidationError | None:
         return _list_checks.sync(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, limit=limit, offset=offset)
@@ -301,8 +300,8 @@ class AsyncChecks:
     async def get_oidc_realm_statuses(self, check_id: int) -> Any | HTTPValidationError | None:
         return await _get_oidc_realm_statuses.asyncio(client=self._client, check_id=check_id)
 
-    async def get_slo_summary(self) -> SLOSummaryResponse | None:
-        return await _get_slo_summary.asyncio(client=self._client)
+    async def get_slo_summary(self) -> syschecks._sdk.types.Response[typing.Any]:
+        return await _get_slo_summary.asyncio_detailed(client=self._client)
 
     async def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> Any | HTTPValidationError | None:
         return await _list_checks.asyncio(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, limit=limit, offset=offset)
