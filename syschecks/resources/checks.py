@@ -16,6 +16,9 @@ from syschecks._sdk.models.dns_multi_record_config import DnsMultiRecordConfig
 from syschecks._sdk.models.http_validation_error import HTTPValidationError
 from syschecks._sdk.models.notification_channel_brief import NotificationChannelBrief
 from syschecks._sdk.models.slo_create import SLOCreate
+from syschecks._sdk.models.slo_response import SLOResponse
+from syschecks._sdk.models.slo_status_response import SLOStatusResponse
+from syschecks._sdk.models.slo_summary_response import SLOSummaryResponse
 from syschecks._sdk.models.slo_update import SLOUpdate
 from syschecks._sdk.models.test_alert_request import TestAlertRequest
 from syschecks._sdk.types import UNSET
@@ -85,7 +88,7 @@ class Checks:
     def clone_check(self, check_id: int) -> CheckResponse | HTTPValidationError | None:
         return _clone_check.sync(client=self._client, check_id=check_id)
 
-    def create_check_slo(self, check_id: int, *, body: SLOCreate) -> Any | HTTPValidationError | None:
+    def create_check_slo(self, check_id: int, *, body: SLOCreate) -> HTTPValidationError | SLOResponse | None:
         return _create_check_slo.sync(client=self._client, check_id=check_id, body=body)
 
     def create_new_check(self, *, body: CheckCreate) -> CheckResponse | HTTPValidationError | None:
@@ -133,7 +136,7 @@ class Checks:
     def get_check_sla(self, check_id: int) -> Any | HTTPValidationError | None:
         return _get_check_sla.sync(client=self._client, check_id=check_id)
 
-    def get_check_slo(self, check_id: int) -> Any | HTTPValidationError | None:
+    def get_check_slo(self, check_id: int) -> HTTPValidationError | SLOStatusResponse | None:
         return _get_check_slo.sync(client=self._client, check_id=check_id)
 
     def get_check_stats(self, check_id: int, *, period: str | Unset = '24h') -> Any | HTTPValidationError | None:
@@ -157,13 +160,13 @@ class Checks:
     def get_oidc_realm_statuses(self, check_id: int) -> Any | HTTPValidationError | None:
         return _get_oidc_realm_statuses.sync(client=self._client, check_id=check_id)
 
-    def get_slo_summary(self) -> syschecks._sdk.types.Response[typing.Any]:
-        return _get_slo_summary.sync_detailed(client=self._client)
+    def get_slo_summary(self) -> SLOSummaryResponse | None:
+        return _get_slo_summary.sync(client=self._client)
 
     def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> Any | HTTPValidationError | None:
         return _list_checks.sync(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, limit=limit, offset=offset)
 
-    def refresh_check_slo(self, check_id: int, slo_id: int) -> Any | HTTPValidationError | None:
+    def refresh_check_slo(self, check_id: int, slo_id: int) -> HTTPValidationError | SLOStatusResponse | None:
         return _refresh_check_slo.sync(client=self._client, check_id=check_id, slo_id=slo_id)
 
     def remove_check(self, check_id: int) -> Any | HTTPValidationError | None:
@@ -196,7 +199,7 @@ class Checks:
     def update_check_provider_dependency(self, check_id: int, link_id: int, *, body: BodyUpdateCheckProviderDependencyApiChecksCheckIdProviderDependenciesLinkIdPut | Unset = UNSET) -> Any | HTTPValidationError | None:
         return _update_check_provider_dependency.sync(client=self._client, check_id=check_id, link_id=link_id, body=body)
 
-    def update_check_slo(self, check_id: int, slo_id: int, *, body: SLOUpdate) -> Any | HTTPValidationError | None:
+    def update_check_slo(self, check_id: int, slo_id: int, *, body: SLOUpdate) -> HTTPValidationError | SLOResponse | None:
         return _update_check_slo.sync(client=self._client, check_id=check_id, slo_id=slo_id, body=body)
 
     def update_dns_hijack_alerts(self, check_id: int, *, body: DnsHijackAlertConfig) -> Any | HTTPValidationError | None:
@@ -228,7 +231,7 @@ class AsyncChecks:
     async def clone_check(self, check_id: int) -> CheckResponse | HTTPValidationError | None:
         return await _clone_check.asyncio(client=self._client, check_id=check_id)
 
-    async def create_check_slo(self, check_id: int, *, body: SLOCreate) -> Any | HTTPValidationError | None:
+    async def create_check_slo(self, check_id: int, *, body: SLOCreate) -> HTTPValidationError | SLOResponse | None:
         return await _create_check_slo.asyncio(client=self._client, check_id=check_id, body=body)
 
     async def create_new_check(self, *, body: CheckCreate) -> CheckResponse | HTTPValidationError | None:
@@ -276,7 +279,7 @@ class AsyncChecks:
     async def get_check_sla(self, check_id: int) -> Any | HTTPValidationError | None:
         return await _get_check_sla.asyncio(client=self._client, check_id=check_id)
 
-    async def get_check_slo(self, check_id: int) -> Any | HTTPValidationError | None:
+    async def get_check_slo(self, check_id: int) -> HTTPValidationError | SLOStatusResponse | None:
         return await _get_check_slo.asyncio(client=self._client, check_id=check_id)
 
     async def get_check_stats(self, check_id: int, *, period: str | Unset = '24h') -> Any | HTTPValidationError | None:
@@ -300,13 +303,13 @@ class AsyncChecks:
     async def get_oidc_realm_statuses(self, check_id: int) -> Any | HTTPValidationError | None:
         return await _get_oidc_realm_statuses.asyncio(client=self._client, check_id=check_id)
 
-    async def get_slo_summary(self) -> syschecks._sdk.types.Response[typing.Any]:
-        return await _get_slo_summary.asyncio_detailed(client=self._client)
+    async def get_slo_summary(self) -> SLOSummaryResponse | None:
+        return await _get_slo_summary.asyncio(client=self._client)
 
     async def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> Any | HTTPValidationError | None:
         return await _list_checks.asyncio(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, limit=limit, offset=offset)
 
-    async def refresh_check_slo(self, check_id: int, slo_id: int) -> Any | HTTPValidationError | None:
+    async def refresh_check_slo(self, check_id: int, slo_id: int) -> HTTPValidationError | SLOStatusResponse | None:
         return await _refresh_check_slo.asyncio(client=self._client, check_id=check_id, slo_id=slo_id)
 
     async def remove_check(self, check_id: int) -> Any | HTTPValidationError | None:
@@ -339,7 +342,7 @@ class AsyncChecks:
     async def update_check_provider_dependency(self, check_id: int, link_id: int, *, body: BodyUpdateCheckProviderDependencyApiChecksCheckIdProviderDependenciesLinkIdPut | Unset = UNSET) -> Any | HTTPValidationError | None:
         return await _update_check_provider_dependency.asyncio(client=self._client, check_id=check_id, link_id=link_id, body=body)
 
-    async def update_check_slo(self, check_id: int, slo_id: int, *, body: SLOUpdate) -> Any | HTTPValidationError | None:
+    async def update_check_slo(self, check_id: int, slo_id: int, *, body: SLOUpdate) -> HTTPValidationError | SLOResponse | None:
         return await _update_check_slo.asyncio(client=self._client, check_id=check_id, slo_id=slo_id, body=body)
 
     async def update_dns_hijack_alerts(self, check_id: int, *, body: DnsHijackAlertConfig) -> Any | HTTPValidationError | None:

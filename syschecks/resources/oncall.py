@@ -3,10 +3,12 @@ from __future__ import annotations
 
 from syschecks._sdk.models.cover_request_create import CoverRequestCreate
 from syschecks._sdk.models.escalation_policy_create import EscalationPolicyCreate
+from syschecks._sdk.models.escalation_policy_response import EscalationPolicyResponse
 from syschecks._sdk.models.escalation_policy_update import EscalationPolicyUpdate
 from syschecks._sdk.models.http_validation_error import HTTPValidationError
 from syschecks._sdk.models.layer_create import LayerCreate
 from syschecks._sdk.models.layer_update import LayerUpdate
+from syschecks._sdk.models.oncall_schedule_response import OncallScheduleResponse
 from syschecks._sdk.models.override_create import OverrideCreate
 from syschecks._sdk.models.schedule_create import ScheduleCreate
 from syschecks._sdk.models.schedule_update import ScheduleUpdate
@@ -57,10 +59,10 @@ class Oncall:
     def create_override(self, org_id: int, schedule_id: int, *, body: OverrideCreate) -> Any | HTTPValidationError | None:
         return _create_override.sync(client=self._client, org_id=org_id, schedule_id=schedule_id, body=body)
 
-    def create_policy(self, org_id: int, *, body: EscalationPolicyCreate) -> Any | HTTPValidationError | None:
+    def create_policy(self, org_id: int, *, body: EscalationPolicyCreate) -> EscalationPolicyResponse | HTTPValidationError | None:
         return _create_policy.sync(client=self._client, org_id=org_id, body=body)
 
-    def create_schedule(self, org_id: int, *, body: ScheduleCreate) -> Any | HTTPValidationError | None:
+    def create_schedule(self, org_id: int, *, body: ScheduleCreate) -> HTTPValidationError | OncallScheduleResponse | None:
         return _create_schedule.sync(client=self._client, org_id=org_id, body=body)
 
     def decline_cover_request(self, org_id: int, cr_id: int) -> Any | HTTPValidationError | None:
@@ -87,10 +89,10 @@ class Oncall:
     def get_oncall_health(self, org_id: int, *, period_days: int | Unset = 30, compare: bool | Unset = True) -> Any | HTTPValidationError | None:
         return _get_oncall_health.sync(client=self._client, org_id=org_id, period_days=period_days, compare=compare)
 
-    def get_policy(self, org_id: int, policy_id: int) -> Any | HTTPValidationError | None:
+    def get_policy(self, org_id: int, policy_id: int) -> EscalationPolicyResponse | HTTPValidationError | None:
         return _get_policy.sync(client=self._client, org_id=org_id, policy_id=policy_id)
 
-    def get_schedule(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
+    def get_schedule(self, org_id: int, schedule_id: int) -> HTTPValidationError | OncallScheduleResponse | None:
         return _get_schedule.sync(client=self._client, org_id=org_id, schedule_id=schedule_id)
 
     def get_schedule_contacts(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
@@ -105,10 +107,10 @@ class Oncall:
     def list_cover_requests(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
         return _list_cover_requests.sync(client=self._client, org_id=org_id, schedule_id=schedule_id)
 
-    def list_policies(self, org_id: int, *, team_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+    def list_policies(self, org_id: int, *, team_id: int | Unset | None = UNSET) -> HTTPValidationError | list[EscalationPolicyResponse] | None:
         return _list_policies.sync(client=self._client, org_id=org_id, team_id=team_id)
 
-    def list_schedules(self, org_id: int, *, team_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+    def list_schedules(self, org_id: int, *, team_id: int | Unset | None = UNSET) -> HTTPValidationError | list[OncallScheduleResponse] | None:
         return _list_schedules.sync(client=self._client, org_id=org_id, team_id=team_id)
 
     def mark_unavailable(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
@@ -117,10 +119,10 @@ class Oncall:
     def update_layer(self, org_id: int, schedule_id: int, layer_id: int, *, body: LayerUpdate) -> Any | HTTPValidationError | None:
         return _update_layer.sync(client=self._client, org_id=org_id, schedule_id=schedule_id, layer_id=layer_id, body=body)
 
-    def update_policy(self, org_id: int, policy_id: int, *, body: EscalationPolicyUpdate) -> Any | HTTPValidationError | None:
+    def update_policy(self, org_id: int, policy_id: int, *, body: EscalationPolicyUpdate) -> EscalationPolicyResponse | HTTPValidationError | None:
         return _update_policy.sync(client=self._client, org_id=org_id, policy_id=policy_id, body=body)
 
-    def update_schedule(self, org_id: int, schedule_id: int, *, body: ScheduleUpdate) -> Any | HTTPValidationError | None:
+    def update_schedule(self, org_id: int, schedule_id: int, *, body: ScheduleUpdate) -> HTTPValidationError | OncallScheduleResponse | None:
         return _update_schedule.sync(client=self._client, org_id=org_id, schedule_id=schedule_id, body=body)
 
 
@@ -140,10 +142,10 @@ class AsyncOncall:
     async def create_override(self, org_id: int, schedule_id: int, *, body: OverrideCreate) -> Any | HTTPValidationError | None:
         return await _create_override.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id, body=body)
 
-    async def create_policy(self, org_id: int, *, body: EscalationPolicyCreate) -> Any | HTTPValidationError | None:
+    async def create_policy(self, org_id: int, *, body: EscalationPolicyCreate) -> EscalationPolicyResponse | HTTPValidationError | None:
         return await _create_policy.asyncio(client=self._client, org_id=org_id, body=body)
 
-    async def create_schedule(self, org_id: int, *, body: ScheduleCreate) -> Any | HTTPValidationError | None:
+    async def create_schedule(self, org_id: int, *, body: ScheduleCreate) -> HTTPValidationError | OncallScheduleResponse | None:
         return await _create_schedule.asyncio(client=self._client, org_id=org_id, body=body)
 
     async def decline_cover_request(self, org_id: int, cr_id: int) -> Any | HTTPValidationError | None:
@@ -170,10 +172,10 @@ class AsyncOncall:
     async def get_oncall_health(self, org_id: int, *, period_days: int | Unset = 30, compare: bool | Unset = True) -> Any | HTTPValidationError | None:
         return await _get_oncall_health.asyncio(client=self._client, org_id=org_id, period_days=period_days, compare=compare)
 
-    async def get_policy(self, org_id: int, policy_id: int) -> Any | HTTPValidationError | None:
+    async def get_policy(self, org_id: int, policy_id: int) -> EscalationPolicyResponse | HTTPValidationError | None:
         return await _get_policy.asyncio(client=self._client, org_id=org_id, policy_id=policy_id)
 
-    async def get_schedule(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
+    async def get_schedule(self, org_id: int, schedule_id: int) -> HTTPValidationError | OncallScheduleResponse | None:
         return await _get_schedule.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id)
 
     async def get_schedule_contacts(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
@@ -188,10 +190,10 @@ class AsyncOncall:
     async def list_cover_requests(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
         return await _list_cover_requests.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id)
 
-    async def list_policies(self, org_id: int, *, team_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+    async def list_policies(self, org_id: int, *, team_id: int | Unset | None = UNSET) -> HTTPValidationError | list[EscalationPolicyResponse] | None:
         return await _list_policies.asyncio(client=self._client, org_id=org_id, team_id=team_id)
 
-    async def list_schedules(self, org_id: int, *, team_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+    async def list_schedules(self, org_id: int, *, team_id: int | Unset | None = UNSET) -> HTTPValidationError | list[OncallScheduleResponse] | None:
         return await _list_schedules.asyncio(client=self._client, org_id=org_id, team_id=team_id)
 
     async def mark_unavailable(self, org_id: int, schedule_id: int) -> Any | HTTPValidationError | None:
@@ -200,8 +202,8 @@ class AsyncOncall:
     async def update_layer(self, org_id: int, schedule_id: int, layer_id: int, *, body: LayerUpdate) -> Any | HTTPValidationError | None:
         return await _update_layer.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id, layer_id=layer_id, body=body)
 
-    async def update_policy(self, org_id: int, policy_id: int, *, body: EscalationPolicyUpdate) -> Any | HTTPValidationError | None:
+    async def update_policy(self, org_id: int, policy_id: int, *, body: EscalationPolicyUpdate) -> EscalationPolicyResponse | HTTPValidationError | None:
         return await _update_policy.asyncio(client=self._client, org_id=org_id, policy_id=policy_id, body=body)
 
-    async def update_schedule(self, org_id: int, schedule_id: int, *, body: ScheduleUpdate) -> Any | HTTPValidationError | None:
+    async def update_schedule(self, org_id: int, schedule_id: int, *, body: ScheduleUpdate) -> HTTPValidationError | OncallScheduleResponse | None:
         return await _update_schedule.asyncio(client=self._client, org_id=org_id, schedule_id=schedule_id, body=body)

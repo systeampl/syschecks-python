@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
 the public surface may change before `1.0`.
 
+## [0.1.0a5] - 2026-07-27
+
+### Changed
+- Seven resources now return typed responses instead of a raw `Any`, after the
+  backend gained OpenAPI 200/201 schemas for them: teams, services, on-call
+  (escalation policies + schedules), playbooks, lifecycle watches and check SLOs.
+  E.g. `sc.teams.get_team(...)` → `TeamDetailResponse`. Regenerated core.
+
 ## [0.1.0a4] - 2026-07-27
 
 ### Added
