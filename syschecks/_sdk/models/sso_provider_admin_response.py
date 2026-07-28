@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -30,7 +29,7 @@ class SSOProviderAdminResponse:
         name (str):
         slug (str):
         is_enabled (bool):
-        created_at (datetime.datetime):
+        created_at (str):
         organization_id (int | None | Unset):
         client_id (None | str | Unset):
         authorize_url (None | str | Unset):
@@ -44,7 +43,7 @@ class SSOProviderAdminResponse:
         attribute_mapping (SSOProviderAdminResponseAttributeMapping | Unset):
         auto_create_users (bool | Unset):  Default: False.
         allowed_domains (list[str] | Unset):
-        updated_at (datetime.datetime | None | Unset):
+        updated_at (None | str | Unset):
     """
 
     id: int
@@ -52,7 +51,7 @@ class SSOProviderAdminResponse:
     name: str
     slug: str
     is_enabled: bool
-    created_at: datetime.datetime
+    created_at: str
     organization_id: int | None | Unset = UNSET
     client_id: None | str | Unset = UNSET
     authorize_url: None | str | Unset = UNSET
@@ -66,7 +65,7 @@ class SSOProviderAdminResponse:
     attribute_mapping: SSOProviderAdminResponseAttributeMapping | Unset = UNSET
     auto_create_users: bool | Unset = False
     allowed_domains: list[str] | Unset = UNSET
-    updated_at: datetime.datetime | None | Unset = UNSET
+    updated_at: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -80,7 +79,7 @@ class SSOProviderAdminResponse:
 
         is_enabled = self.is_enabled
 
-        created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
         organization_id: int | None | Unset
         if isinstance(self.organization_id, Unset):
@@ -151,8 +150,6 @@ class SSOProviderAdminResponse:
         updated_at: None | str | Unset
         if isinstance(self.updated_at, Unset):
             updated_at = UNSET
-        elif isinstance(self.updated_at, datetime.datetime):
-            updated_at = self.updated_at.isoformat()
         else:
             updated_at = self.updated_at
 
@@ -216,7 +213,7 @@ class SSOProviderAdminResponse:
 
         is_enabled = d.pop("is_enabled")
 
-        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+        created_at = d.pop("created_at")
 
         def _parse_organization_id(data: object) -> int | None | Unset:
             if data is None:
@@ -316,20 +313,12 @@ class SSOProviderAdminResponse:
 
         allowed_domains = cast(list[str], d.pop("allowed_domains", UNSET))
 
-        def _parse_updated_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_updated_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                updated_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return updated_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         updated_at = _parse_updated_at(d.pop("updated_at", UNSET))
 

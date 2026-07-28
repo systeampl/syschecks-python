@@ -1,4 +1,3 @@
-import datetime
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
@@ -14,18 +13,16 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     check_id: int,
     *,
-    start_time: datetime.datetime,
-    end_time: datetime.datetime,
+    start_time: str,
+    end_time: str,
     max_points: int | Unset = 200,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    json_start_time = start_time.isoformat()
-    params["start_time"] = json_start_time
+    params["start_time"] = start_time
 
-    json_end_time = end_time.isoformat()
-    params["end_time"] = json_end_time
+    params["end_time"] = end_time
 
     params["max_points"] = max_points
 
@@ -75,8 +72,8 @@ def sync_detailed(
     check_id: int,
     *,
     client: AuthenticatedClient,
-    start_time: datetime.datetime,
-    end_time: datetime.datetime,
+    start_time: str,
+    end_time: str,
     max_points: int | Unset = 200,
 ) -> Response[Any | HTTPValidationError]:
     """Get check time-series data for a specific time range
@@ -86,8 +83,8 @@ def sync_detailed(
 
     Args:
         check_id (int):
-        start_time (datetime.datetime):
-        end_time (datetime.datetime):
+        start_time (str):
+        end_time (str):
         max_points (int | Unset):  Default: 200.
 
     Raises:
@@ -116,8 +113,8 @@ def sync(
     check_id: int,
     *,
     client: AuthenticatedClient,
-    start_time: datetime.datetime,
-    end_time: datetime.datetime,
+    start_time: str,
+    end_time: str,
     max_points: int | Unset = 200,
 ) -> Any | HTTPValidationError | None:
     """Get check time-series data for a specific time range
@@ -127,8 +124,8 @@ def sync(
 
     Args:
         check_id (int):
-        start_time (datetime.datetime):
-        end_time (datetime.datetime):
+        start_time (str):
+        end_time (str):
         max_points (int | Unset):  Default: 200.
 
     Raises:
@@ -152,8 +149,8 @@ async def asyncio_detailed(
     check_id: int,
     *,
     client: AuthenticatedClient,
-    start_time: datetime.datetime,
-    end_time: datetime.datetime,
+    start_time: str,
+    end_time: str,
     max_points: int | Unset = 200,
 ) -> Response[Any | HTTPValidationError]:
     """Get check time-series data for a specific time range
@@ -163,8 +160,8 @@ async def asyncio_detailed(
 
     Args:
         check_id (int):
-        start_time (datetime.datetime):
-        end_time (datetime.datetime):
+        start_time (str):
+        end_time (str):
         max_points (int | Unset):  Default: 200.
 
     Raises:
@@ -191,8 +188,8 @@ async def asyncio(
     check_id: int,
     *,
     client: AuthenticatedClient,
-    start_time: datetime.datetime,
-    end_time: datetime.datetime,
+    start_time: str,
+    end_time: str,
     max_points: int | Unset = 200,
 ) -> Any | HTTPValidationError | None:
     """Get check time-series data for a specific time range
@@ -202,8 +199,8 @@ async def asyncio(
 
     Args:
         check_id (int):
-        start_time (datetime.datetime):
-        end_time (datetime.datetime):
+        start_time (str):
+        end_time (str):
         max_points (int | Unset):  Default: 200.
 
     Raises:

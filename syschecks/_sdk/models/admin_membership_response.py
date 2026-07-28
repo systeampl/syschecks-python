@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
@@ -25,7 +24,7 @@ class AdminMembershipResponse:
         is_pending (bool):
         email (None | str | Unset):
         full_name (None | str | Unset):
-        accepted_at (datetime.datetime | None | Unset):
+        accepted_at (None | str | Unset):
     """
 
     user_id: int
@@ -34,7 +33,7 @@ class AdminMembershipResponse:
     is_pending: bool
     email: None | str | Unset = UNSET
     full_name: None | str | Unset = UNSET
-    accepted_at: datetime.datetime | None | Unset = UNSET
+    accepted_at: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -61,8 +60,6 @@ class AdminMembershipResponse:
         accepted_at: None | str | Unset
         if isinstance(self.accepted_at, Unset):
             accepted_at = UNSET
-        elif isinstance(self.accepted_at, datetime.datetime):
-            accepted_at = self.accepted_at.isoformat()
         else:
             accepted_at = self.accepted_at
 
@@ -114,20 +111,12 @@ class AdminMembershipResponse:
 
         full_name = _parse_full_name(d.pop("full_name", UNSET))
 
-        def _parse_accepted_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_accepted_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                accepted_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return accepted_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         accepted_at = _parse_accepted_at(d.pop("accepted_at", UNSET))
 

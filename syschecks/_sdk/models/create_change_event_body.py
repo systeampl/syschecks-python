@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -32,7 +31,7 @@ class CreateChangeEventBody:
         url (None | str | Unset):
         triggered_by (None | str | Unset):
         metadata (CreateChangeEventBodyMetadataType0 | None | Unset):
-        created_at (datetime.datetime | None | Unset):
+        created_at (None | str | Unset):
     """
 
     organization_id: int
@@ -44,7 +43,7 @@ class CreateChangeEventBody:
     url: None | str | Unset = UNSET
     triggered_by: None | str | Unset = UNSET
     metadata: CreateChangeEventBodyMetadataType0 | None | Unset = UNSET
-    created_at: datetime.datetime | None | Unset = UNSET
+    created_at: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -95,8 +94,6 @@ class CreateChangeEventBody:
         created_at: None | str | Unset
         if isinstance(self.created_at, Unset):
             created_at = UNSET
-        elif isinstance(self.created_at, datetime.datetime):
-            created_at = self.created_at.isoformat()
         else:
             created_at = self.created_at
 
@@ -195,20 +192,12 @@ class CreateChangeEventBody:
 
         metadata = _parse_metadata(d.pop("metadata", UNSET))
 
-        def _parse_created_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_created_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                created_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return created_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         created_at = _parse_created_at(d.pop("created_at", UNSET))
 

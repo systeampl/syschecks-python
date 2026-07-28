@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -25,8 +24,8 @@ class MaintenanceWindowUpdate:
     Attributes:
         name (None | str | Unset):
         description (None | str | Unset):
-        start_time (datetime.datetime | None | Unset):
-        end_time (datetime.datetime | None | Unset):
+        start_time (None | str | Unset):
+        end_time (None | str | Unset):
         timezone (None | str | Unset):
         check_ids (list[int] | None | Unset):
         project_ids (list[int] | None | Unset):
@@ -38,8 +37,8 @@ class MaintenanceWindowUpdate:
 
     name: None | str | Unset = UNSET
     description: None | str | Unset = UNSET
-    start_time: datetime.datetime | None | Unset = UNSET
-    end_time: datetime.datetime | None | Unset = UNSET
+    start_time: None | str | Unset = UNSET
+    end_time: None | str | Unset = UNSET
     timezone: None | str | Unset = UNSET
     check_ids: list[int] | None | Unset = UNSET
     project_ids: list[int] | None | Unset = UNSET
@@ -71,16 +70,12 @@ class MaintenanceWindowUpdate:
         start_time: None | str | Unset
         if isinstance(self.start_time, Unset):
             start_time = UNSET
-        elif isinstance(self.start_time, datetime.datetime):
-            start_time = self.start_time.isoformat()
         else:
             start_time = self.start_time
 
         end_time: None | str | Unset
         if isinstance(self.end_time, Unset):
             end_time = UNSET
-        elif isinstance(self.end_time, datetime.datetime):
-            end_time = self.end_time.isoformat()
         else:
             end_time = self.end_time
 
@@ -190,37 +185,21 @@ class MaintenanceWindowUpdate:
 
         description = _parse_description(d.pop("description", UNSET))
 
-        def _parse_start_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_start_time(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                start_time_type_0 = datetime.datetime.fromisoformat(data)
-
-                return start_time_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         start_time = _parse_start_time(d.pop("start_time", UNSET))
 
-        def _parse_end_time(data: object) -> datetime.datetime | None | Unset:
+        def _parse_end_time(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                end_time_type_0 = datetime.datetime.fromisoformat(data)
-
-                return end_time_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         end_time = _parse_end_time(d.pop("end_time", UNSET))
 

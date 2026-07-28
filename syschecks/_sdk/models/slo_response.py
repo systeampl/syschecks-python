@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
@@ -33,9 +32,9 @@ class SLOResponse:
         current_uptime_pct (float | None | Unset):
         budget_remaining_pct (float | None | Unset):
         current_burn_rate (float | None | Unset):
-        last_computed_at (datetime.datetime | None | Unset):
-        created_at (datetime.datetime | None | Unset):
-        updated_at (datetime.datetime | None | Unset):
+        last_computed_at (None | str | Unset):
+        created_at (None | str | Unset):
+        updated_at (None | str | Unset):
     """
 
     id: int
@@ -54,9 +53,9 @@ class SLOResponse:
     current_uptime_pct: float | None | Unset = UNSET
     budget_remaining_pct: float | None | Unset = UNSET
     current_burn_rate: float | None | Unset = UNSET
-    last_computed_at: datetime.datetime | None | Unset = UNSET
-    created_at: datetime.datetime | None | Unset = UNSET
-    updated_at: datetime.datetime | None | Unset = UNSET
+    last_computed_at: None | str | Unset = UNSET
+    created_at: None | str | Unset = UNSET
+    updated_at: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -111,24 +110,18 @@ class SLOResponse:
         last_computed_at: None | str | Unset
         if isinstance(self.last_computed_at, Unset):
             last_computed_at = UNSET
-        elif isinstance(self.last_computed_at, datetime.datetime):
-            last_computed_at = self.last_computed_at.isoformat()
         else:
             last_computed_at = self.last_computed_at
 
         created_at: None | str | Unset
         if isinstance(self.created_at, Unset):
             created_at = UNSET
-        elif isinstance(self.created_at, datetime.datetime):
-            created_at = self.created_at.isoformat()
         else:
             created_at = self.created_at
 
         updated_at: None | str | Unset
         if isinstance(self.updated_at, Unset):
             updated_at = UNSET
-        elif isinstance(self.updated_at, datetime.datetime):
-            updated_at = self.updated_at.isoformat()
         else:
             updated_at = self.updated_at
 
@@ -236,54 +229,30 @@ class SLOResponse:
 
         current_burn_rate = _parse_current_burn_rate(d.pop("current_burn_rate", UNSET))
 
-        def _parse_last_computed_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_last_computed_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                last_computed_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return last_computed_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         last_computed_at = _parse_last_computed_at(d.pop("last_computed_at", UNSET))
 
-        def _parse_created_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_created_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                created_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return created_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         created_at = _parse_created_at(d.pop("created_at", UNSET))
 
-        def _parse_updated_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_updated_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                updated_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return updated_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         updated_at = _parse_updated_at(d.pop("updated_at", UNSET))
 

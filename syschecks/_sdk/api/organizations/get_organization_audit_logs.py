@@ -1,4 +1,3 @@
-import datetime
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
@@ -20,8 +19,8 @@ def _get_kwargs(
     action: None | str | Unset = UNSET,
     user_id: int | None | Unset = UNSET,
     resource_type: None | str | Unset = UNSET,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -54,8 +53,6 @@ def _get_kwargs(
     json_from_date: None | str | Unset
     if isinstance(from_date, Unset):
         json_from_date = UNSET
-    elif isinstance(from_date, datetime.datetime):
-        json_from_date = from_date.isoformat()
     else:
         json_from_date = from_date
     params["from_date"] = json_from_date
@@ -63,8 +60,6 @@ def _get_kwargs(
     json_to_date: None | str | Unset
     if isinstance(to_date, Unset):
         json_to_date = UNSET
-    elif isinstance(to_date, datetime.datetime):
-        json_to_date = to_date.isoformat()
     else:
         json_to_date = to_date
     params["to_date"] = json_to_date
@@ -121,8 +116,8 @@ def sync_detailed(
     action: None | str | Unset = UNSET,
     user_id: int | None | Unset = UNSET,
     resource_type: None | str | Unset = UNSET,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
 ) -> Response[AuditLogListResponse | HTTPValidationError]:
     r"""Get Organization Audit Logs
 
@@ -142,8 +137,8 @@ def sync_detailed(
         action (None | str | Unset):
         user_id (int | None | Unset):
         resource_type (None | str | Unset):
-        from_date (datetime.datetime | None | Unset):
-        to_date (datetime.datetime | None | Unset):
+        from_date (None | str | Unset):
+        to_date (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -180,8 +175,8 @@ def sync(
     action: None | str | Unset = UNSET,
     user_id: int | None | Unset = UNSET,
     resource_type: None | str | Unset = UNSET,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
 ) -> AuditLogListResponse | HTTPValidationError | None:
     r"""Get Organization Audit Logs
 
@@ -201,8 +196,8 @@ def sync(
         action (None | str | Unset):
         user_id (int | None | Unset):
         resource_type (None | str | Unset):
-        from_date (datetime.datetime | None | Unset):
-        to_date (datetime.datetime | None | Unset):
+        from_date (None | str | Unset):
+        to_date (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -234,8 +229,8 @@ async def asyncio_detailed(
     action: None | str | Unset = UNSET,
     user_id: int | None | Unset = UNSET,
     resource_type: None | str | Unset = UNSET,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
 ) -> Response[AuditLogListResponse | HTTPValidationError]:
     r"""Get Organization Audit Logs
 
@@ -255,8 +250,8 @@ async def asyncio_detailed(
         action (None | str | Unset):
         user_id (int | None | Unset):
         resource_type (None | str | Unset):
-        from_date (datetime.datetime | None | Unset):
-        to_date (datetime.datetime | None | Unset):
+        from_date (None | str | Unset):
+        to_date (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -291,8 +286,8 @@ async def asyncio(
     action: None | str | Unset = UNSET,
     user_id: int | None | Unset = UNSET,
     resource_type: None | str | Unset = UNSET,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
 ) -> AuditLogListResponse | HTTPValidationError | None:
     r"""Get Organization Audit Logs
 
@@ -312,8 +307,8 @@ async def asyncio(
         action (None | str | Unset):
         user_id (int | None | Unset):
         resource_type (None | str | Unset):
-        from_date (datetime.datetime | None | Unset):
-        to_date (datetime.datetime | None | Unset):
+        from_date (None | str | Unset):
+        to_date (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

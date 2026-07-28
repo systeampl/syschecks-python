@@ -1,7 +1,6 @@
 """Auto-generated resource facade. Do not edit by hand."""
 from __future__ import annotations
 
-from datetime import datetime
 from syschecks._sdk.models.agent_registration_token_response import AgentRegistrationTokenResponse
 from syschecks._sdk.models.audit_log_list_response import AuditLogListResponse
 from syschecks._sdk.models.bulk_add_members_request import BulkAddMembersRequest
@@ -119,7 +118,7 @@ class Organizations:
     def delete_organization_token(self, org_id: int, token_id: int) -> Any | HTTPValidationError | None:
         return _delete_organization_token.sync(client=self._client, org_id=org_id, token_id=token_id)
 
-    def export_organization_audit_logs(self, org_id: int, *, from_date: datetime | Unset | None = UNSET, to_date: datetime | Unset | None = UNSET, format_: str | Unset = 'json') -> Any | HTTPValidationError | None:
+    def export_organization_audit_logs(self, org_id: int, *, from_date: str | Unset | None = UNSET, to_date: str | Unset | None = UNSET, format_: str | Unset = 'json') -> Any | HTTPValidationError | None:
         return _export_organization_audit_logs.sync(client=self._client, org_id=org_id, from_date=from_date, to_date=to_date, format_=format_)
 
     def export_organization_config(self, org_id: int) -> Any | HTTPValidationError | None:
@@ -131,7 +130,7 @@ class Organizations:
     def get_organization(self, org_id: int) -> HTTPValidationError | OrganizationWithPlanResponse | None:
         return _get_organization.sync(client=self._client, org_id=org_id)
 
-    def get_organization_audit_logs(self, org_id: int, *, page: int | Unset = 1, per_page: int | Unset = 50, action: str | Unset | None = UNSET, user_id: int | Unset | None = UNSET, resource_type: str | Unset | None = UNSET, from_date: datetime | Unset | None = UNSET, to_date: datetime | Unset | None = UNSET) -> AuditLogListResponse | HTTPValidationError | None:
+    def get_organization_audit_logs(self, org_id: int, *, page: int | Unset = 1, per_page: int | Unset = 50, action: str | Unset | None = UNSET, user_id: int | Unset | None = UNSET, resource_type: str | Unset | None = UNSET, from_date: str | Unset | None = UNSET, to_date: str | Unset | None = UNSET) -> AuditLogListResponse | HTTPValidationError | None:
         return _get_organization_audit_logs.sync(client=self._client, org_id=org_id, page=page, per_page=per_page, action=action, user_id=user_id, resource_type=resource_type, from_date=from_date, to_date=to_date)
 
     def get_organization_audit_stats(self, org_id: int, *, days: int | Unset = 30) -> Any | HTTPValidationError | None:
@@ -247,7 +246,7 @@ class AsyncOrganizations:
     async def delete_organization_token(self, org_id: int, token_id: int) -> Any | HTTPValidationError | None:
         return await _delete_organization_token.asyncio(client=self._client, org_id=org_id, token_id=token_id)
 
-    async def export_organization_audit_logs(self, org_id: int, *, from_date: datetime | Unset | None = UNSET, to_date: datetime | Unset | None = UNSET, format_: str | Unset = 'json') -> Any | HTTPValidationError | None:
+    async def export_organization_audit_logs(self, org_id: int, *, from_date: str | Unset | None = UNSET, to_date: str | Unset | None = UNSET, format_: str | Unset = 'json') -> Any | HTTPValidationError | None:
         return await _export_organization_audit_logs.asyncio(client=self._client, org_id=org_id, from_date=from_date, to_date=to_date, format_=format_)
 
     async def export_organization_config(self, org_id: int) -> Any | HTTPValidationError | None:
@@ -259,7 +258,7 @@ class AsyncOrganizations:
     async def get_organization(self, org_id: int) -> HTTPValidationError | OrganizationWithPlanResponse | None:
         return await _get_organization.asyncio(client=self._client, org_id=org_id)
 
-    async def get_organization_audit_logs(self, org_id: int, *, page: int | Unset = 1, per_page: int | Unset = 50, action: str | Unset | None = UNSET, user_id: int | Unset | None = UNSET, resource_type: str | Unset | None = UNSET, from_date: datetime | Unset | None = UNSET, to_date: datetime | Unset | None = UNSET) -> AuditLogListResponse | HTTPValidationError | None:
+    async def get_organization_audit_logs(self, org_id: int, *, page: int | Unset = 1, per_page: int | Unset = 50, action: str | Unset | None = UNSET, user_id: int | Unset | None = UNSET, resource_type: str | Unset | None = UNSET, from_date: str | Unset | None = UNSET, to_date: str | Unset | None = UNSET) -> AuditLogListResponse | HTTPValidationError | None:
         return await _get_organization_audit_logs.asyncio(client=self._client, org_id=org_id, page=page, per_page=per_page, action=action, user_id=user_id, resource_type=resource_type, from_date=from_date, to_date=to_date)
 
     async def get_organization_audit_stats(self, org_id: int, *, days: int | Unset = 30) -> Any | HTTPValidationError | None:

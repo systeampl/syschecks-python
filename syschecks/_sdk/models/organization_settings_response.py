@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -26,8 +25,8 @@ class OrganizationSettingsResponse:
     Attributes:
         id (int):
         organization_id (int):
-        created_at (datetime.datetime):
-        updated_at (datetime.datetime):
+        created_at (str):
+        updated_at (str):
         log_retention_days (int | None | Unset):  Default: 30.
         incident_retention_days (int | None | Unset):  Default: 90.
         metrics_retention_days (int | None | Unset):  Default: 30.
@@ -90,8 +89,8 @@ class OrganizationSettingsResponse:
 
     id: int
     organization_id: int
-    created_at: datetime.datetime
-    updated_at: datetime.datetime
+    created_at: str
+    updated_at: str
     log_retention_days: int | None | Unset = 30
     incident_retention_days: int | None | Unset = 90
     metrics_retention_days: int | None | Unset = 30
@@ -163,9 +162,9 @@ class OrganizationSettingsResponse:
 
         organization_id = self.organization_id
 
-        created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
-        updated_at = self.updated_at.isoformat()
+        updated_at = self.updated_at
 
         log_retention_days: int | None | Unset
         if isinstance(self.log_retention_days, Unset):
@@ -682,9 +681,9 @@ class OrganizationSettingsResponse:
 
         organization_id = d.pop("organization_id")
 
-        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+        created_at = d.pop("created_at")
 
-        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
+        updated_at = d.pop("updated_at")
 
         def _parse_log_retention_days(data: object) -> int | None | Unset:
             if data is None:

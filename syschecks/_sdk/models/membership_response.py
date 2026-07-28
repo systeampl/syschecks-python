@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
@@ -20,22 +19,22 @@ class MembershipResponse:
     Attributes:
         id (int):
         organization_id (int):
-        invited_at (datetime.datetime):
+        invited_at (str):
         is_pending (bool):
         role (OrgRole | Unset):
         user_id (int | None | Unset):
         invited_by_id (int | None | Unset):
-        accepted_at (datetime.datetime | None | Unset):
+        accepted_at (None | str | Unset):
     """
 
     id: int
     organization_id: int
-    invited_at: datetime.datetime
+    invited_at: str
     is_pending: bool
     role: OrgRole | Unset = UNSET
     user_id: int | None | Unset = UNSET
     invited_by_id: int | None | Unset = UNSET
-    accepted_at: datetime.datetime | None | Unset = UNSET
+    accepted_at: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,7 +42,7 @@ class MembershipResponse:
 
         organization_id = self.organization_id
 
-        invited_at = self.invited_at.isoformat()
+        invited_at = self.invited_at
 
         is_pending = self.is_pending
 
@@ -66,8 +65,6 @@ class MembershipResponse:
         accepted_at: None | str | Unset
         if isinstance(self.accepted_at, Unset):
             accepted_at = UNSET
-        elif isinstance(self.accepted_at, datetime.datetime):
-            accepted_at = self.accepted_at.isoformat()
         else:
             accepted_at = self.accepted_at
 
@@ -99,7 +96,7 @@ class MembershipResponse:
 
         organization_id = d.pop("organization_id")
 
-        invited_at = datetime.datetime.fromisoformat(d.pop("invited_at"))
+        invited_at = d.pop("invited_at")
 
         is_pending = d.pop("is_pending")
 
@@ -128,20 +125,12 @@ class MembershipResponse:
 
         invited_by_id = _parse_invited_by_id(d.pop("invited_by_id", UNSET))
 
-        def _parse_accepted_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_accepted_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                accepted_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return accepted_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         accepted_at = _parse_accepted_at(d.pop("accepted_at", UNSET))
 

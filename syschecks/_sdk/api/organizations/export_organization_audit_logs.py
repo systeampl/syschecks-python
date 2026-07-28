@@ -1,4 +1,3 @@
-import datetime
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
@@ -14,8 +13,8 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     org_id: int,
     *,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
     format_: str | Unset = "json",
 ) -> dict[str, Any]:
 
@@ -24,8 +23,6 @@ def _get_kwargs(
     json_from_date: None | str | Unset
     if isinstance(from_date, Unset):
         json_from_date = UNSET
-    elif isinstance(from_date, datetime.datetime):
-        json_from_date = from_date.isoformat()
     else:
         json_from_date = from_date
     params["from_date"] = json_from_date
@@ -33,8 +30,6 @@ def _get_kwargs(
     json_to_date: None | str | Unset
     if isinstance(to_date, Unset):
         json_to_date = UNSET
-    elif isinstance(to_date, datetime.datetime):
-        json_to_date = to_date.isoformat()
     else:
         json_to_date = to_date
     params["to_date"] = json_to_date
@@ -87,8 +82,8 @@ def sync_detailed(
     org_id: int,
     *,
     client: AuthenticatedClient,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
     format_: str | Unset = "json",
 ) -> Response[Any | HTTPValidationError]:
     """Export Organization Audit Logs
@@ -99,8 +94,8 @@ def sync_detailed(
 
     Args:
         org_id (int):
-        from_date (datetime.datetime | None | Unset):
-        to_date (datetime.datetime | None | Unset):
+        from_date (None | str | Unset):
+        to_date (None | str | Unset):
         format_ (str | Unset):  Default: 'json'.
 
     Raises:
@@ -129,8 +124,8 @@ def sync(
     org_id: int,
     *,
     client: AuthenticatedClient,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
     format_: str | Unset = "json",
 ) -> Any | HTTPValidationError | None:
     """Export Organization Audit Logs
@@ -141,8 +136,8 @@ def sync(
 
     Args:
         org_id (int):
-        from_date (datetime.datetime | None | Unset):
-        to_date (datetime.datetime | None | Unset):
+        from_date (None | str | Unset):
+        to_date (None | str | Unset):
         format_ (str | Unset):  Default: 'json'.
 
     Raises:
@@ -166,8 +161,8 @@ async def asyncio_detailed(
     org_id: int,
     *,
     client: AuthenticatedClient,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
     format_: str | Unset = "json",
 ) -> Response[Any | HTTPValidationError]:
     """Export Organization Audit Logs
@@ -178,8 +173,8 @@ async def asyncio_detailed(
 
     Args:
         org_id (int):
-        from_date (datetime.datetime | None | Unset):
-        to_date (datetime.datetime | None | Unset):
+        from_date (None | str | Unset):
+        to_date (None | str | Unset):
         format_ (str | Unset):  Default: 'json'.
 
     Raises:
@@ -206,8 +201,8 @@ async def asyncio(
     org_id: int,
     *,
     client: AuthenticatedClient,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
     format_: str | Unset = "json",
 ) -> Any | HTTPValidationError | None:
     """Export Organization Audit Logs
@@ -218,8 +213,8 @@ async def asyncio(
 
     Args:
         org_id (int):
-        from_date (datetime.datetime | None | Unset):
-        to_date (datetime.datetime | None | Unset):
+        from_date (None | str | Unset):
+        to_date (None | str | Unset):
         format_ (str | Unset):  Default: 'json'.
 
     Raises:

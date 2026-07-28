@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
@@ -28,9 +27,9 @@ class FeedbackResponse:
         admin_notes (None | str):
         page_url (None | str):
         user_agent (None | str):
-        created_at (datetime.datetime):
-        updated_at (datetime.datetime):
-        resolved_at (datetime.datetime | None):
+        created_at (str):
+        updated_at (str):
+        resolved_at (None | str):
         user_email (None | str | Unset):
         screenshot_filename (None | str | Unset):
         deck_card_url (None | str | Unset):
@@ -47,9 +46,9 @@ class FeedbackResponse:
     admin_notes: None | str
     page_url: None | str
     user_agent: None | str
-    created_at: datetime.datetime
-    updated_at: datetime.datetime
-    resolved_at: datetime.datetime | None
+    created_at: str
+    updated_at: str
+    resolved_at: None | str
     user_email: None | str | Unset = UNSET
     screenshot_filename: None | str | Unset = UNSET
     deck_card_url: None | str | Unset = UNSET
@@ -82,15 +81,12 @@ class FeedbackResponse:
         user_agent: None | str
         user_agent = self.user_agent
 
-        created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
-        updated_at = self.updated_at.isoformat()
+        updated_at = self.updated_at
 
         resolved_at: None | str
-        if isinstance(self.resolved_at, datetime.datetime):
-            resolved_at = self.resolved_at.isoformat()
-        else:
-            resolved_at = self.resolved_at
+        resolved_at = self.resolved_at
 
         user_email: None | str | Unset
         if isinstance(self.user_email, Unset):
@@ -184,22 +180,14 @@ class FeedbackResponse:
 
         user_agent = _parse_user_agent(d.pop("user_agent"))
 
-        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+        created_at = d.pop("created_at")
 
-        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
+        updated_at = d.pop("updated_at")
 
-        def _parse_resolved_at(data: object) -> datetime.datetime | None:
+        def _parse_resolved_at(data: object) -> None | str:
             if data is None:
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                resolved_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return resolved_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None, data)
+            return cast(None | str, data)
 
         resolved_at = _parse_resolved_at(d.pop("resolved_at"))
 

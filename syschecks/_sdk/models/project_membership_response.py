@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
@@ -22,7 +21,7 @@ class ProjectMembershipResponse:
         user_id (int):
         project_id (int):
         role (ProjectRole):
-        added_at (datetime.datetime):
+        added_at (str):
         user_email (None | str | Unset):
         user_full_name (None | str | Unset):
         added_by_id (int | None | Unset):
@@ -33,7 +32,7 @@ class ProjectMembershipResponse:
     user_id: int
     project_id: int
     role: ProjectRole
-    added_at: datetime.datetime
+    added_at: str
     user_email: None | str | Unset = UNSET
     user_full_name: None | str | Unset = UNSET
     added_by_id: int | None | Unset = UNSET
@@ -49,7 +48,7 @@ class ProjectMembershipResponse:
 
         role = self.role.value
 
-        added_at = self.added_at.isoformat()
+        added_at = self.added_at
 
         user_email: None | str | Unset
         if isinstance(self.user_email, Unset):
@@ -108,7 +107,7 @@ class ProjectMembershipResponse:
 
         role = ProjectRole(d.pop("role"))
 
-        added_at = datetime.datetime.fromisoformat(d.pop("added_at"))
+        added_at = d.pop("added_at")
 
         def _parse_user_email(data: object) -> None | str | Unset:
             if data is None:

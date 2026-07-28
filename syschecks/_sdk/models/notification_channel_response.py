@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -29,8 +28,8 @@ class NotificationChannelResponse:
         channel_type (ChannelType):
         is_active (bool):
         user_id (int):
-        created_at (datetime.datetime):
-        updated_at (datetime.datetime):
+        created_at (str):
+        updated_at (str):
         config (None | NotificationChannelResponseConfigType0 | Unset):
         organization_id (int | None | Unset):
         organization_name (None | str | Unset):
@@ -42,8 +41,8 @@ class NotificationChannelResponse:
     channel_type: ChannelType
     is_active: bool
     user_id: int
-    created_at: datetime.datetime
-    updated_at: datetime.datetime
+    created_at: str
+    updated_at: str
     config: None | NotificationChannelResponseConfigType0 | Unset = UNSET
     organization_id: int | None | Unset = UNSET
     organization_name: None | str | Unset = UNSET
@@ -65,9 +64,9 @@ class NotificationChannelResponse:
 
         user_id = self.user_id
 
-        created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
-        updated_at = self.updated_at.isoformat()
+        updated_at = self.updated_at
 
         config: dict[str, Any] | None | Unset
         if isinstance(self.config, Unset):
@@ -136,9 +135,9 @@ class NotificationChannelResponse:
 
         user_id = d.pop("user_id")
 
-        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+        created_at = d.pop("created_at")
 
-        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
+        updated_at = d.pop("updated_at")
 
         def _parse_config(
             data: object,

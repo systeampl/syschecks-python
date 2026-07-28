@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
@@ -24,9 +23,9 @@ class UserSSOIdentityResponse:
         provider_name (str):
         provider_type (SSOProviderType):
         provider_slug (str):
-        created_at (datetime.datetime):
+        created_at (str):
         provider_email (None | str | Unset):
-        last_login_at (datetime.datetime | None | Unset):
+        last_login_at (None | str | Unset):
         login_count (int | Unset):  Default: 0.
     """
 
@@ -35,9 +34,9 @@ class UserSSOIdentityResponse:
     provider_name: str
     provider_type: SSOProviderType
     provider_slug: str
-    created_at: datetime.datetime
+    created_at: str
     provider_email: None | str | Unset = UNSET
-    last_login_at: datetime.datetime | None | Unset = UNSET
+    last_login_at: None | str | Unset = UNSET
     login_count: int | Unset = 0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -52,7 +51,7 @@ class UserSSOIdentityResponse:
 
         provider_slug = self.provider_slug
 
-        created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
         provider_email: None | str | Unset
         if isinstance(self.provider_email, Unset):
@@ -63,8 +62,6 @@ class UserSSOIdentityResponse:
         last_login_at: None | str | Unset
         if isinstance(self.last_login_at, Unset):
             last_login_at = UNSET
-        elif isinstance(self.last_login_at, datetime.datetime):
-            last_login_at = self.last_login_at.isoformat()
         else:
             last_login_at = self.last_login_at
 
@@ -104,7 +101,7 @@ class UserSSOIdentityResponse:
 
         provider_slug = d.pop("provider_slug")
 
-        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+        created_at = d.pop("created_at")
 
         def _parse_provider_email(data: object) -> None | str | Unset:
             if data is None:
@@ -115,20 +112,12 @@ class UserSSOIdentityResponse:
 
         provider_email = _parse_provider_email(d.pop("provider_email", UNSET))
 
-        def _parse_last_login_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_last_login_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                last_login_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return last_login_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         last_login_at = _parse_last_login_at(d.pop("last_login_at", UNSET))
 

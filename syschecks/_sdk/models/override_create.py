@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
@@ -18,23 +17,23 @@ class OverrideCreate:
     """
     Attributes:
         user_id (int):
-        start_time (datetime.datetime):
-        end_time (datetime.datetime):
+        start_time (str):
+        end_time (str):
         reason (None | str | Unset):
     """
 
     user_id: int
-    start_time: datetime.datetime
-    end_time: datetime.datetime
+    start_time: str
+    end_time: str
     reason: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         user_id = self.user_id
 
-        start_time = self.start_time.isoformat()
+        start_time = self.start_time
 
-        end_time = self.end_time.isoformat()
+        end_time = self.end_time
 
         reason: None | str | Unset
         if isinstance(self.reason, Unset):
@@ -61,9 +60,9 @@ class OverrideCreate:
         d = dict(src_dict)
         user_id = d.pop("user_id")
 
-        start_time = datetime.datetime.fromisoformat(d.pop("start_time"))
+        start_time = d.pop("start_time")
 
-        end_time = datetime.datetime.fromisoformat(d.pop("end_time"))
+        end_time = d.pop("end_time")
 
         def _parse_reason(data: object) -> None | str | Unset:
             if data is None:

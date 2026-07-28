@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
@@ -17,20 +16,20 @@ T = TypeVar("T", bound="CoverRequestCreate")
 class CoverRequestCreate:
     """
     Attributes:
-        start_time (datetime.datetime):
-        end_time (datetime.datetime):
+        start_time (str):
+        end_time (str):
         message (None | str | Unset):
     """
 
-    start_time: datetime.datetime
-    end_time: datetime.datetime
+    start_time: str
+    end_time: str
     message: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        start_time = self.start_time.isoformat()
+        start_time = self.start_time
 
-        end_time = self.end_time.isoformat()
+        end_time = self.end_time
 
         message: None | str | Unset
         if isinstance(self.message, Unset):
@@ -54,9 +53,9 @@ class CoverRequestCreate:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        start_time = datetime.datetime.fromisoformat(d.pop("start_time"))
+        start_time = d.pop("start_time")
 
-        end_time = datetime.datetime.fromisoformat(d.pop("end_time"))
+        end_time = d.pop("end_time")
 
         def _parse_message(data: object) -> None | str | Unset:
             if data is None:

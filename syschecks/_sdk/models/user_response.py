@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -27,14 +26,14 @@ class UserResponse:
         email (str):
         id (int):
         is_active (bool):
-        created_at (datetime.datetime):
-        updated_at (datetime.datetime):
+        created_at (str):
+        updated_at (str):
         role (None | Unset | UserRole):  Default: UserRole.USER.
         full_name (None | str | Unset):
         avatar_url (None | str | Unset):
         bio (None | str | Unset):
         is_suspended (bool | Unset):  Default: False.
-        suspended_at (datetime.datetime | None | Unset):
+        suspended_at (None | str | Unset):
         suspended_reason (None | str | Unset):
         phone (None | str | Unset):
         country (None | str | Unset):
@@ -43,24 +42,24 @@ class UserResponse:
         job_title (None | str | Unset):
         company (None | str | Unset):
         notification_preferences (UserResponseNotificationPreferences | Unset):
-        last_login_at (datetime.datetime | None | Unset):
+        last_login_at (None | str | Unset):
         login_count (int | Unset):  Default: 0.
         is_mfa_enabled (bool | Unset):  Default: False.
-        mfa_enabled_at (datetime.datetime | None | Unset):
+        mfa_enabled_at (None | str | Unset):
         has_completed_onboarding (bool | Unset):  Default: False.
     """
 
     email: str
     id: int
     is_active: bool
-    created_at: datetime.datetime
-    updated_at: datetime.datetime
+    created_at: str
+    updated_at: str
     role: None | Unset | UserRole = UserRole.USER
     full_name: None | str | Unset = UNSET
     avatar_url: None | str | Unset = UNSET
     bio: None | str | Unset = UNSET
     is_suspended: bool | Unset = False
-    suspended_at: datetime.datetime | None | Unset = UNSET
+    suspended_at: None | str | Unset = UNSET
     suspended_reason: None | str | Unset = UNSET
     phone: None | str | Unset = UNSET
     country: None | str | Unset = UNSET
@@ -69,10 +68,10 @@ class UserResponse:
     job_title: None | str | Unset = UNSET
     company: None | str | Unset = UNSET
     notification_preferences: UserResponseNotificationPreferences | Unset = UNSET
-    last_login_at: datetime.datetime | None | Unset = UNSET
+    last_login_at: None | str | Unset = UNSET
     login_count: int | Unset = 0
     is_mfa_enabled: bool | Unset = False
-    mfa_enabled_at: datetime.datetime | None | Unset = UNSET
+    mfa_enabled_at: None | str | Unset = UNSET
     has_completed_onboarding: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -83,9 +82,9 @@ class UserResponse:
 
         is_active = self.is_active
 
-        created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
-        updated_at = self.updated_at.isoformat()
+        updated_at = self.updated_at
 
         role: None | str | Unset
         if isinstance(self.role, Unset):
@@ -118,8 +117,6 @@ class UserResponse:
         suspended_at: None | str | Unset
         if isinstance(self.suspended_at, Unset):
             suspended_at = UNSET
-        elif isinstance(self.suspended_at, datetime.datetime):
-            suspended_at = self.suspended_at.isoformat()
         else:
             suspended_at = self.suspended_at
 
@@ -164,8 +161,6 @@ class UserResponse:
         last_login_at: None | str | Unset
         if isinstance(self.last_login_at, Unset):
             last_login_at = UNSET
-        elif isinstance(self.last_login_at, datetime.datetime):
-            last_login_at = self.last_login_at.isoformat()
         else:
             last_login_at = self.last_login_at
 
@@ -176,8 +171,6 @@ class UserResponse:
         mfa_enabled_at: None | str | Unset
         if isinstance(self.mfa_enabled_at, Unset):
             mfa_enabled_at = UNSET
-        elif isinstance(self.mfa_enabled_at, datetime.datetime):
-            mfa_enabled_at = self.mfa_enabled_at.isoformat()
         else:
             mfa_enabled_at = self.mfa_enabled_at
 
@@ -248,9 +241,9 @@ class UserResponse:
 
         is_active = d.pop("is_active")
 
-        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+        created_at = d.pop("created_at")
 
-        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
+        updated_at = d.pop("updated_at")
 
         def _parse_role(data: object) -> None | Unset | UserRole:
             if data is None:
@@ -298,20 +291,12 @@ class UserResponse:
 
         is_suspended = d.pop("is_suspended", UNSET)
 
-        def _parse_suspended_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_suspended_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                suspended_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return suspended_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         suspended_at = _parse_suspended_at(d.pop("suspended_at", UNSET))
 
@@ -373,20 +358,12 @@ class UserResponse:
                 _notification_preferences
             )
 
-        def _parse_last_login_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_last_login_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                last_login_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return last_login_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         last_login_at = _parse_last_login_at(d.pop("last_login_at", UNSET))
 
@@ -394,20 +371,12 @@ class UserResponse:
 
         is_mfa_enabled = d.pop("is_mfa_enabled", UNSET)
 
-        def _parse_mfa_enabled_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_mfa_enabled_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                mfa_enabled_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return mfa_enabled_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         mfa_enabled_at = _parse_mfa_enabled_at(d.pop("mfa_enabled_at", UNSET))
 

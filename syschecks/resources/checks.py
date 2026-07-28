@@ -1,7 +1,6 @@
 """Auto-generated resource facade. Do not edit by hand."""
 from __future__ import annotations
 
-from datetime import datetime
 from syschecks._sdk.models.add_check_dependency_body import AddCheckDependencyBody
 from syschecks._sdk.models.body_add_check_provider_dependency_api_checks_check_id_provider_dependencies_post import BodyAddCheckProviderDependencyApiChecksCheckIdProviderDependenciesPost
 from syschecks._sdk.models.body_update_check_provider_dependency_api_checks_check_id_provider_dependencies_link_id_put import BodyUpdateCheckProviderDependencyApiChecksCheckIdProviderDependenciesLinkIdPut
@@ -145,7 +144,7 @@ class Checks:
     def get_check_timeseries(self, check_id: int, *, period: str | Unset = '24h') -> Any | HTTPValidationError | None:
         return _get_check_timeseries.sync(client=self._client, check_id=check_id, period=period)
 
-    def get_check_timeseries_range(self, check_id: int, *, start_time: datetime, end_time: datetime, max_points: int | Unset = 200) -> Any | HTTPValidationError | None:
+    def get_check_timeseries_range(self, check_id: int, *, start_time: str, end_time: str, max_points: int | Unset = 200) -> Any | HTTPValidationError | None:
         return _get_check_timeseries_range.sync(client=self._client, check_id=check_id, start_time=start_time, end_time=end_time, max_points=max_points)
 
     def get_dns_multi_record(self, check_id: int) -> Any | HTTPValidationError | None:
@@ -288,7 +287,7 @@ class AsyncChecks:
     async def get_check_timeseries(self, check_id: int, *, period: str | Unset = '24h') -> Any | HTTPValidationError | None:
         return await _get_check_timeseries.asyncio(client=self._client, check_id=check_id, period=period)
 
-    async def get_check_timeseries_range(self, check_id: int, *, start_time: datetime, end_time: datetime, max_points: int | Unset = 200) -> Any | HTTPValidationError | None:
+    async def get_check_timeseries_range(self, check_id: int, *, start_time: str, end_time: str, max_points: int | Unset = 200) -> Any | HTTPValidationError | None:
         return await _get_check_timeseries_range.asyncio(client=self._client, check_id=check_id, start_time=start_time, end_time=end_time, max_points=max_points)
 
     async def get_dns_multi_record(self, check_id: int) -> Any | HTTPValidationError | None:

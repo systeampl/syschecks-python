@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -29,7 +28,7 @@ class CheckLogResponse:
         check_id (int):
         status_old (CheckStatus):
         status_new (CheckStatus):
-        timestamp (datetime.datetime):
+        timestamp (str):
         note (None | str | Unset):
         response_time (int | None | Unset):
         trace_data (CheckLogResponseTraceDataType0 | None | Unset):
@@ -44,7 +43,7 @@ class CheckLogResponse:
     check_id: int
     status_old: CheckStatus
     status_new: CheckStatus
-    timestamp: datetime.datetime
+    timestamp: str
     note: None | str | Unset = UNSET
     response_time: int | None | Unset = UNSET
     trace_data: CheckLogResponseTraceDataType0 | None | Unset = UNSET
@@ -68,7 +67,7 @@ class CheckLogResponse:
 
         status_new = self.status_new.value
 
-        timestamp = self.timestamp.isoformat()
+        timestamp = self.timestamp
 
         note: None | str | Unset
         if isinstance(self.note, Unset):
@@ -167,7 +166,7 @@ class CheckLogResponse:
 
         status_new = CheckStatus(d.pop("status_new"))
 
-        timestamp = datetime.datetime.fromisoformat(d.pop("timestamp"))
+        timestamp = d.pop("timestamp")
 
         def _parse_note(data: object) -> None | str | Unset:
             if data is None:

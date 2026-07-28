@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
@@ -19,12 +18,12 @@ class MFAStatusResponse:
 
     Attributes:
         is_enabled (bool):
-        enabled_at (datetime.datetime | None | Unset):
+        enabled_at (None | str | Unset):
         backup_codes_remaining (int | Unset):  Default: 0.
     """
 
     is_enabled: bool
-    enabled_at: datetime.datetime | None | Unset = UNSET
+    enabled_at: None | str | Unset = UNSET
     backup_codes_remaining: int | Unset = 0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -34,8 +33,6 @@ class MFAStatusResponse:
         enabled_at: None | str | Unset
         if isinstance(self.enabled_at, Unset):
             enabled_at = UNSET
-        elif isinstance(self.enabled_at, datetime.datetime):
-            enabled_at = self.enabled_at.isoformat()
         else:
             enabled_at = self.enabled_at
 
@@ -60,20 +57,12 @@ class MFAStatusResponse:
         d = dict(src_dict)
         is_enabled = d.pop("is_enabled")
 
-        def _parse_enabled_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_enabled_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                enabled_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return enabled_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         enabled_at = _parse_enabled_at(d.pop("enabled_at", UNSET))
 

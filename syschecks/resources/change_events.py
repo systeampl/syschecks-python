@@ -1,7 +1,6 @@
 """Auto-generated resource facade. Do not edit by hand."""
 from __future__ import annotations
 
-from datetime import datetime
 from syschecks._sdk.models.create_change_event_body import CreateChangeEventBody
 from syschecks._sdk.models.http_validation_error import HTTPValidationError
 from syschecks._sdk.types import UNSET
@@ -26,7 +25,7 @@ class ChangeEvents:
     def delete_change_event(self, org_id: int, event_id: int) -> Any | HTTPValidationError | None:
         return _delete_change_event.sync(client=self._client, org_id=org_id, event_id=event_id)
 
-    def list_change_events(self, org_id: int, *, event_type: str | Unset | None = UNSET, service_name: str | Unset | None = UNSET, from_date: datetime | Unset | None = UNSET, to_date: datetime | Unset | None = UNSET, page: int | Unset = 1, per_page: int | Unset = 50) -> Any | HTTPValidationError | None:
+    def list_change_events(self, org_id: int, *, event_type: str | Unset | None = UNSET, service_name: str | Unset | None = UNSET, from_date: str | Unset | None = UNSET, to_date: str | Unset | None = UNSET, page: int | Unset = 1, per_page: int | Unset = 50) -> Any | HTTPValidationError | None:
         return _list_change_events.sync(client=self._client, org_id=org_id, event_type=event_type, service_name=service_name, from_date=from_date, to_date=to_date, page=page, per_page=per_page)
 
 
@@ -43,5 +42,5 @@ class AsyncChangeEvents:
     async def delete_change_event(self, org_id: int, event_id: int) -> Any | HTTPValidationError | None:
         return await _delete_change_event.asyncio(client=self._client, org_id=org_id, event_id=event_id)
 
-    async def list_change_events(self, org_id: int, *, event_type: str | Unset | None = UNSET, service_name: str | Unset | None = UNSET, from_date: datetime | Unset | None = UNSET, to_date: datetime | Unset | None = UNSET, page: int | Unset = 1, per_page: int | Unset = 50) -> Any | HTTPValidationError | None:
+    async def list_change_events(self, org_id: int, *, event_type: str | Unset | None = UNSET, service_name: str | Unset | None = UNSET, from_date: str | Unset | None = UNSET, to_date: str | Unset | None = UNSET, page: int | Unset = 1, per_page: int | Unset = 50) -> Any | HTTPValidationError | None:
         return await _list_change_events.asyncio(client=self._client, org_id=org_id, event_type=event_type, service_name=service_name, from_date=from_date, to_date=to_date, page=page, per_page=per_page)

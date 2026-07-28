@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -29,8 +28,8 @@ class OrganizationWithPlanResponse:
         plan_id (int):
         current_check_count (int):
         current_member_count (int):
-        created_at (datetime.datetime):
-        updated_at (datetime.datetime):
+        created_at (str):
+        updated_at (str):
         plan (PlanResponse):
         slug (None | str | Unset):
         billing_email (None | str | Unset):
@@ -48,8 +47,8 @@ class OrganizationWithPlanResponse:
     plan_id: int
     current_check_count: int
     current_member_count: int
-    created_at: datetime.datetime
-    updated_at: datetime.datetime
+    created_at: str
+    updated_at: str
     plan: PlanResponse
     slug: None | str | Unset = UNSET
     billing_email: None | str | Unset = UNSET
@@ -79,9 +78,9 @@ class OrganizationWithPlanResponse:
 
         current_member_count = self.current_member_count
 
-        created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
-        updated_at = self.updated_at.isoformat()
+        updated_at = self.updated_at
 
         plan = self.plan.to_dict()
 
@@ -196,9 +195,9 @@ class OrganizationWithPlanResponse:
 
         current_member_count = d.pop("current_member_count")
 
-        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+        created_at = d.pop("created_at")
 
-        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
+        updated_at = d.pop("updated_at")
 
         plan = PlanResponse.from_dict(d.pop("plan"))
 

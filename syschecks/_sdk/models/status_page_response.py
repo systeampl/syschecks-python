@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
@@ -27,10 +26,10 @@ class StatusPageResponse:
         logo_url (None | str):
         check_ids (list[int]):
         user_id (int):
-        created_at (datetime.datetime):
-        updated_at (datetime.datetime):
+        created_at (str):
+        updated_at (str):
         custom_domain_verified (bool | Unset):  Default: False.
-        custom_domain_verified_at (datetime.datetime | None | Unset):
+        custom_domain_verified_at (None | str | Unset):
         organization_id (int | None | Unset):
         show_inbound_incidents (bool | Unset):  Default: False.
         inbound_min_severity (str | Unset):  Default: 'critical'.
@@ -46,10 +45,10 @@ class StatusPageResponse:
     logo_url: None | str
     check_ids: list[int]
     user_id: int
-    created_at: datetime.datetime
-    updated_at: datetime.datetime
+    created_at: str
+    updated_at: str
     custom_domain_verified: bool | Unset = False
-    custom_domain_verified_at: datetime.datetime | None | Unset = UNSET
+    custom_domain_verified_at: None | str | Unset = UNSET
     organization_id: int | None | Unset = UNSET
     show_inbound_incidents: bool | Unset = False
     inbound_min_severity: str | Unset = "critical"
@@ -79,17 +78,15 @@ class StatusPageResponse:
 
         user_id = self.user_id
 
-        created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
-        updated_at = self.updated_at.isoformat()
+        updated_at = self.updated_at
 
         custom_domain_verified = self.custom_domain_verified
 
         custom_domain_verified_at: None | str | Unset
         if isinstance(self.custom_domain_verified_at, Unset):
             custom_domain_verified_at = UNSET
-        elif isinstance(self.custom_domain_verified_at, datetime.datetime):
-            custom_domain_verified_at = self.custom_domain_verified_at.isoformat()
         else:
             custom_domain_verified_at = self.custom_domain_verified_at
 
@@ -172,28 +169,18 @@ class StatusPageResponse:
 
         user_id = d.pop("user_id")
 
-        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+        created_at = d.pop("created_at")
 
-        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
+        updated_at = d.pop("updated_at")
 
         custom_domain_verified = d.pop("custom_domain_verified", UNSET)
 
-        def _parse_custom_domain_verified_at(
-            data: object,
-        ) -> datetime.datetime | None | Unset:
+        def _parse_custom_domain_verified_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                custom_domain_verified_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return custom_domain_verified_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         custom_domain_verified_at = _parse_custom_domain_verified_at(
             d.pop("custom_domain_verified_at", UNSET)

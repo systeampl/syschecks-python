@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -25,7 +24,7 @@ class AuditLogResponse:
     Attributes:
         id (int):
         action (AuditAction): Actions that can be logged in audit trail.
-        created_at (datetime.datetime):
+        created_at (str):
         user_id (int | None | Unset):
         user_email (None | str | Unset):
         organization_id (int | None | Unset):
@@ -39,7 +38,7 @@ class AuditLogResponse:
 
     id: int
     action: AuditAction
-    created_at: datetime.datetime
+    created_at: str
     user_id: int | None | Unset = UNSET
     user_email: None | str | Unset = UNSET
     organization_id: int | None | Unset = UNSET
@@ -60,7 +59,7 @@ class AuditLogResponse:
 
         action = self.action.value
 
-        created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
         user_id: int | None | Unset
         if isinstance(self.user_id, Unset):
@@ -159,7 +158,7 @@ class AuditLogResponse:
 
         action = AuditAction(d.pop("action"))
 
-        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+        created_at = d.pop("created_at")
 
         def _parse_user_id(data: object) -> int | None | Unset:
             if data is None:

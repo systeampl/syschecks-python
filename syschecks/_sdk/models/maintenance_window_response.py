@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -24,13 +23,13 @@ class MaintenanceWindowResponse:
     """
     Attributes:
         name (str):
-        start_time (datetime.datetime):
-        end_time (datetime.datetime):
+        start_time (str):
+        end_time (str):
         id (int):
         is_active (bool):
         user_id (int):
-        created_at (datetime.datetime):
-        updated_at (datetime.datetime):
+        created_at (str):
+        updated_at (str):
         description (None | str | Unset):
         timezone (str | Unset):  Default: 'UTC'.
         organization_id (int | None | Unset):
@@ -42,13 +41,13 @@ class MaintenanceWindowResponse:
     """
 
     name: str
-    start_time: datetime.datetime
-    end_time: datetime.datetime
+    start_time: str
+    end_time: str
     id: int
     is_active: bool
     user_id: int
-    created_at: datetime.datetime
-    updated_at: datetime.datetime
+    created_at: str
+    updated_at: str
     description: None | str | Unset = UNSET
     timezone: str | Unset = "UTC"
     organization_id: int | None | Unset = UNSET
@@ -68,9 +67,9 @@ class MaintenanceWindowResponse:
 
         name = self.name
 
-        start_time = self.start_time.isoformat()
+        start_time = self.start_time
 
-        end_time = self.end_time.isoformat()
+        end_time = self.end_time
 
         id = self.id
 
@@ -78,9 +77,9 @@ class MaintenanceWindowResponse:
 
         user_id = self.user_id
 
-        created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
-        updated_at = self.updated_at.isoformat()
+        updated_at = self.updated_at
 
         description: None | str | Unset
         if isinstance(self.description, Unset):
@@ -174,9 +173,9 @@ class MaintenanceWindowResponse:
         d = dict(src_dict)
         name = d.pop("name")
 
-        start_time = datetime.datetime.fromisoformat(d.pop("start_time"))
+        start_time = d.pop("start_time")
 
-        end_time = datetime.datetime.fromisoformat(d.pop("end_time"))
+        end_time = d.pop("end_time")
 
         id = d.pop("id")
 
@@ -184,9 +183,9 @@ class MaintenanceWindowResponse:
 
         user_id = d.pop("user_id")
 
-        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+        created_at = d.pop("created_at")
 
-        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
+        updated_at = d.pop("updated_at")
 
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:

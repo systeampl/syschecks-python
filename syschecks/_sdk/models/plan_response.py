@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
@@ -23,7 +22,7 @@ class PlanResponse:
         is_public (bool):
         id (int):
         is_active (bool):
-        created_at (datetime.datetime):
+        created_at (str):
         pagespeed_max_locations (int | Unset):  Default: 0.
         pagespeed_min_interval (int | Unset):  Default: 86400.
         max_checks (int | Unset):  Default: 20.
@@ -61,7 +60,7 @@ class PlanResponse:
     is_public: bool
     id: int
     is_active: bool
-    created_at: datetime.datetime
+    created_at: str
     pagespeed_max_locations: int | Unset = 0
     pagespeed_min_interval: int | Unset = 86400
     max_checks: int | Unset = 20
@@ -105,7 +104,7 @@ class PlanResponse:
 
         is_active = self.is_active
 
-        created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
         pagespeed_max_locations = self.pagespeed_max_locations
 
@@ -259,7 +258,7 @@ class PlanResponse:
 
         is_active = d.pop("is_active")
 
-        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+        created_at = d.pop("created_at")
 
         pagespeed_max_locations = d.pop("pagespeed_max_locations", UNSET)
 

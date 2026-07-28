@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -64,8 +63,8 @@ class CheckResponse:
         id (int):
         uuid (str):
         status (CheckStatus):
-        created_at (datetime.datetime):
-        updated_at (datetime.datetime):
+        created_at (str):
+        updated_at (str):
         pagespeed_enabled (bool | None | Unset):
         pagespeed_interval (int | None | Unset):
         pagespeed_budget_score (int | None | Unset):
@@ -165,12 +164,12 @@ class CheckResponse:
         pagespeed_results (CheckResponsePagespeedResultsType0 | None | Unset):
         pagespeed_score (int | None | Unset):
         pagespeed_grade (None | str | Unset):
-        last_ping (datetime.datetime | None | Unset):
+        last_ping (None | str | Unset):
         response_time (int | None | Unset):
-        last_start (datetime.datetime | None | Unset):
+        last_start (None | str | Unset):
         current_run_id (None | str | Unset):
         last_duration (int | None | Unset):
-        ssl_expiry (datetime.datetime | None | Unset):
+        ssl_expiry (None | str | Unset):
         ssl_issuer (None | str | Unset):
         ssl_tls_version (None | str | Unset):
         ssl_cipher_suite (None | str | Unset):
@@ -188,7 +187,7 @@ class CheckResponse:
         ssl_caa_status (None | str | Unset):
         security_headers_grade (None | str | Unset):
         security_headers_score (int | None | Unset):
-        domain_expiry (datetime.datetime | None | Unset):
+        domain_expiry (None | str | Unset):
         domain_registrar (None | str | Unset):
         domain_alert_enabled (bool | None | Unset):  Default: False.
         domain_alert_days (None | str | Unset):  Default: '30,14,7'.
@@ -231,8 +230,8 @@ class CheckResponse:
     id: int
     uuid: str
     status: CheckStatus
-    created_at: datetime.datetime
-    updated_at: datetime.datetime
+    created_at: str
+    updated_at: str
     pagespeed_enabled: bool | None | Unset = UNSET
     pagespeed_interval: int | None | Unset = UNSET
     pagespeed_budget_score: int | None | Unset = UNSET
@@ -332,12 +331,12 @@ class CheckResponse:
     pagespeed_results: CheckResponsePagespeedResultsType0 | None | Unset = UNSET
     pagespeed_score: int | None | Unset = UNSET
     pagespeed_grade: None | str | Unset = UNSET
-    last_ping: datetime.datetime | None | Unset = UNSET
+    last_ping: None | str | Unset = UNSET
     response_time: int | None | Unset = UNSET
-    last_start: datetime.datetime | None | Unset = UNSET
+    last_start: None | str | Unset = UNSET
     current_run_id: None | str | Unset = UNSET
     last_duration: int | None | Unset = UNSET
-    ssl_expiry: datetime.datetime | None | Unset = UNSET
+    ssl_expiry: None | str | Unset = UNSET
     ssl_issuer: None | str | Unset = UNSET
     ssl_tls_version: None | str | Unset = UNSET
     ssl_cipher_suite: None | str | Unset = UNSET
@@ -355,7 +354,7 @@ class CheckResponse:
     ssl_caa_status: None | str | Unset = UNSET
     security_headers_grade: None | str | Unset = UNSET
     security_headers_score: int | None | Unset = UNSET
-    domain_expiry: datetime.datetime | None | Unset = UNSET
+    domain_expiry: None | str | Unset = UNSET
     domain_registrar: None | str | Unset = UNSET
     domain_alert_enabled: bool | None | Unset = False
     domain_alert_days: None | str | Unset = "30,14,7"
@@ -445,9 +444,9 @@ class CheckResponse:
 
         status = self.status.value
 
-        created_at = self.created_at.isoformat()
+        created_at = self.created_at
 
-        updated_at = self.updated_at.isoformat()
+        updated_at = self.updated_at
 
         pagespeed_enabled: bool | None | Unset
         if isinstance(self.pagespeed_enabled, Unset):
@@ -1056,8 +1055,6 @@ class CheckResponse:
         last_ping: None | str | Unset
         if isinstance(self.last_ping, Unset):
             last_ping = UNSET
-        elif isinstance(self.last_ping, datetime.datetime):
-            last_ping = self.last_ping.isoformat()
         else:
             last_ping = self.last_ping
 
@@ -1070,8 +1067,6 @@ class CheckResponse:
         last_start: None | str | Unset
         if isinstance(self.last_start, Unset):
             last_start = UNSET
-        elif isinstance(self.last_start, datetime.datetime):
-            last_start = self.last_start.isoformat()
         else:
             last_start = self.last_start
 
@@ -1090,8 +1085,6 @@ class CheckResponse:
         ssl_expiry: None | str | Unset
         if isinstance(self.ssl_expiry, Unset):
             ssl_expiry = UNSET
-        elif isinstance(self.ssl_expiry, datetime.datetime):
-            ssl_expiry = self.ssl_expiry.isoformat()
         else:
             ssl_expiry = self.ssl_expiry
 
@@ -1200,8 +1193,6 @@ class CheckResponse:
         domain_expiry: None | str | Unset
         if isinstance(self.domain_expiry, Unset):
             domain_expiry = UNSET
-        elif isinstance(self.domain_expiry, datetime.datetime):
-            domain_expiry = self.domain_expiry.isoformat()
         else:
             domain_expiry = self.domain_expiry
 
@@ -1827,9 +1818,9 @@ class CheckResponse:
 
         status = CheckStatus(d.pop("status"))
 
-        created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
+        created_at = d.pop("created_at")
 
-        updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
+        updated_at = d.pop("updated_at")
 
         def _parse_pagespeed_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -2885,20 +2876,12 @@ class CheckResponse:
 
         pagespeed_grade = _parse_pagespeed_grade(d.pop("pagespeed_grade", UNSET))
 
-        def _parse_last_ping(data: object) -> datetime.datetime | None | Unset:
+        def _parse_last_ping(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                last_ping_type_0 = datetime.datetime.fromisoformat(data)
-
-                return last_ping_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         last_ping = _parse_last_ping(d.pop("last_ping", UNSET))
 
@@ -2911,20 +2894,12 @@ class CheckResponse:
 
         response_time = _parse_response_time(d.pop("response_time", UNSET))
 
-        def _parse_last_start(data: object) -> datetime.datetime | None | Unset:
+        def _parse_last_start(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                last_start_type_0 = datetime.datetime.fromisoformat(data)
-
-                return last_start_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         last_start = _parse_last_start(d.pop("last_start", UNSET))
 
@@ -2946,20 +2921,12 @@ class CheckResponse:
 
         last_duration = _parse_last_duration(d.pop("last_duration", UNSET))
 
-        def _parse_ssl_expiry(data: object) -> datetime.datetime | None | Unset:
+        def _parse_ssl_expiry(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                ssl_expiry_type_0 = datetime.datetime.fromisoformat(data)
-
-                return ssl_expiry_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         ssl_expiry = _parse_ssl_expiry(d.pop("ssl_expiry", UNSET))
 
@@ -3126,20 +3093,12 @@ class CheckResponse:
             d.pop("security_headers_score", UNSET)
         )
 
-        def _parse_domain_expiry(data: object) -> datetime.datetime | None | Unset:
+        def _parse_domain_expiry(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                domain_expiry_type_0 = datetime.datetime.fromisoformat(data)
-
-                return domain_expiry_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         domain_expiry = _parse_domain_expiry(d.pop("domain_expiry", UNSET))
 

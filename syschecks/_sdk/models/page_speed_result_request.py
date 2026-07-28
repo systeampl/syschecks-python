@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -31,12 +30,12 @@ class PageSpeedResultRequest:
                 Every field is optional: a timed-out or failed run still submits whatever it managed to
                 measure, and rejecting a partial run would throw away exactly the data a customer needs
                 to explain why their page is slow.
-            executed_at (datetime.datetime | None | Unset):
+            executed_at (None | str | Unset):
     """
 
     check_id: int
     pagespeed: PageSpeedPayload
-    executed_at: datetime.datetime | None | Unset = UNSET
+    executed_at: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -47,8 +46,6 @@ class PageSpeedResultRequest:
         executed_at: None | str | Unset
         if isinstance(self.executed_at, Unset):
             executed_at = UNSET
-        elif isinstance(self.executed_at, datetime.datetime):
-            executed_at = self.executed_at.isoformat()
         else:
             executed_at = self.executed_at
 
@@ -74,20 +71,12 @@ class PageSpeedResultRequest:
 
         pagespeed = PageSpeedPayload.from_dict(d.pop("pagespeed"))
 
-        def _parse_executed_at(data: object) -> datetime.datetime | None | Unset:
+        def _parse_executed_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                executed_at_type_0 = datetime.datetime.fromisoformat(data)
-
-                return executed_at_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(datetime.datetime | None | Unset, data)
+            return cast(None | str | Unset, data)
 
         executed_at = _parse_executed_at(d.pop("executed_at", UNSET))
 

@@ -1,4 +1,3 @@
-import datetime
 from http import HTTPStatus
 from typing import Any
 from urllib.parse import quote
@@ -16,8 +15,8 @@ def _get_kwargs(
     *,
     event_type: None | str | Unset = UNSET,
     service_name: None | str | Unset = UNSET,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
 ) -> dict[str, Any]:
@@ -41,8 +40,6 @@ def _get_kwargs(
     json_from_date: None | str | Unset
     if isinstance(from_date, Unset):
         json_from_date = UNSET
-    elif isinstance(from_date, datetime.datetime):
-        json_from_date = from_date.isoformat()
     else:
         json_from_date = from_date
     params["from_date"] = json_from_date
@@ -50,8 +47,6 @@ def _get_kwargs(
     json_to_date: None | str | Unset
     if isinstance(to_date, Unset):
         json_to_date = UNSET
-    elif isinstance(to_date, datetime.datetime):
-        json_to_date = to_date.isoformat()
     else:
         json_to_date = to_date
     params["to_date"] = json_to_date
@@ -108,8 +103,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     event_type: None | str | Unset = UNSET,
     service_name: None | str | Unset = UNSET,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
 ) -> Response[Any | HTTPValidationError]:
@@ -119,8 +114,8 @@ def sync_detailed(
         org_id (int):
         event_type (None | str | Unset):
         service_name (None | str | Unset):
-        from_date (datetime.datetime | None | Unset):
-        to_date (datetime.datetime | None | Unset):
+        from_date (None | str | Unset):
+        to_date (None | str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
 
@@ -155,8 +150,8 @@ def sync(
     client: AuthenticatedClient,
     event_type: None | str | Unset = UNSET,
     service_name: None | str | Unset = UNSET,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
 ) -> Any | HTTPValidationError | None:
@@ -166,8 +161,8 @@ def sync(
         org_id (int):
         event_type (None | str | Unset):
         service_name (None | str | Unset):
-        from_date (datetime.datetime | None | Unset):
-        to_date (datetime.datetime | None | Unset):
+        from_date (None | str | Unset):
+        to_date (None | str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
 
@@ -197,8 +192,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     event_type: None | str | Unset = UNSET,
     service_name: None | str | Unset = UNSET,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
 ) -> Response[Any | HTTPValidationError]:
@@ -208,8 +203,8 @@ async def asyncio_detailed(
         org_id (int):
         event_type (None | str | Unset):
         service_name (None | str | Unset):
-        from_date (datetime.datetime | None | Unset):
-        to_date (datetime.datetime | None | Unset):
+        from_date (None | str | Unset):
+        to_date (None | str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
 
@@ -242,8 +237,8 @@ async def asyncio(
     client: AuthenticatedClient,
     event_type: None | str | Unset = UNSET,
     service_name: None | str | Unset = UNSET,
-    from_date: datetime.datetime | None | Unset = UNSET,
-    to_date: datetime.datetime | None | Unset = UNSET,
+    from_date: None | str | Unset = UNSET,
+    to_date: None | str | Unset = UNSET,
     page: int | Unset = 1,
     per_page: int | Unset = 50,
 ) -> Any | HTTPValidationError | None:
@@ -253,8 +248,8 @@ async def asyncio(
         org_id (int):
         event_type (None | str | Unset):
         service_name (None | str | Unset):
-        from_date (datetime.datetime | None | Unset):
-        to_date (datetime.datetime | None | Unset):
+        from_date (None | str | Unset):
+        to_date (None | str | Unset):
         page (int | Unset):  Default: 1.
         per_page (int | Unset):  Default: 50.
 

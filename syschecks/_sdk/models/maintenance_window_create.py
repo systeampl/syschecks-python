@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import datetime
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
@@ -24,8 +23,8 @@ class MaintenanceWindowCreate:
     """
     Attributes:
         name (str):
-        start_time (datetime.datetime):
-        end_time (datetime.datetime):
+        start_time (str):
+        end_time (str):
         description (None | str | Unset):
         timezone (str | Unset):  Default: 'UTC'.
         organization_id (int | None | Unset):
@@ -37,8 +36,8 @@ class MaintenanceWindowCreate:
     """
 
     name: str
-    start_time: datetime.datetime
-    end_time: datetime.datetime
+    start_time: str
+    end_time: str
     description: None | str | Unset = UNSET
     timezone: str | Unset = "UTC"
     organization_id: int | None | Unset = UNSET
@@ -58,9 +57,9 @@ class MaintenanceWindowCreate:
 
         name = self.name
 
-        start_time = self.start_time.isoformat()
+        start_time = self.start_time
 
-        end_time = self.end_time.isoformat()
+        end_time = self.end_time
 
         description: None | str | Unset
         if isinstance(self.description, Unset):
@@ -149,9 +148,9 @@ class MaintenanceWindowCreate:
         d = dict(src_dict)
         name = d.pop("name")
 
-        start_time = datetime.datetime.fromisoformat(d.pop("start_time"))
+        start_time = d.pop("start_time")
 
-        end_time = datetime.datetime.fromisoformat(d.pop("end_time"))
+        end_time = d.pop("end_time")
 
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
