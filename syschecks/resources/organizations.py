@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from syschecks._sdk.models.agent_registration_token_response import AgentRegistrationTokenResponse
 from syschecks._sdk.models.audit_log_list_response import AuditLogListResponse
 from syschecks._sdk.models.bulk_add_members_request import BulkAddMembersRequest
 from syschecks._sdk.models.bulk_remove_members_request import BulkRemoveMembersRequest
@@ -94,7 +95,7 @@ class Organizations:
     def bulk_remove_project_members(self, org_id: int, project_id: int, *, body: BulkRemoveMembersRequest) -> Any | HTTPValidationError | None:
         return _bulk_remove_project_members.sync(client=self._client, org_id=org_id, project_id=project_id, body=body)
 
-    def create_org_agent_registration_token(self, org_id: int) -> Any | HTTPValidationError | None:
+    def create_org_agent_registration_token(self, org_id: int) -> AgentRegistrationTokenResponse | HTTPValidationError | None:
         return _create_org_agent_registration_token.sync(client=self._client, org_id=org_id)
 
     def create_organization(self, *, body: OrganizationCreate) -> HTTPValidationError | OrganizationWithPlanResponse | None:
@@ -222,7 +223,7 @@ class AsyncOrganizations:
     async def bulk_remove_project_members(self, org_id: int, project_id: int, *, body: BulkRemoveMembersRequest) -> Any | HTTPValidationError | None:
         return await _bulk_remove_project_members.asyncio(client=self._client, org_id=org_id, project_id=project_id, body=body)
 
-    async def create_org_agent_registration_token(self, org_id: int) -> Any | HTTPValidationError | None:
+    async def create_org_agent_registration_token(self, org_id: int) -> AgentRegistrationTokenResponse | HTTPValidationError | None:
         return await _create_org_agent_registration_token.asyncio(client=self._client, org_id=org_id)
 
     async def create_organization(self, *, body: OrganizationCreate) -> HTTPValidationError | OrganizationWithPlanResponse | None:

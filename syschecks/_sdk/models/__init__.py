@@ -13,6 +13,7 @@ from .admin_organization_update_custom_features_type_0 import (
 from .admin_user_update import AdminUserUpdate
 from .agent_heartbeat_request import AgentHeartbeatRequest
 from .agent_register_request import AgentRegisterRequest
+from .agent_registration_token_response import AgentRegistrationTokenResponse
 from .agent_results_request import AgentResultsRequest
 from .audit_action import AuditAction
 from .audit_log_list_response import AuditLogListResponse
@@ -384,6 +385,7 @@ __all__ = (
     "AdminUserUpdate",
     "AgentHeartbeatRequest",
     "AgentRegisterRequest",
+    "AgentRegistrationTokenResponse",
     "AgentResultsRequest",
     "AuditAction",
     "AuditLogListResponse",
