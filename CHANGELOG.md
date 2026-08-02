@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
 the public surface may change before `1.0`.
 
+## [0.1.0a8] - 2026-08-02
+
+### Fixed
+- Numeric fields de-serialize at full precision (spec now uses double, not float).
+
 ## [0.1.0a7] - 2026-07-28
 
 ### Fixed
