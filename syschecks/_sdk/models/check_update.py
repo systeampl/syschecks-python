@@ -89,6 +89,10 @@ class CheckUpdate:
         content_match_text (None | str | Unset):
         content_match_type (None | str | Unset):
         content_match_case_sensitive (bool | None | Unset):
+        content_change_enabled (bool | None | Unset):
+        content_change_severity (None | str | Unset):
+        content_ignore_patterns (list[str] | None | Unset):
+        geo_content_consistency_enabled (bool | None | Unset):
         http_method (None | str | Unset):
         http_headers (CheckUpdateHttpHeadersType0 | None | Unset):
         http_body (None | str | Unset):
@@ -194,6 +198,10 @@ class CheckUpdate:
     content_match_text: None | str | Unset = UNSET
     content_match_type: None | str | Unset = UNSET
     content_match_case_sensitive: bool | None | Unset = UNSET
+    content_change_enabled: bool | None | Unset = UNSET
+    content_change_severity: None | str | Unset = UNSET
+    content_ignore_patterns: list[str] | None | Unset = UNSET
+    geo_content_consistency_enabled: bool | None | Unset = UNSET
     http_method: None | str | Unset = UNSET
     http_headers: CheckUpdateHttpHeadersType0 | None | Unset = UNSET
     http_body: None | str | Unset = UNSET
@@ -591,6 +599,33 @@ class CheckUpdate:
             content_match_case_sensitive = UNSET
         else:
             content_match_case_sensitive = self.content_match_case_sensitive
+
+        content_change_enabled: bool | None | Unset
+        if isinstance(self.content_change_enabled, Unset):
+            content_change_enabled = UNSET
+        else:
+            content_change_enabled = self.content_change_enabled
+
+        content_change_severity: None | str | Unset
+        if isinstance(self.content_change_severity, Unset):
+            content_change_severity = UNSET
+        else:
+            content_change_severity = self.content_change_severity
+
+        content_ignore_patterns: list[str] | None | Unset
+        if isinstance(self.content_ignore_patterns, Unset):
+            content_ignore_patterns = UNSET
+        elif isinstance(self.content_ignore_patterns, list):
+            content_ignore_patterns = self.content_ignore_patterns
+
+        else:
+            content_ignore_patterns = self.content_ignore_patterns
+
+        geo_content_consistency_enabled: bool | None | Unset
+        if isinstance(self.geo_content_consistency_enabled, Unset):
+            geo_content_consistency_enabled = UNSET
+        else:
+            geo_content_consistency_enabled = self.geo_content_consistency_enabled
 
         http_method: None | str | Unset
         if isinstance(self.http_method, Unset):
@@ -1032,6 +1067,16 @@ class CheckUpdate:
             field_dict["content_match_type"] = content_match_type
         if content_match_case_sensitive is not UNSET:
             field_dict["content_match_case_sensitive"] = content_match_case_sensitive
+        if content_change_enabled is not UNSET:
+            field_dict["content_change_enabled"] = content_change_enabled
+        if content_change_severity is not UNSET:
+            field_dict["content_change_severity"] = content_change_severity
+        if content_ignore_patterns is not UNSET:
+            field_dict["content_ignore_patterns"] = content_ignore_patterns
+        if geo_content_consistency_enabled is not UNSET:
+            field_dict["geo_content_consistency_enabled"] = (
+                geo_content_consistency_enabled
+            )
         if http_method is not UNSET:
             field_dict["http_method"] = http_method
         if http_headers is not UNSET:
@@ -1732,6 +1777,58 @@ class CheckUpdate:
             d.pop("content_match_case_sensitive", UNSET)
         )
 
+        def _parse_content_change_enabled(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        content_change_enabled = _parse_content_change_enabled(
+            d.pop("content_change_enabled", UNSET)
+        )
+
+        def _parse_content_change_severity(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        content_change_severity = _parse_content_change_severity(
+            d.pop("content_change_severity", UNSET)
+        )
+
+        def _parse_content_ignore_patterns(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                content_ignore_patterns_type_0 = cast(list[str], data)
+
+                return content_ignore_patterns_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        content_ignore_patterns = _parse_content_ignore_patterns(
+            d.pop("content_ignore_patterns", UNSET)
+        )
+
+        def _parse_geo_content_consistency_enabled(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        geo_content_consistency_enabled = _parse_geo_content_consistency_enabled(
+            d.pop("geo_content_consistency_enabled", UNSET)
+        )
+
         def _parse_http_method(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -2376,6 +2473,10 @@ class CheckUpdate:
             content_match_text=content_match_text,
             content_match_type=content_match_type,
             content_match_case_sensitive=content_match_case_sensitive,
+            content_change_enabled=content_change_enabled,
+            content_change_severity=content_change_severity,
+            content_ignore_patterns=content_ignore_patterns,
+            geo_content_consistency_enabled=geo_content_consistency_enabled,
             http_method=http_method,
             http_headers=http_headers,
             http_body=http_body,

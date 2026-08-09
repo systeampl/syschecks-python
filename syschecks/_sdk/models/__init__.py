@@ -78,9 +78,6 @@ from .check_response_dns_records_config_type_0 import CheckResponseDnsRecordsCon
 from .check_response_dns_records_results_type_0 import (
     CheckResponseDnsRecordsResultsType0,
 )
-from .check_response_http_form_login_data_type_0 import (
-    CheckResponseHttpFormLoginDataType0,
-)
 from .check_response_http_headers_type_0 import CheckResponseHttpHeadersType0
 from .check_response_mail_results_type_0 import CheckResponseMailResultsType0
 from .check_response_oidc_config_type_0 import CheckResponseOidcConfigType0
@@ -428,7 +425,6 @@ __all__ = (
     "CheckResponseDnsApprovedSnapshotType0",
     "CheckResponseDnsRecordsConfigType0",
     "CheckResponseDnsRecordsResultsType0",
-    "CheckResponseHttpFormLoginDataType0",
     "CheckResponseHttpHeadersType0",
     "CheckResponseMailResultsType0",
     "CheckResponseOidcConfigType0",

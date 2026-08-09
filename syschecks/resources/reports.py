@@ -8,6 +8,8 @@ from syschecks._sdk.models.report_status_response import ReportStatusResponse
 from syschecks._sdk.models.scheduled_report_create import ScheduledReportCreate
 from syschecks._sdk.models.scheduled_report_response import ScheduledReportResponse
 from syschecks._sdk.models.scheduled_report_update import ScheduledReportUpdate
+from syschecks._sdk.types import UNSET
+from syschecks._sdk.types import Unset
 from typing import Any
 from .._sdk.api.reports import create_scheduled_report as _create_scheduled_report
 from .._sdk.api.reports import delete_report as _delete_report
@@ -46,8 +48,8 @@ class Reports:
     def list_reports(self) -> list[ReportResponse] | None:
         return _list_reports.sync(client=self._client)
 
-    def list_scheduled_reports(self) -> list[ScheduledReportResponse] | None:
-        return _list_scheduled_reports.sync(client=self._client)
+    def list_scheduled_reports(self, *, org_id: int | Unset | None = UNSET) -> HTTPValidationError | list[ScheduledReportResponse] | None:
+        return _list_scheduled_reports.sync(client=self._client, org_id=org_id)
 
     def send_scheduled_report_now_endpoint(self, report_id: int) -> Any | HTTPValidationError | None:
         return _send_scheduled_report_now_endpoint.sync(client=self._client, report_id=report_id)
@@ -81,8 +83,8 @@ class AsyncReports:
     async def list_reports(self) -> list[ReportResponse] | None:
         return await _list_reports.asyncio(client=self._client)
 
-    async def list_scheduled_reports(self) -> list[ScheduledReportResponse] | None:
-        return await _list_scheduled_reports.asyncio(client=self._client)
+    async def list_scheduled_reports(self, *, org_id: int | Unset | None = UNSET) -> HTTPValidationError | list[ScheduledReportResponse] | None:
+        return await _list_scheduled_reports.asyncio(client=self._client, org_id=org_id)
 
     async def send_scheduled_report_now_endpoint(self, report_id: int) -> Any | HTTPValidationError | None:
         return await _send_scheduled_report_now_endpoint.asyncio(client=self._client, report_id=report_id)

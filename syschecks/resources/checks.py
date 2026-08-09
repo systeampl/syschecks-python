@@ -162,7 +162,7 @@ class Checks:
     def get_slo_summary(self) -> SLOSummaryResponse | None:
         return _get_slo_summary.sync(client=self._client)
 
-    def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> Any | HTTPValidationError | None:
+    def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> HTTPValidationError | list[CheckResponse] | None:
         return _list_checks.sync(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, limit=limit, offset=offset)
 
     def refresh_check_slo(self, check_id: int, slo_id: int) -> HTTPValidationError | SLOStatusResponse | None:
@@ -305,7 +305,7 @@ class AsyncChecks:
     async def get_slo_summary(self) -> SLOSummaryResponse | None:
         return await _get_slo_summary.asyncio(client=self._client)
 
-    async def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> Any | HTTPValidationError | None:
+    async def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> HTTPValidationError | list[CheckResponse] | None:
         return await _list_checks.asyncio(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, limit=limit, offset=offset)
 
     async def refresh_check_slo(self, check_id: int, slo_id: int) -> HTTPValidationError | SLOStatusResponse | None:

@@ -34,9 +34,6 @@ if TYPE_CHECKING:
     from ..models.check_response_dns_records_results_type_0 import (
         CheckResponseDnsRecordsResultsType0,
     )
-    from ..models.check_response_http_form_login_data_type_0 import (
-        CheckResponseHttpFormLoginDataType0,
-    )
     from ..models.check_response_http_headers_type_0 import (
         CheckResponseHttpHeadersType0,
     )
@@ -107,13 +104,16 @@ class CheckResponse:
         ftp_passive (bool | None | Unset):  Default: True.
         http_form_login_enabled (bool | None | Unset):  Default: False.
         http_form_login_url (None | str | Unset):
-        http_form_login_data (CheckResponseHttpFormLoginDataType0 | None | Unset):
         http_form_login_success_text (None | str | Unset):
         http_form_check_after_login_url (None | str | Unset):
         content_match_enabled (bool | None | Unset):  Default: False.
         content_match_text (None | str | Unset):
         content_match_type (None | str | Unset):  Default: 'contains'.
         content_match_case_sensitive (bool | None | Unset):  Default: False.
+        content_change_enabled (bool | None | Unset):  Default: False.
+        content_change_severity (None | str | Unset):  Default: 'notify'.
+        content_ignore_patterns (list[str] | None | Unset):
+        geo_content_consistency_enabled (bool | None | Unset):  Default: False.
         http_method (None | str | Unset):  Default: 'GET'.
         http_headers (CheckResponseHttpHeadersType0 | None | Unset):
         http_body (None | str | Unset):
@@ -274,13 +274,16 @@ class CheckResponse:
     ftp_passive: bool | None | Unset = True
     http_form_login_enabled: bool | None | Unset = False
     http_form_login_url: None | str | Unset = UNSET
-    http_form_login_data: CheckResponseHttpFormLoginDataType0 | None | Unset = UNSET
     http_form_login_success_text: None | str | Unset = UNSET
     http_form_check_after_login_url: None | str | Unset = UNSET
     content_match_enabled: bool | None | Unset = False
     content_match_text: None | str | Unset = UNSET
     content_match_type: None | str | Unset = "contains"
     content_match_case_sensitive: bool | None | Unset = False
+    content_change_enabled: bool | None | Unset = False
+    content_change_severity: None | str | Unset = "notify"
+    content_ignore_patterns: list[str] | None | Unset = UNSET
+    geo_content_consistency_enabled: bool | None | Unset = False
     http_method: None | str | Unset = "GET"
     http_headers: CheckResponseHttpHeadersType0 | None | Unset = UNSET
     http_body: None | str | Unset = UNSET
@@ -416,9 +419,6 @@ class CheckResponse:
         )
         from ..models.check_response_dns_records_results_type_0 import (
             CheckResponseDnsRecordsResultsType0,
-        )
-        from ..models.check_response_http_form_login_data_type_0 import (
-            CheckResponseHttpFormLoginDataType0,
         )
         from ..models.check_response_http_headers_type_0 import (
             CheckResponseHttpHeadersType0,
@@ -686,14 +686,6 @@ class CheckResponse:
         else:
             http_form_login_url = self.http_form_login_url
 
-        http_form_login_data: dict[str, Any] | None | Unset
-        if isinstance(self.http_form_login_data, Unset):
-            http_form_login_data = UNSET
-        elif isinstance(self.http_form_login_data, CheckResponseHttpFormLoginDataType0):
-            http_form_login_data = self.http_form_login_data.to_dict()
-        else:
-            http_form_login_data = self.http_form_login_data
-
         http_form_login_success_text: None | str | Unset
         if isinstance(self.http_form_login_success_text, Unset):
             http_form_login_success_text = UNSET
@@ -729,6 +721,33 @@ class CheckResponse:
             content_match_case_sensitive = UNSET
         else:
             content_match_case_sensitive = self.content_match_case_sensitive
+
+        content_change_enabled: bool | None | Unset
+        if isinstance(self.content_change_enabled, Unset):
+            content_change_enabled = UNSET
+        else:
+            content_change_enabled = self.content_change_enabled
+
+        content_change_severity: None | str | Unset
+        if isinstance(self.content_change_severity, Unset):
+            content_change_severity = UNSET
+        else:
+            content_change_severity = self.content_change_severity
+
+        content_ignore_patterns: list[str] | None | Unset
+        if isinstance(self.content_ignore_patterns, Unset):
+            content_ignore_patterns = UNSET
+        elif isinstance(self.content_ignore_patterns, list):
+            content_ignore_patterns = self.content_ignore_patterns
+
+        else:
+            content_ignore_patterns = self.content_ignore_patterns
+
+        geo_content_consistency_enabled: bool | None | Unset
+        if isinstance(self.geo_content_consistency_enabled, Unset):
+            geo_content_consistency_enabled = UNSET
+        else:
+            geo_content_consistency_enabled = self.geo_content_consistency_enabled
 
         http_method: None | str | Unset
         if isinstance(self.http_method, Unset):
@@ -1528,8 +1547,6 @@ class CheckResponse:
             field_dict["http_form_login_enabled"] = http_form_login_enabled
         if http_form_login_url is not UNSET:
             field_dict["http_form_login_url"] = http_form_login_url
-        if http_form_login_data is not UNSET:
-            field_dict["http_form_login_data"] = http_form_login_data
         if http_form_login_success_text is not UNSET:
             field_dict["http_form_login_success_text"] = http_form_login_success_text
         if http_form_check_after_login_url is not UNSET:
@@ -1544,6 +1561,16 @@ class CheckResponse:
             field_dict["content_match_type"] = content_match_type
         if content_match_case_sensitive is not UNSET:
             field_dict["content_match_case_sensitive"] = content_match_case_sensitive
+        if content_change_enabled is not UNSET:
+            field_dict["content_change_enabled"] = content_change_enabled
+        if content_change_severity is not UNSET:
+            field_dict["content_change_severity"] = content_change_severity
+        if content_ignore_patterns is not UNSET:
+            field_dict["content_ignore_patterns"] = content_ignore_patterns
+        if geo_content_consistency_enabled is not UNSET:
+            field_dict["geo_content_consistency_enabled"] = (
+                geo_content_consistency_enabled
+            )
         if http_method is not UNSET:
             field_dict["http_method"] = http_method
         if http_headers is not UNSET:
@@ -1789,9 +1816,6 @@ class CheckResponse:
         )
         from ..models.check_response_dns_records_results_type_0 import (
             CheckResponseDnsRecordsResultsType0,
-        )
-        from ..models.check_response_http_form_login_data_type_0 import (
-            CheckResponseHttpFormLoginDataType0,
         )
         from ..models.check_response_http_headers_type_0 import (
             CheckResponseHttpHeadersType0,
@@ -2219,29 +2243,6 @@ class CheckResponse:
             d.pop("http_form_login_url", UNSET)
         )
 
-        def _parse_http_form_login_data(
-            data: object,
-        ) -> CheckResponseHttpFormLoginDataType0 | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                http_form_login_data_type_0 = (
-                    CheckResponseHttpFormLoginDataType0.from_dict(data)
-                )
-
-                return http_form_login_data_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(CheckResponseHttpFormLoginDataType0 | None | Unset, data)
-
-        http_form_login_data = _parse_http_form_login_data(
-            d.pop("http_form_login_data", UNSET)
-        )
-
         def _parse_http_form_login_success_text(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -2306,6 +2307,58 @@ class CheckResponse:
 
         content_match_case_sensitive = _parse_content_match_case_sensitive(
             d.pop("content_match_case_sensitive", UNSET)
+        )
+
+        def _parse_content_change_enabled(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        content_change_enabled = _parse_content_change_enabled(
+            d.pop("content_change_enabled", UNSET)
+        )
+
+        def _parse_content_change_severity(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        content_change_severity = _parse_content_change_severity(
+            d.pop("content_change_severity", UNSET)
+        )
+
+        def _parse_content_ignore_patterns(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                content_ignore_patterns_type_0 = cast(list[str], data)
+
+                return content_ignore_patterns_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        content_ignore_patterns = _parse_content_ignore_patterns(
+            d.pop("content_ignore_patterns", UNSET)
+        )
+
+        def _parse_geo_content_consistency_enabled(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        geo_content_consistency_enabled = _parse_geo_content_consistency_enabled(
+            d.pop("geo_content_consistency_enabled", UNSET)
         )
 
         def _parse_http_method(data: object) -> None | str | Unset:
@@ -3579,13 +3632,16 @@ class CheckResponse:
             ftp_passive=ftp_passive,
             http_form_login_enabled=http_form_login_enabled,
             http_form_login_url=http_form_login_url,
-            http_form_login_data=http_form_login_data,
             http_form_login_success_text=http_form_login_success_text,
             http_form_check_after_login_url=http_form_check_after_login_url,
             content_match_enabled=content_match_enabled,
             content_match_text=content_match_text,
             content_match_type=content_match_type,
             content_match_case_sensitive=content_match_case_sensitive,
+            content_change_enabled=content_change_enabled,
+            content_change_severity=content_change_severity,
+            content_ignore_patterns=content_ignore_patterns,
+            geo_content_consistency_enabled=geo_content_consistency_enabled,
             http_method=http_method,
             http_headers=http_headers,
             http_body=http_body,
