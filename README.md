@@ -27,7 +27,7 @@ sc.playbooks.create_playbook(org_id=1, body=...)
 ```
 
 Every endpoint is a method on its resource namespace (`sc.<resource>.<operation>()`),
-mirroring Stripe / Anthropic-style SDKs. Path parameters are positional, request
+mirroring Stripe-style SDKs. Path parameters are positional, request
 bodies and query filters are keyword arguments — all fully typed with autocomplete.
 
 ### Async

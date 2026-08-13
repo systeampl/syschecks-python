@@ -4,7 +4,7 @@
 The core (``syschecks/_sdk``) exposes one module per endpoint with functional
 ``sync``/``asyncio`` helpers that all take ``client=`` explicitly. That is a
 solid typed foundation but not a product-grade SDK surface. This script emits a
-Stripe/Anthropic-style facade so clients write::
+Stripe-style facade so clients write::
 
     syschecks = SyschecksClient(base_url=..., token=...)
     syschecks.checks.list_checks()
