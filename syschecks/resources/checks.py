@@ -23,6 +23,7 @@ from syschecks._sdk.models.test_alert_request import TestAlertRequest
 from syschecks._sdk.types import UNSET
 from syschecks._sdk.types import Unset
 from typing import Any
+from .._sdk.api.checks import acknowledge_check_slo as _acknowledge_check_slo
 from .._sdk.api.checks import add_check_dependency as _add_check_dependency
 from .._sdk.api.checks import add_check_provider_dependency as _add_check_provider_dependency
 from .._sdk.api.checks import approve_dns_snapshot as _approve_dns_snapshot
@@ -74,6 +75,9 @@ from .._sdk.api.checks import update_ssl_alerts as _update_ssl_alerts
 class Checks:
     def __init__(self, client) -> None:
         self._client = client
+
+    def acknowledge_check_slo(self, check_id: int) -> Any | HTTPValidationError | None:
+        return _acknowledge_check_slo.sync(client=self._client, check_id=check_id)
 
     def add_check_dependency(self, check_id: int, *, body: AddCheckDependencyBody) -> Any | HTTPValidationError | None:
         return _add_check_dependency.sync(client=self._client, check_id=check_id, body=body)
@@ -217,6 +221,9 @@ class Checks:
 class AsyncChecks:
     def __init__(self, client) -> None:
         self._client = client
+
+    async def acknowledge_check_slo(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _acknowledge_check_slo.asyncio(client=self._client, check_id=check_id)
 
     async def add_check_dependency(self, check_id: int, *, body: AddCheckDependencyBody) -> Any | HTTPValidationError | None:
         return await _add_check_dependency.asyncio(client=self._client, check_id=check_id, body=body)

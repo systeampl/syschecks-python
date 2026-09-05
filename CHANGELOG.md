@@ -4,6 +4,28 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
 the public surface may change before `1.0`.
 
+## [0.1.0a10] - 2026-09-05
+
+### Added
+- Selector-scoped content matching (DOM assertions) on `CheckCreate`, `CheckUpdate`
+  and `CheckResponse`: `content_match_selector`, `content_match_extract`,
+  `content_match_attribute`. `content_match_type` also accepts `equals`, `exists`
+  and `not_exists`, which require a selector (enforced by the API).
+- `sc.checks.acknowledge_check_slo(...)` for the SLO budget-alert acknowledgement.
+
+### Changed
+- `scripts/generate.sh` pins openapi-python-client to 0.29.0. 0.29.1 emits
+  `StrEnum`, which requires Python 3.11 and would break the declared 3.9 floor.
+
+## [0.1.0a9] - 2026-08-13
+
+### Added
+- Content monitoring fields: `content_change_enabled`, `content_change_severity`,
+  `content_ignore_patterns`, `geo_content_consistency_enabled`.
+
+### Changed
+- `sc.checks.list_checks(...)` returns parsed `CheckResponse` models instead of raw JSON.
+
 ## [0.1.0a8] - 2026-08-02
 
 ### Fixed

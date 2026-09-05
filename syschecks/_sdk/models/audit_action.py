@@ -2,6 +2,7 @@ from enum import Enum
 
 
 class AuditAction(str, Enum):
+    ACCOUNT_DELETE = "account.delete"
     ADMIN_IMPERSONATE = "admin.impersonate"
     ADMIN_USER_DELETE = "admin.user_delete"
     ADMIN_USER_UPDATE = "admin.user_update"

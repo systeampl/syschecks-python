@@ -116,3 +116,28 @@ def test_fluent_signatures_are_typed_not_varargs():
     assert "body" in sig.parameters
     kinds = {p.kind for p in sig.parameters.values()}
     assert inspect.Parameter.VAR_KEYWORD not in kinds
+
+
+def test_check_models_carry_selector_content_match_fields():
+    # DOM assertions: a field the generator never emitted is dropped silently on
+    # serialization, so assert it survives to_dict() rather than just existing.
+    from syschecks.models import CheckCreate, CheckResponse, CheckUpdate
+
+    payload = CheckCreate(
+        name="canonical",
+        project_id=1,
+        content_match_selector="link[rel=canonical]",
+        content_match_extract="attribute",
+        content_match_attribute="href",
+        content_match_type="equals",
+    ).to_dict()
+    assert payload["content_match_selector"] == "link[rel=canonical]"
+    assert payload["content_match_extract"] == "attribute"
+    assert payload["content_match_attribute"] == "href"
+    assert payload["content_match_type"] == "equals"
+
+    for model in (CheckUpdate, CheckResponse):
+        fields = inspect.signature(model.__init__).parameters
+        for field in ("content_match_selector", "content_match_extract",
+                      "content_match_attribute"):
+            assert field in fields, f"{model.__name__} is missing {field}"

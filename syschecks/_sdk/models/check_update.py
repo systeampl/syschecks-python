@@ -89,6 +89,9 @@ class CheckUpdate:
         content_match_text (None | str | Unset):
         content_match_type (None | str | Unset):
         content_match_case_sensitive (bool | None | Unset):
+        content_match_selector (None | str | Unset):
+        content_match_extract (None | str | Unset):
+        content_match_attribute (None | str | Unset):
         content_change_enabled (bool | None | Unset):
         content_change_severity (None | str | Unset):
         content_ignore_patterns (list[str] | None | Unset):
@@ -198,6 +201,9 @@ class CheckUpdate:
     content_match_text: None | str | Unset = UNSET
     content_match_type: None | str | Unset = UNSET
     content_match_case_sensitive: bool | None | Unset = UNSET
+    content_match_selector: None | str | Unset = UNSET
+    content_match_extract: None | str | Unset = UNSET
+    content_match_attribute: None | str | Unset = UNSET
     content_change_enabled: bool | None | Unset = UNSET
     content_change_severity: None | str | Unset = UNSET
     content_ignore_patterns: list[str] | None | Unset = UNSET
@@ -599,6 +605,24 @@ class CheckUpdate:
             content_match_case_sensitive = UNSET
         else:
             content_match_case_sensitive = self.content_match_case_sensitive
+
+        content_match_selector: None | str | Unset
+        if isinstance(self.content_match_selector, Unset):
+            content_match_selector = UNSET
+        else:
+            content_match_selector = self.content_match_selector
+
+        content_match_extract: None | str | Unset
+        if isinstance(self.content_match_extract, Unset):
+            content_match_extract = UNSET
+        else:
+            content_match_extract = self.content_match_extract
+
+        content_match_attribute: None | str | Unset
+        if isinstance(self.content_match_attribute, Unset):
+            content_match_attribute = UNSET
+        else:
+            content_match_attribute = self.content_match_attribute
 
         content_change_enabled: bool | None | Unset
         if isinstance(self.content_change_enabled, Unset):
@@ -1067,6 +1091,12 @@ class CheckUpdate:
             field_dict["content_match_type"] = content_match_type
         if content_match_case_sensitive is not UNSET:
             field_dict["content_match_case_sensitive"] = content_match_case_sensitive
+        if content_match_selector is not UNSET:
+            field_dict["content_match_selector"] = content_match_selector
+        if content_match_extract is not UNSET:
+            field_dict["content_match_extract"] = content_match_extract
+        if content_match_attribute is not UNSET:
+            field_dict["content_match_attribute"] = content_match_attribute
         if content_change_enabled is not UNSET:
             field_dict["content_change_enabled"] = content_change_enabled
         if content_change_severity is not UNSET:
@@ -1777,6 +1807,39 @@ class CheckUpdate:
             d.pop("content_match_case_sensitive", UNSET)
         )
 
+        def _parse_content_match_selector(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        content_match_selector = _parse_content_match_selector(
+            d.pop("content_match_selector", UNSET)
+        )
+
+        def _parse_content_match_extract(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        content_match_extract = _parse_content_match_extract(
+            d.pop("content_match_extract", UNSET)
+        )
+
+        def _parse_content_match_attribute(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        content_match_attribute = _parse_content_match_attribute(
+            d.pop("content_match_attribute", UNSET)
+        )
+
         def _parse_content_change_enabled(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -2473,6 +2536,9 @@ class CheckUpdate:
             content_match_text=content_match_text,
             content_match_type=content_match_type,
             content_match_case_sensitive=content_match_case_sensitive,
+            content_match_selector=content_match_selector,
+            content_match_extract=content_match_extract,
+            content_match_attribute=content_match_attribute,
             content_change_enabled=content_change_enabled,
             content_change_severity=content_change_severity,
             content_ignore_patterns=content_ignore_patterns,

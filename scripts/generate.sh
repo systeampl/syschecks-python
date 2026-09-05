@@ -15,6 +15,17 @@ if [[ ! -f "$SPEC" ]]; then
     exit 1
 fi
 
+# Generator is PINNED. 0.29.1 switched enums to `StrEnum`, which needs Python
+# 3.11 while this package declares requires-python >=3.9 — regenerating with it
+# silently breaks 3.9/3.10 consumers.
+readonly OPC_VERSION="0.29.0"
+have="$(openapi-python-client --version 2>/dev/null | awk '{print $NF}')"
+if [[ "$have" != "$OPC_VERSION" ]]; then
+    echo "openapi-python-client $OPC_VERSION required, found ${have:-none}" >&2
+    echo "  pip install openapi-python-client==$OPC_VERSION" >&2
+    exit 1
+fi
+
 echo ">> core: openapi-python-client -> syschecks/_sdk"
 rm -rf "$ROOT/syschecks/_sdk"
 ( cd "$ROOT/syschecks" && \

@@ -110,6 +110,9 @@ class CheckResponse:
         content_match_text (None | str | Unset):
         content_match_type (None | str | Unset):  Default: 'contains'.
         content_match_case_sensitive (bool | None | Unset):  Default: False.
+        content_match_selector (None | str | Unset):
+        content_match_extract (None | str | Unset):
+        content_match_attribute (None | str | Unset):
         content_change_enabled (bool | None | Unset):  Default: False.
         content_change_severity (None | str | Unset):  Default: 'notify'.
         content_ignore_patterns (list[str] | None | Unset):
@@ -215,6 +218,7 @@ class CheckResponse:
         assigned_agent_mode (None | str | Unset):
         agent_location_statuses (CheckResponseAgentLocationStatusesType0 | None | Unset):
         geo_excluded_locations (list[int] | None | Unset):
+        content_baseline_empty (bool | None | Unset):
         escalation_policy_id (int | None | Unset):
         dns_approved_snapshot (CheckResponseDnsApprovedSnapshotType0 | None | Unset):
         dns_change_detection_enabled (bool | None | Unset):  Default: False.
@@ -280,6 +284,9 @@ class CheckResponse:
     content_match_text: None | str | Unset = UNSET
     content_match_type: None | str | Unset = "contains"
     content_match_case_sensitive: bool | None | Unset = False
+    content_match_selector: None | str | Unset = UNSET
+    content_match_extract: None | str | Unset = UNSET
+    content_match_attribute: None | str | Unset = UNSET
     content_change_enabled: bool | None | Unset = False
     content_change_severity: None | str | Unset = "notify"
     content_ignore_patterns: list[str] | None | Unset = UNSET
@@ -387,6 +394,7 @@ class CheckResponse:
         UNSET
     )
     geo_excluded_locations: list[int] | None | Unset = UNSET
+    content_baseline_empty: bool | None | Unset = UNSET
     escalation_policy_id: int | None | Unset = UNSET
     dns_approved_snapshot: CheckResponseDnsApprovedSnapshotType0 | None | Unset = UNSET
     dns_change_detection_enabled: bool | None | Unset = False
@@ -721,6 +729,24 @@ class CheckResponse:
             content_match_case_sensitive = UNSET
         else:
             content_match_case_sensitive = self.content_match_case_sensitive
+
+        content_match_selector: None | str | Unset
+        if isinstance(self.content_match_selector, Unset):
+            content_match_selector = UNSET
+        else:
+            content_match_selector = self.content_match_selector
+
+        content_match_extract: None | str | Unset
+        if isinstance(self.content_match_extract, Unset):
+            content_match_extract = UNSET
+        else:
+            content_match_extract = self.content_match_extract
+
+        content_match_attribute: None | str | Unset
+        if isinstance(self.content_match_attribute, Unset):
+            content_match_attribute = UNSET
+        else:
+            content_match_attribute = self.content_match_attribute
 
         content_change_enabled: bool | None | Unset
         if isinstance(self.content_change_enabled, Unset):
@@ -1388,6 +1414,12 @@ class CheckResponse:
         else:
             geo_excluded_locations = self.geo_excluded_locations
 
+        content_baseline_empty: bool | None | Unset
+        if isinstance(self.content_baseline_empty, Unset):
+            content_baseline_empty = UNSET
+        else:
+            content_baseline_empty = self.content_baseline_empty
+
         escalation_policy_id: int | None | Unset
         if isinstance(self.escalation_policy_id, Unset):
             escalation_policy_id = UNSET
@@ -1561,6 +1593,12 @@ class CheckResponse:
             field_dict["content_match_type"] = content_match_type
         if content_match_case_sensitive is not UNSET:
             field_dict["content_match_case_sensitive"] = content_match_case_sensitive
+        if content_match_selector is not UNSET:
+            field_dict["content_match_selector"] = content_match_selector
+        if content_match_extract is not UNSET:
+            field_dict["content_match_extract"] = content_match_extract
+        if content_match_attribute is not UNSET:
+            field_dict["content_match_attribute"] = content_match_attribute
         if content_change_enabled is not UNSET:
             field_dict["content_change_enabled"] = content_change_enabled
         if content_change_severity is not UNSET:
@@ -1773,6 +1811,8 @@ class CheckResponse:
             field_dict["agent_location_statuses"] = agent_location_statuses
         if geo_excluded_locations is not UNSET:
             field_dict["geo_excluded_locations"] = geo_excluded_locations
+        if content_baseline_empty is not UNSET:
+            field_dict["content_baseline_empty"] = content_baseline_empty
         if escalation_policy_id is not UNSET:
             field_dict["escalation_policy_id"] = escalation_policy_id
         if dns_approved_snapshot is not UNSET:
@@ -2307,6 +2347,39 @@ class CheckResponse:
 
         content_match_case_sensitive = _parse_content_match_case_sensitive(
             d.pop("content_match_case_sensitive", UNSET)
+        )
+
+        def _parse_content_match_selector(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        content_match_selector = _parse_content_match_selector(
+            d.pop("content_match_selector", UNSET)
+        )
+
+        def _parse_content_match_extract(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        content_match_extract = _parse_content_match_extract(
+            d.pop("content_match_extract", UNSET)
+        )
+
+        def _parse_content_match_attribute(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        content_match_attribute = _parse_content_match_attribute(
+            d.pop("content_match_attribute", UNSET)
         )
 
         def _parse_content_change_enabled(data: object) -> bool | None | Unset:
@@ -3456,6 +3529,17 @@ class CheckResponse:
             d.pop("geo_excluded_locations", UNSET)
         )
 
+        def _parse_content_baseline_empty(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        content_baseline_empty = _parse_content_baseline_empty(
+            d.pop("content_baseline_empty", UNSET)
+        )
+
         def _parse_escalation_policy_id(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -3638,6 +3722,9 @@ class CheckResponse:
             content_match_text=content_match_text,
             content_match_type=content_match_type,
             content_match_case_sensitive=content_match_case_sensitive,
+            content_match_selector=content_match_selector,
+            content_match_extract=content_match_extract,
+            content_match_attribute=content_match_attribute,
             content_change_enabled=content_change_enabled,
             content_change_severity=content_change_severity,
             content_ignore_patterns=content_ignore_patterns,
@@ -3743,6 +3830,7 @@ class CheckResponse:
             assigned_agent_mode=assigned_agent_mode,
             agent_location_statuses=agent_location_statuses,
             geo_excluded_locations=geo_excluded_locations,
+            content_baseline_empty=content_baseline_empty,
             escalation_policy_id=escalation_policy_id,
             dns_approved_snapshot=dns_approved_snapshot,
             dns_change_detection_enabled=dns_change_detection_enabled,

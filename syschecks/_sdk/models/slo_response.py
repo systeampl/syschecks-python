@@ -35,6 +35,10 @@ class SLOResponse:
         last_computed_at (None | str | Unset):
         created_at (None | str | Unset):
         updated_at (None | str | Unset):
+        exhausted_alert_active (bool | Unset):  Default: False.
+        warn_alert_active (bool | Unset):  Default: False.
+        burn_rate_alert_active (bool | Unset):  Default: False.
+        alerts_acknowledged_at (None | str | Unset):
     """
 
     id: int
@@ -56,6 +60,10 @@ class SLOResponse:
     last_computed_at: None | str | Unset = UNSET
     created_at: None | str | Unset = UNSET
     updated_at: None | str | Unset = UNSET
+    exhausted_alert_active: bool | Unset = False
+    warn_alert_active: bool | Unset = False
+    burn_rate_alert_active: bool | Unset = False
+    alerts_acknowledged_at: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -125,6 +133,18 @@ class SLOResponse:
         else:
             updated_at = self.updated_at
 
+        exhausted_alert_active = self.exhausted_alert_active
+
+        warn_alert_active = self.warn_alert_active
+
+        burn_rate_alert_active = self.burn_rate_alert_active
+
+        alerts_acknowledged_at: None | str | Unset
+        if isinstance(self.alerts_acknowledged_at, Unset):
+            alerts_acknowledged_at = UNSET
+        else:
+            alerts_acknowledged_at = self.alerts_acknowledged_at
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -157,6 +177,14 @@ class SLOResponse:
             field_dict["created_at"] = created_at
         if updated_at is not UNSET:
             field_dict["updated_at"] = updated_at
+        if exhausted_alert_active is not UNSET:
+            field_dict["exhausted_alert_active"] = exhausted_alert_active
+        if warn_alert_active is not UNSET:
+            field_dict["warn_alert_active"] = warn_alert_active
+        if burn_rate_alert_active is not UNSET:
+            field_dict["burn_rate_alert_active"] = burn_rate_alert_active
+        if alerts_acknowledged_at is not UNSET:
+            field_dict["alerts_acknowledged_at"] = alerts_acknowledged_at
 
         return field_dict
 
@@ -256,6 +284,23 @@ class SLOResponse:
 
         updated_at = _parse_updated_at(d.pop("updated_at", UNSET))
 
+        exhausted_alert_active = d.pop("exhausted_alert_active", UNSET)
+
+        warn_alert_active = d.pop("warn_alert_active", UNSET)
+
+        burn_rate_alert_active = d.pop("burn_rate_alert_active", UNSET)
+
+        def _parse_alerts_acknowledged_at(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        alerts_acknowledged_at = _parse_alerts_acknowledged_at(
+            d.pop("alerts_acknowledged_at", UNSET)
+        )
+
         slo_response = cls(
             id=id,
             check_id=check_id,
@@ -276,6 +321,10 @@ class SLOResponse:
             last_computed_at=last_computed_at,
             created_at=created_at,
             updated_at=updated_at,
+            exhausted_alert_active=exhausted_alert_active,
+            warn_alert_active=warn_alert_active,
+            burn_rate_alert_active=burn_rate_alert_active,
+            alerts_acknowledged_at=alerts_acknowledged_at,
         )
 
         slo_response.additional_properties = d
