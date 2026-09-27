@@ -141,3 +141,15 @@ def test_check_models_carry_selector_content_match_fields():
         for field in ("content_match_selector", "content_match_extract",
                       "content_match_attribute"):
             assert field in fields, f"{model.__name__} is missing {field}"
+
+
+def test_check_create_leaves_unset_geo_monitoring_to_the_server():
+    # Unset geo_monitoring_enabled must not be serialised: the server then applies the
+    # same per-type default as the web UI (Terraform, Ansible and Salt do the same).
+    from syschecks.models import CheckCreate
+
+    body = CheckCreate(name="c", project_id=1, type_="uptime").to_dict()
+    assert "geo_monitoring_enabled" not in body
+
+    body = CheckCreate(name="c", project_id=1, type_="uptime", geo_monitoring_enabled=False).to_dict()
+    assert body["geo_monitoring_enabled"] is False

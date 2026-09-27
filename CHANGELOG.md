@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
 the public surface may change before `1.0`.
 
+## [Unreleased]
+
+### Changed
+- `CheckCreate.geo_monitoring_enabled` is no longer sent as `false` when you leave it
+  unset. The server then applies the same per-type default as the web UI (geo on for
+  network checks, off for heartbeat/mail/ping/database and private-agent checks), like
+  the Terraform, Ansible and Salt integrations. Pass `False` to keep the old behaviour.
+
 ## [0.1.0a10] - 2026-09-05
 
 ### Added

@@ -131,7 +131,7 @@ class CheckCreate:
         assigned_agent_id (int | None | Unset):
         assigned_agent_ids (list[int] | None | Unset):
         check_source_critical (CheckCreateCheckSourceCriticalType0 | None | Unset):
-        geo_monitoring_enabled (bool | None | Unset):  Default: False.
+        geo_monitoring_enabled (bool | None | Unset):
         ssl_verify (bool | None | Unset):  Default: True.
         alert_after_failures (int | None | Unset):  Default: 1.
         flap_detection_enabled (bool | None | Unset):  Default: False.
@@ -239,7 +239,7 @@ class CheckCreate:
     assigned_agent_id: int | None | Unset = UNSET
     assigned_agent_ids: list[int] | None | Unset = UNSET
     check_source_critical: CheckCreateCheckSourceCriticalType0 | None | Unset = UNSET
-    geo_monitoring_enabled: bool | None | Unset = False
+    geo_monitoring_enabled: bool | None | Unset = UNSET
     ssl_verify: bool | None | Unset = True
     alert_after_failures: int | None | Unset = 1
     flap_detection_enabled: bool | None | Unset = False
