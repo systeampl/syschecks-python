@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
 the public surface may change before `1.0`.
 
+## [0.1.0a12] - 2026-12-11
+
+### Fixed
+- Updated `README.md`, `syschecks/client.py` docstrings, and `scripts/gen_facade.py` to use the canonical `https://syschecks.com` API root and `pat_...` personal access token prefix instead of the non-existent `api` subdomain and `sk` prefix.
+- Added a unit test (`tests/test_doc_hygiene.py`) and CI guard that fail if the non-existent `api` subdomain or `sk` token prefix reappears in repository files.
+
 ## [0.1.0a11] - 2026-12-11
 
 Regenerated from the fail-closed curated OpenAPI spec (`healtchecks/tools/openapi/syschecks-openapi.json`, `backend_source_sha: 092977b31a4501727e6a0468b49be86a3de856b4`, `curated_sha256: 23378ac9c04f8eb9bdc664a21b3e1895aa75919660165f460d9b219628104c7a`).

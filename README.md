@@ -17,7 +17,7 @@ pip install syschecks
 from syschecks import SyschecksClient
 from syschecks.models import CheckCreate
 
-sc = SyschecksClient(base_url="https://api.syschecks.com", token="sk_...")
+sc = SyschecksClient(base_url="https://syschecks.com", token="pat_...")
 
 checks = sc.checks.list_checks()
 check = sc.checks.create_new_check(body=CheckCreate(name="api-prod", ...))
@@ -35,7 +35,7 @@ bodies and query filters are keyword arguments — all fully typed with autocomp
 ```python
 from syschecks import AsyncSyschecksClient
 
-async with AsyncSyschecksClient(base_url="https://api.syschecks.com", token="sk_...") as sc:
+async with AsyncSyschecksClient(base_url="https://syschecks.com", token="pat_...") as sc:
     checks = await sc.checks.list_checks()
 ```
 
