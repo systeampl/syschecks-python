@@ -310,7 +310,7 @@ def test_validation_422_and_unexpected_status_error():
     assert b"Insufficient permissions" in exc_info.value.content
 
 
-def test_security_boundary_no_admin_models_or_forbidden_routes_or_strenum():
+def test_security_boundary_no_admin_models_or_forbidden_routes():
     forbidden_model_re = re.compile(r"^(Admin|BillingMode|CustomPrice|OrgPlanOverride)")
     leaked_models = [name for name in models.__all__ if forbidden_model_re.search(name)]
     assert not leaked_models, f"Forbidden models leaked into SDK: {leaked_models}"
@@ -327,14 +327,10 @@ def test_security_boundary_no_admin_models_or_forbidden_routes_or_strenum():
         "/imports/opsgenie",
     )
     leaked_routes = []
-    strenum_hits = []
     for py_file in sdk_root.rglob("*.py"):
         text = py_file.read_text(encoding="utf-8")
-        if "StrEnum" in text:
-            strenum_hits.append(str(py_file.relative_to(sdk_root)))
         for fp in forbidden_paths:
             if fp in text:
                 leaked_routes.append((str(py_file.relative_to(sdk_root)), fp))
 
     assert not leaked_routes, f"Forbidden routes found in generated SDK: {leaked_routes}"
-    assert not strenum_hits, f"StrEnum breaks Python 3.10 floor: {strenum_hits}"

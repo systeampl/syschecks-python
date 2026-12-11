@@ -9,7 +9,7 @@ the public surface may change before `1.0`.
 Regenerated from the fail-closed curated OpenAPI spec (`healtchecks/tools/openapi/syschecks-openapi.json`, `backend_source_sha: 092977b31a4501727e6a0468b49be86a3de856b4`, `curated_sha256: 23378ac9c04f8eb9bdc664a21b3e1895aa75919660165f460d9b219628104c7a`).
 
 ### Breaking Changes
-- **Minimum Python version raised to `>=3.10`:** Dropped Python 3.9 (EOL October 2025). The generated client (`openapi-python-client==0.29.0`) uses PEP 604 `X | Y` unions in `types.py` aliases, annotations, and runtime `cast(...)` calls, which require Python 3.10+. Added direct `typing-extensions>=4.0` dependency for `Self` on Python 3.10 and a CI matrix testing Python 3.10-3.13.
+- **Minimum Python version raised to `>=3.11`:** Dropped EOL Python 3.9 (EOL October 2025) and EOL Python 3.10 (EOL October 2026) so the package supports only actively maintained CPython releases (`3.11`-`3.14`). Declared direct `typing-extensions>=4.0` dependency (used by generated models) and added a CI matrix testing built wheels on Python `3.11`, `3.12`, `3.13`, and `3.14`.
 - **Removed non-SDK / internal / public-web / credential-minting surfaces** under the fail-closed curation policy:
   - Removed the `metrics` namespace (`GET /api/metrics/{metrics_key}` token-in-URL and project metrics-key management).
   - Removed `profile.update_password`, `checks.rotate_check_uuid`, `notification_channels.rotate_webhook_secret`, `notification_channels.test_smtp_connection`, `organizations` PAT token/invitation/import/export/transfer routes, `incidents` token-in-URL ACK routes, `postmortems` public share routes, and anonymous `/api/status-pages/public/*` / `by-domain` routes.
