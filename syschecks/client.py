@@ -31,7 +31,7 @@ class SyschecksClient:
 
     Example::
 
-        sc = SyschecksClient(base_url="https://api.syschecks.com", token="sk_...")
+        sc = SyschecksClient(base_url="https://syschecks.com", token="pat_...")
         sc.checks.list_checks()
 
     On an unexpected HTTP status the underlying call raises ``SyschecksError``.
@@ -82,7 +82,7 @@ class AsyncSyschecksClient:
 
     Example::
 
-        async with AsyncSyschecksClient(base_url="...", token="sk_...") as sc:
+        async with AsyncSyschecksClient(base_url="https://syschecks.com", token="pat_...") as sc:
             await sc.checks.list_checks()
     """
 
