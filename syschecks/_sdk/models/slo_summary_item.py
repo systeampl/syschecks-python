@@ -20,8 +20,8 @@ class SLOSummaryItem:
         check_name (str):
         slo_met (bool):
         budget_remaining_pct (float | None | Unset):
-        target_percentage (float | None | Unset):
         current_uptime_pct (float | None | Unset):
+        target_percentage (float | None | Unset):
         window_days (int | None | Unset):
     """
 
@@ -29,8 +29,8 @@ class SLOSummaryItem:
     check_name: str
     slo_met: bool
     budget_remaining_pct: float | None | Unset = UNSET
-    target_percentage: float | None | Unset = UNSET
     current_uptime_pct: float | None | Unset = UNSET
+    target_percentage: float | None | Unset = UNSET
     window_days: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -47,17 +47,17 @@ class SLOSummaryItem:
         else:
             budget_remaining_pct = self.budget_remaining_pct
 
-        target_percentage: float | None | Unset
-        if isinstance(self.target_percentage, Unset):
-            target_percentage = UNSET
-        else:
-            target_percentage = self.target_percentage
-
         current_uptime_pct: float | None | Unset
         if isinstance(self.current_uptime_pct, Unset):
             current_uptime_pct = UNSET
         else:
             current_uptime_pct = self.current_uptime_pct
+
+        target_percentage: float | None | Unset
+        if isinstance(self.target_percentage, Unset):
+            target_percentage = UNSET
+        else:
+            target_percentage = self.target_percentage
 
         window_days: int | None | Unset
         if isinstance(self.window_days, Unset):
@@ -76,10 +76,10 @@ class SLOSummaryItem:
         )
         if budget_remaining_pct is not UNSET:
             field_dict["budget_remaining_pct"] = budget_remaining_pct
-        if target_percentage is not UNSET:
-            field_dict["target_percentage"] = target_percentage
         if current_uptime_pct is not UNSET:
             field_dict["current_uptime_pct"] = current_uptime_pct
+        if target_percentage is not UNSET:
+            field_dict["target_percentage"] = target_percentage
         if window_days is not UNSET:
             field_dict["window_days"] = window_days
 
@@ -105,15 +105,6 @@ class SLOSummaryItem:
             d.pop("budget_remaining_pct", UNSET)
         )
 
-        def _parse_target_percentage(data: object) -> float | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(float | None | Unset, data)
-
-        target_percentage = _parse_target_percentage(d.pop("target_percentage", UNSET))
-
         def _parse_current_uptime_pct(data: object) -> float | None | Unset:
             if data is None:
                 return data
@@ -124,6 +115,15 @@ class SLOSummaryItem:
         current_uptime_pct = _parse_current_uptime_pct(
             d.pop("current_uptime_pct", UNSET)
         )
+
+        def _parse_target_percentage(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        target_percentage = _parse_target_percentage(d.pop("target_percentage", UNSET))
 
         def _parse_window_days(data: object) -> int | None | Unset:
             if data is None:
@@ -139,8 +139,8 @@ class SLOSummaryItem:
             check_name=check_name,
             slo_met=slo_met,
             budget_remaining_pct=budget_remaining_pct,
-            target_percentage=target_percentage,
             current_uptime_pct=current_uptime_pct,
+            target_percentage=target_percentage,
             window_days=window_days,
         )
 

@@ -6,7 +6,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.contact_method_create import ContactMethodCreate
-from ...models.contact_method_response import ContactMethodResponse
+from ...models.contact_method_created_response import ContactMethodCreatedResponse
 from ...models.http_validation_error import HTTPValidationError
 from ...types import Response
 
@@ -32,9 +32,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ContactMethodResponse | HTTPValidationError | None:
+) -> ContactMethodCreatedResponse | HTTPValidationError | None:
     if response.status_code == 201:
-        response_201 = ContactMethodResponse.from_dict(response.json())
+        response_201 = ContactMethodCreatedResponse.from_dict(response.json())
 
         return response_201
 
@@ -51,7 +51,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ContactMethodResponse | HTTPValidationError]:
+) -> Response[ContactMethodCreatedResponse | HTTPValidationError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -64,7 +64,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: ContactMethodCreate,
-) -> Response[ContactMethodResponse | HTTPValidationError]:
+) -> Response[ContactMethodCreatedResponse | HTTPValidationError]:
     """Create Contact Method
 
     Args:
@@ -75,7 +75,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ContactMethodResponse | HTTPValidationError]
+        Response[ContactMethodCreatedResponse | HTTPValidationError]
     """
 
     kwargs = _get_kwargs(
@@ -93,7 +93,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: ContactMethodCreate,
-) -> ContactMethodResponse | HTTPValidationError | None:
+) -> ContactMethodCreatedResponse | HTTPValidationError | None:
     """Create Contact Method
 
     Args:
@@ -104,7 +104,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ContactMethodResponse | HTTPValidationError
+        ContactMethodCreatedResponse | HTTPValidationError
     """
 
     return sync_detailed(
@@ -117,7 +117,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: ContactMethodCreate,
-) -> Response[ContactMethodResponse | HTTPValidationError]:
+) -> Response[ContactMethodCreatedResponse | HTTPValidationError]:
     """Create Contact Method
 
     Args:
@@ -128,7 +128,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ContactMethodResponse | HTTPValidationError]
+        Response[ContactMethodCreatedResponse | HTTPValidationError]
     """
 
     kwargs = _get_kwargs(
@@ -144,7 +144,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: ContactMethodCreate,
-) -> ContactMethodResponse | HTTPValidationError | None:
+) -> ContactMethodCreatedResponse | HTTPValidationError | None:
     """Create Contact Method
 
     Args:
@@ -155,7 +155,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ContactMethodResponse | HTTPValidationError
+        ContactMethodCreatedResponse | HTTPValidationError
     """
 
     return (

@@ -4,13 +4,36 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
 the public surface may change before `1.0`.
 
-## [Unreleased]
+## [0.1.0a11] - 2026-12-11
+
+Regenerated from the fail-closed curated OpenAPI spec (`healtchecks/tools/openapi/syschecks-openapi.json`, `backend_source_sha: 092977b31a4501727e6a0468b49be86a3de856b4`, `curated_sha256: 23378ac9c04f8eb9bdc664a21b3e1895aa75919660165f460d9b219628104c7a`).
+
+### Breaking Changes
+- **Minimum Python version raised to `>=3.10`:** Dropped Python 3.9 (EOL October 2025). The generated client (`openapi-python-client==0.29.0`) uses PEP 604 `X | Y` unions in `types.py` aliases, annotations, and runtime `cast(...)` calls, which require Python 3.10+. Added direct `typing-extensions>=4.0` dependency for `Self` on Python 3.10 and a CI matrix testing Python 3.10-3.13.
+- **Removed non-SDK / internal / public-web / credential-minting surfaces** under the fail-closed curation policy:
+  - Removed the `metrics` namespace (`GET /api/metrics/{metrics_key}` token-in-URL and project metrics-key management).
+  - Removed `profile.update_password`, `checks.rotate_check_uuid`, `notification_channels.rotate_webhook_secret`, `notification_channels.test_smtp_connection`, `organizations` PAT token/invitation/import/export/transfer routes, `incidents` token-in-URL ACK routes, `postmortems` public share routes, and anonymous `/api/status-pages/public/*` / `by-domain` routes.
+- **Renamed schema:** `MaintenanceWindowResponse` was renamed to `MaintenanceWindowOut` by the backend. A deprecated alias `syschecks.models.MaintenanceWindowResponse = MaintenanceWindowOut` is kept for source compatibility.
+- **Strict playbook schemas:** `PlaybookCreate` and `PlaybookUpdate` now use typed `PlaybookConditions` (`{logic, conditions}` with `PlaybookConditionOperator`) instead of untyped dicts, and the backend rejects unknown keys (`additionalProperties: false`).
+- **Nullable on-call participant `user_id`:** `ParticipantSchema.user_id`, `OncallScheduleParticipantResponse.user_id`, and `OncallScheduleLayerParticipantResponse.user_id` are now `int | None` to represent pending invited members (`pending_membership_id`).
+- **Updated return type:** `contact_methods.create_contact_method` now returns `ContactMethodCreatedResponse` (which includes `verification_sent`) instead of `ContactMethodResponse`. Update type annotations or `isinstance(..., ContactMethodResponse)` checks to `ContactMethodCreatedResponse` (all base contact-method fields are preserved).
+- **Updated query parameters:** `status_pages.get_domain_status`, `status_pages.verify_custom_domain`, `war_rooms.test_warroom_bot`, and `incidents.list_incidents` accept new optional query parameters (`check_live`, `provider`, `check_id`).
 
 ### Changed
 - `CheckCreate.geo_monitoring_enabled` is no longer sent as `false` when you leave it
   unset. The server then applies the same per-type default as the web UI (geo on for
   network checks, off for heartbeat/mail/ping/database and private-agent checks), like
   the Terraform, Ansible and Salt integrations. Pass `False` to keep the old behaviour.
+
+### Added
+- `CheckCreate` / `CheckUpdate` / `CheckResponse`: `bot_ua_comparison_enabled`, `bot_ua_interval`, `geo_excluded_locations` (now also on create), plus `checks.bulk_check_action`, `get_check_heatmap`, `get_region_percentiles`, `get_check_agent_events`, `get_ping_source`, `get_status_grid`.
+- `StatusPageCreate` / `StatusPageUpdate` / `StatusPageResponse`: `organization_id` (on create), `accent_color`, `theme`, `custom_domain_warning`, optional `check_ids`, plus Status Pages v2 components, component groups, incidents, maintenance announcements, and chat subscribers.
+- `OrganizationSettingsResponse` / `OrganizationSettingsUpdate`: `uptime_exclude_maintenance`, `slo_exclude_maintenance`, `warroom_jitsi_base_url`, `warroom_msteams_organizer_user_id`.
+- `EscalationPolicy*`: `reminder_interval_minutes`.
+- `MaintenanceWindowCreate` / `Update` / `Out`: `show_on_status_page`, `managed_by_status_page_id`.
+- `Schedule*` / `Layer*`: `rotation_start`, `rotation_end`, `rotation_length`, `rotation_unit`, `pending_membership_id`.
+- `integration_keys.update_integration_key` (`PATCH`) and `alert_timeout_seconds`.
+- `PlaybookCreate.is_active`.
 
 ## [0.1.0a10] - 2026-09-05
 

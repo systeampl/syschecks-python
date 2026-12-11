@@ -23,26 +23,26 @@ T = TypeVar("T", bound="NotificationChannelResponse")
 class NotificationChannelResponse:
     """
     Attributes:
-        id (int):
-        name (str):
         channel_type (ChannelType):
-        is_active (bool):
-        user_id (int):
         created_at (str):
+        id (int):
+        is_active (bool):
+        name (str):
         updated_at (str):
+        user_id (int):
         config (None | NotificationChannelResponseConfigType0 | Unset):
         organization_id (int | None | Unset):
         organization_name (None | str | Unset):
         owner_email (None | str | Unset):
     """
 
-    id: int
-    name: str
     channel_type: ChannelType
-    is_active: bool
-    user_id: int
     created_at: str
+    id: int
+    is_active: bool
+    name: str
     updated_at: str
+    user_id: int
     config: None | NotificationChannelResponseConfigType0 | Unset = UNSET
     organization_id: int | None | Unset = UNSET
     organization_name: None | str | Unset = UNSET
@@ -54,19 +54,19 @@ class NotificationChannelResponse:
             NotificationChannelResponseConfigType0,
         )
 
-        id = self.id
-
-        name = self.name
-
         channel_type = self.channel_type.value
-
-        is_active = self.is_active
-
-        user_id = self.user_id
 
         created_at = self.created_at
 
+        id = self.id
+
+        is_active = self.is_active
+
+        name = self.name
+
         updated_at = self.updated_at
+
+        user_id = self.user_id
 
         config: dict[str, Any] | None | Unset
         if isinstance(self.config, Unset):
@@ -98,13 +98,13 @@ class NotificationChannelResponse:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "id": id,
-                "name": name,
                 "channel_type": channel_type,
-                "is_active": is_active,
-                "user_id": user_id,
                 "created_at": created_at,
+                "id": id,
+                "is_active": is_active,
+                "name": name,
                 "updated_at": updated_at,
+                "user_id": user_id,
             }
         )
         if config is not UNSET:
@@ -125,19 +125,19 @@ class NotificationChannelResponse:
         )
 
         d = dict(src_dict)
-        id = d.pop("id")
-
-        name = d.pop("name")
-
         channel_type = ChannelType(d.pop("channel_type"))
-
-        is_active = d.pop("is_active")
-
-        user_id = d.pop("user_id")
 
         created_at = d.pop("created_at")
 
+        id = d.pop("id")
+
+        is_active = d.pop("is_active")
+
+        name = d.pop("name")
+
         updated_at = d.pop("updated_at")
+
+        user_id = d.pop("user_id")
 
         def _parse_config(
             data: object,
@@ -186,13 +186,13 @@ class NotificationChannelResponse:
         owner_email = _parse_owner_email(d.pop("owner_email", UNSET))
 
         notification_channel_response = cls(
-            id=id,
-            name=name,
             channel_type=channel_type,
-            is_active=is_active,
-            user_id=user_id,
             created_at=created_at,
+            id=id,
+            is_active=is_active,
+            name=name,
             updated_at=updated_at,
+            user_id=user_id,
             config=config,
             organization_id=organization_id,
             organization_name=organization_name,

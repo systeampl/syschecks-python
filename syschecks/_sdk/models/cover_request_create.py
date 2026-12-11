@@ -16,20 +16,20 @@ T = TypeVar("T", bound="CoverRequestCreate")
 class CoverRequestCreate:
     """
     Attributes:
-        start_time (str):
         end_time (str):
+        start_time (str):
         message (None | str | Unset):
     """
 
-    start_time: str
     end_time: str
+    start_time: str
     message: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        start_time = self.start_time
-
         end_time = self.end_time
+
+        start_time = self.start_time
 
         message: None | str | Unset
         if isinstance(self.message, Unset):
@@ -41,8 +41,8 @@ class CoverRequestCreate:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "start_time": start_time,
                 "end_time": end_time,
+                "start_time": start_time,
             }
         )
         if message is not UNSET:
@@ -53,9 +53,9 @@ class CoverRequestCreate:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        start_time = d.pop("start_time")
-
         end_time = d.pop("end_time")
+
+        start_time = d.pop("start_time")
 
         def _parse_message(data: object) -> None | str | Unset:
             if data is None:
@@ -67,8 +67,8 @@ class CoverRequestCreate:
         message = _parse_message(d.pop("message", UNSET))
 
         cover_request_create = cls(
-            start_time=start_time,
             end_time=end_time,
+            start_time=start_time,
             message=message,
         )
 

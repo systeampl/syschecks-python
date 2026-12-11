@@ -4,15 +4,12 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.playbook_create_trigger_conditions_type_0 import (
-        PlaybookCreateTriggerConditionsType0,
-    )
+    from ..models.playbook_conditions import PlaybookConditions
     from ..models.playbook_step_schema import PlaybookStepSchema
 
 
@@ -26,25 +23,24 @@ class PlaybookCreate:
         name (str):
         trigger_type (str):
         description (None | str | Unset):
-        trigger_conditions (None | PlaybookCreateTriggerConditionsType0 | Unset):
+        is_active (bool | Unset):  Default: True.
         service_id (int | None | Unset):
-        suppress_default_notifications (bool | Unset):  Default: False.
         steps (list[PlaybookStepSchema] | Unset):
+        suppress_default_notifications (bool | Unset):  Default: False.
+        trigger_conditions (None | PlaybookConditions | Unset):
     """
 
     name: str
     trigger_type: str
     description: None | str | Unset = UNSET
-    trigger_conditions: None | PlaybookCreateTriggerConditionsType0 | Unset = UNSET
+    is_active: bool | Unset = True
     service_id: int | None | Unset = UNSET
-    suppress_default_notifications: bool | Unset = False
     steps: list[PlaybookStepSchema] | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+    suppress_default_notifications: bool | Unset = False
+    trigger_conditions: None | PlaybookConditions | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.playbook_create_trigger_conditions_type_0 import (
-            PlaybookCreateTriggerConditionsType0,
-        )
+        from ..models.playbook_conditions import PlaybookConditions
 
         name = self.name
 
@@ -56,21 +52,13 @@ class PlaybookCreate:
         else:
             description = self.description
 
-        trigger_conditions: dict[str, Any] | None | Unset
-        if isinstance(self.trigger_conditions, Unset):
-            trigger_conditions = UNSET
-        elif isinstance(self.trigger_conditions, PlaybookCreateTriggerConditionsType0):
-            trigger_conditions = self.trigger_conditions.to_dict()
-        else:
-            trigger_conditions = self.trigger_conditions
+        is_active = self.is_active
 
         service_id: int | None | Unset
         if isinstance(self.service_id, Unset):
             service_id = UNSET
         else:
             service_id = self.service_id
-
-        suppress_default_notifications = self.suppress_default_notifications
 
         steps: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.steps, Unset):
@@ -79,8 +67,18 @@ class PlaybookCreate:
                 steps_item = steps_item_data.to_dict()
                 steps.append(steps_item)
 
+        suppress_default_notifications = self.suppress_default_notifications
+
+        trigger_conditions: dict[str, Any] | None | Unset
+        if isinstance(self.trigger_conditions, Unset):
+            trigger_conditions = UNSET
+        elif isinstance(self.trigger_conditions, PlaybookConditions):
+            trigger_conditions = self.trigger_conditions.to_dict()
+        else:
+            trigger_conditions = self.trigger_conditions
+
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update(
             {
                 "name": name,
@@ -89,24 +87,24 @@ class PlaybookCreate:
         )
         if description is not UNSET:
             field_dict["description"] = description
-        if trigger_conditions is not UNSET:
-            field_dict["trigger_conditions"] = trigger_conditions
+        if is_active is not UNSET:
+            field_dict["is_active"] = is_active
         if service_id is not UNSET:
             field_dict["service_id"] = service_id
+        if steps is not UNSET:
+            field_dict["steps"] = steps
         if suppress_default_notifications is not UNSET:
             field_dict["suppress_default_notifications"] = (
                 suppress_default_notifications
             )
-        if steps is not UNSET:
-            field_dict["steps"] = steps
+        if trigger_conditions is not UNSET:
+            field_dict["trigger_conditions"] = trigger_conditions
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
-        from ..models.playbook_create_trigger_conditions_type_0 import (
-            PlaybookCreateTriggerConditionsType0,
-        )
+        from ..models.playbook_conditions import PlaybookConditions
         from ..models.playbook_step_schema import PlaybookStepSchema
 
         d = dict(src_dict)
@@ -123,28 +121,7 @@ class PlaybookCreate:
 
         description = _parse_description(d.pop("description", UNSET))
 
-        def _parse_trigger_conditions(
-            data: object,
-        ) -> None | PlaybookCreateTriggerConditionsType0 | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                trigger_conditions_type_0 = (
-                    PlaybookCreateTriggerConditionsType0.from_dict(data)
-                )
-
-                return trigger_conditions_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | PlaybookCreateTriggerConditionsType0 | Unset, data)
-
-        trigger_conditions = _parse_trigger_conditions(
-            d.pop("trigger_conditions", UNSET)
-        )
+        is_active = d.pop("is_active", UNSET)
 
         def _parse_service_id(data: object) -> int | None | Unset:
             if data is None:
@@ -155,8 +132,6 @@ class PlaybookCreate:
 
         service_id = _parse_service_id(d.pop("service_id", UNSET))
 
-        suppress_default_notifications = d.pop("suppress_default_notifications", UNSET)
-
         _steps = d.pop("steps", UNSET)
         steps: list[PlaybookStepSchema] | Unset = UNSET
         if _steps is not UNSET:
@@ -166,31 +141,38 @@ class PlaybookCreate:
 
                 steps.append(steps_item)
 
+        suppress_default_notifications = d.pop("suppress_default_notifications", UNSET)
+
+        def _parse_trigger_conditions(
+            data: object,
+        ) -> None | PlaybookConditions | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                trigger_conditions_type_0 = PlaybookConditions.from_dict(data)
+
+                return trigger_conditions_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | PlaybookConditions | Unset, data)
+
+        trigger_conditions = _parse_trigger_conditions(
+            d.pop("trigger_conditions", UNSET)
+        )
+
         playbook_create = cls(
             name=name,
             trigger_type=trigger_type,
             description=description,
-            trigger_conditions=trigger_conditions,
+            is_active=is_active,
             service_id=service_id,
-            suppress_default_notifications=suppress_default_notifications,
             steps=steps,
+            suppress_default_notifications=suppress_default_notifications,
+            trigger_conditions=trigger_conditions,
         )
 
-        playbook_create.additional_properties = d
         return playbook_create
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

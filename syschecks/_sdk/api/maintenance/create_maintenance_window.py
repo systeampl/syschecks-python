@@ -7,7 +7,7 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
 from ...models.maintenance_window_create import MaintenanceWindowCreate
-from ...models.maintenance_window_response import MaintenanceWindowResponse
+from ...models.maintenance_window_out import MaintenanceWindowOut
 from ...types import Response
 
 
@@ -32,9 +32,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> HTTPValidationError | MaintenanceWindowResponse | None:
+) -> HTTPValidationError | MaintenanceWindowOut | None:
     if response.status_code == 200:
-        response_200 = MaintenanceWindowResponse.from_dict(response.json())
+        response_200 = MaintenanceWindowOut.from_dict(response.json())
 
         return response_200
 
@@ -51,7 +51,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[HTTPValidationError | MaintenanceWindowResponse]:
+) -> Response[HTTPValidationError | MaintenanceWindowOut]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -64,7 +64,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: MaintenanceWindowCreate,
-) -> Response[HTTPValidationError | MaintenanceWindowResponse]:
+) -> Response[HTTPValidationError | MaintenanceWindowOut]:
     """Create maintenance window
 
      Create a maintenance window. Non-superadmin callers must provide organization_id and be MEMBER+ of
@@ -79,7 +79,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | MaintenanceWindowResponse]
+        Response[HTTPValidationError | MaintenanceWindowOut]
     """
 
     kwargs = _get_kwargs(
@@ -97,7 +97,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: MaintenanceWindowCreate,
-) -> HTTPValidationError | MaintenanceWindowResponse | None:
+) -> HTTPValidationError | MaintenanceWindowOut | None:
     """Create maintenance window
 
      Create a maintenance window. Non-superadmin callers must provide organization_id and be MEMBER+ of
@@ -112,7 +112,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | MaintenanceWindowResponse
+        HTTPValidationError | MaintenanceWindowOut
     """
 
     return sync_detailed(
@@ -125,7 +125,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: MaintenanceWindowCreate,
-) -> Response[HTTPValidationError | MaintenanceWindowResponse]:
+) -> Response[HTTPValidationError | MaintenanceWindowOut]:
     """Create maintenance window
 
      Create a maintenance window. Non-superadmin callers must provide organization_id and be MEMBER+ of
@@ -140,7 +140,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | MaintenanceWindowResponse]
+        Response[HTTPValidationError | MaintenanceWindowOut]
     """
 
     kwargs = _get_kwargs(
@@ -156,7 +156,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: MaintenanceWindowCreate,
-) -> HTTPValidationError | MaintenanceWindowResponse | None:
+) -> HTTPValidationError | MaintenanceWindowOut | None:
     """Create maintenance window
 
      Create a maintenance window. Non-superadmin callers must provide organization_id and be MEMBER+ of
@@ -171,7 +171,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | MaintenanceWindowResponse
+        HTTPValidationError | MaintenanceWindowOut
     """
 
     return (

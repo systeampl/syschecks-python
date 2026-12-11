@@ -16,22 +16,22 @@ T = TypeVar("T", bound="PostmortemCreate")
 class PostmortemCreate:
     """
     Attributes:
-        incident_type (str):
         incident_ref_id (int):
+        incident_type (str):
         title (str):
         auto_generate (bool | Unset):  Default: False.
     """
 
-    incident_type: str
     incident_ref_id: int
+    incident_type: str
     title: str
     auto_generate: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        incident_type = self.incident_type
-
         incident_ref_id = self.incident_ref_id
+
+        incident_type = self.incident_type
 
         title = self.title
 
@@ -41,8 +41,8 @@ class PostmortemCreate:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "incident_type": incident_type,
                 "incident_ref_id": incident_ref_id,
+                "incident_type": incident_type,
                 "title": title,
             }
         )
@@ -54,17 +54,17 @@ class PostmortemCreate:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        incident_type = d.pop("incident_type")
-
         incident_ref_id = d.pop("incident_ref_id")
+
+        incident_type = d.pop("incident_type")
 
         title = d.pop("title")
 
         auto_generate = d.pop("auto_generate", UNSET)
 
         postmortem_create = cls(
-            incident_type=incident_type,
             incident_ref_id=incident_ref_id,
+            incident_type=incident_type,
             title=title,
             auto_generate=auto_generate,
         )

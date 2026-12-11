@@ -16,39 +16,38 @@ T = TypeVar("T", bound="CheckPreferencesUpdate")
 class CheckPreferencesUpdate:
     """
     Attributes:
-        histogram_locations (list[str] | Unset):
         default_histogram_location (None | str | Unset):
+        histogram_locations (list[str] | Unset):
     """
 
-    histogram_locations: list[str] | Unset = UNSET
     default_histogram_location: None | str | Unset = UNSET
+    histogram_locations: list[str] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        histogram_locations: list[str] | Unset = UNSET
-        if not isinstance(self.histogram_locations, Unset):
-            histogram_locations = self.histogram_locations
-
         default_histogram_location: None | str | Unset
         if isinstance(self.default_histogram_location, Unset):
             default_histogram_location = UNSET
         else:
             default_histogram_location = self.default_histogram_location
 
+        histogram_locations: list[str] | Unset = UNSET
+        if not isinstance(self.histogram_locations, Unset):
+            histogram_locations = self.histogram_locations
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if histogram_locations is not UNSET:
-            field_dict["histogram_locations"] = histogram_locations
         if default_histogram_location is not UNSET:
             field_dict["default_histogram_location"] = default_histogram_location
+        if histogram_locations is not UNSET:
+            field_dict["histogram_locations"] = histogram_locations
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        histogram_locations = cast(list[str], d.pop("histogram_locations", UNSET))
 
         def _parse_default_histogram_location(data: object) -> None | str | Unset:
             if data is None:
@@ -61,9 +60,11 @@ class CheckPreferencesUpdate:
             d.pop("default_histogram_location", UNSET)
         )
 
+        histogram_locations = cast(list[str], d.pop("histogram_locations", UNSET))
+
         check_preferences_update = cls(
-            histogram_locations=histogram_locations,
             default_histogram_location=default_histogram_location,
+            histogram_locations=histogram_locations,
         )
 
         check_preferences_update.additional_properties = d

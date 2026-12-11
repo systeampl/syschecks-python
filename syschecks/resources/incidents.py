@@ -9,8 +9,6 @@ from syschecks._sdk.types import UNSET
 from syschecks._sdk.types import Unset
 from typing import Any
 from .._sdk.api.incidents import acknowledge_incident as _acknowledge_incident
-from .._sdk.api.incidents import acknowledge_incident_by_token as _acknowledge_incident_by_token
-from .._sdk.api.incidents import acknowledge_incident_page as _acknowledge_incident_page
 from .._sdk.api.incidents import add_incident_note as _add_incident_note
 from .._sdk.api.incidents import assign_incident_role as _assign_incident_role
 from .._sdk.api.incidents import get_incident_acknowledgments as _get_incident_acknowledgments
@@ -30,12 +28,6 @@ class Incidents:
 
     def acknowledge_incident(self, check_id: int, log_id: int, *, body: BodyAcknowledgeIncidentApiChecksCheckIdIncidentsLogIdAckPost | Unset = UNSET) -> Any | HTTPValidationError | None:
         return _acknowledge_incident.sync(client=self._client, check_id=check_id, log_id=log_id, body=body)
-
-    def acknowledge_incident_by_token(self, token: str) -> HTTPValidationError | str | None:
-        return _acknowledge_incident_by_token.sync(client=self._client, token=token)
-
-    def acknowledge_incident_page(self, token: str) -> HTTPValidationError | str | None:
-        return _acknowledge_incident_page.sync(client=self._client, token=token)
 
     def add_incident_note(self, org_id: int, incident_type: str, ref_id: int, *, body: NoteCreate) -> Any | HTTPValidationError | None:
         return _add_incident_note.sync(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id, body=body)
@@ -58,8 +50,8 @@ class Incidents:
     def list_incident_roles(self, org_id: int, incident_type: str, ref_id: int) -> Any | HTTPValidationError | None:
         return _list_incident_roles.sync(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id)
 
-    def list_incidents(self, *, period: str | Unset = '30d', status: str | Unset | None = UNSET, acknowledged: str | Unset | None = UNSET, search: str | Unset | None = UNSET, sort_key: str | Unset | None = UNSET, sort_dir: str | Unset | None = 'desc', limit: int | Unset = 50, offset: int | Unset = 0, organization_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
-        return _list_incidents.sync(client=self._client, period=period, status=status, acknowledged=acknowledged, search=search, sort_key=sort_key, sort_dir=sort_dir, limit=limit, offset=offset, organization_id=organization_id)
+    def list_incidents(self, *, period: str | Unset = '30d', status: str | Unset | None = UNSET, acknowledged: str | Unset | None = UNSET, search: str | Unset | None = UNSET, sort_key: str | Unset | None = UNSET, sort_dir: str | Unset | None = 'desc', limit: int | Unset = 50, offset: int | Unset = 0, organization_id: int | Unset | None = UNSET, check_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+        return _list_incidents.sync(client=self._client, period=period, status=status, acknowledged=acknowledged, search=search, sort_key=sort_key, sort_dir=sort_dir, limit=limit, offset=offset, organization_id=organization_id, check_id=check_id)
 
     def star_timeline_event(self, org_id: int, incident_type: str, ref_id: int, activity_id: int) -> Any | HTTPValidationError | None:
         return _star_timeline_event.sync(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id, activity_id=activity_id)
@@ -77,12 +69,6 @@ class AsyncIncidents:
 
     async def acknowledge_incident(self, check_id: int, log_id: int, *, body: BodyAcknowledgeIncidentApiChecksCheckIdIncidentsLogIdAckPost | Unset = UNSET) -> Any | HTTPValidationError | None:
         return await _acknowledge_incident.asyncio(client=self._client, check_id=check_id, log_id=log_id, body=body)
-
-    async def acknowledge_incident_by_token(self, token: str) -> HTTPValidationError | str | None:
-        return await _acknowledge_incident_by_token.asyncio(client=self._client, token=token)
-
-    async def acknowledge_incident_page(self, token: str) -> HTTPValidationError | str | None:
-        return await _acknowledge_incident_page.asyncio(client=self._client, token=token)
 
     async def add_incident_note(self, org_id: int, incident_type: str, ref_id: int, *, body: NoteCreate) -> Any | HTTPValidationError | None:
         return await _add_incident_note.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id, body=body)
@@ -105,8 +91,8 @@ class AsyncIncidents:
     async def list_incident_roles(self, org_id: int, incident_type: str, ref_id: int) -> Any | HTTPValidationError | None:
         return await _list_incident_roles.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id)
 
-    async def list_incidents(self, *, period: str | Unset = '30d', status: str | Unset | None = UNSET, acknowledged: str | Unset | None = UNSET, search: str | Unset | None = UNSET, sort_key: str | Unset | None = UNSET, sort_dir: str | Unset | None = 'desc', limit: int | Unset = 50, offset: int | Unset = 0, organization_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
-        return await _list_incidents.asyncio(client=self._client, period=period, status=status, acknowledged=acknowledged, search=search, sort_key=sort_key, sort_dir=sort_dir, limit=limit, offset=offset, organization_id=organization_id)
+    async def list_incidents(self, *, period: str | Unset = '30d', status: str | Unset | None = UNSET, acknowledged: str | Unset | None = UNSET, search: str | Unset | None = UNSET, sort_key: str | Unset | None = UNSET, sort_dir: str | Unset | None = 'desc', limit: int | Unset = 50, offset: int | Unset = 0, organization_id: int | Unset | None = UNSET, check_id: int | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+        return await _list_incidents.asyncio(client=self._client, period=period, status=status, acknowledged=acknowledged, search=search, sort_key=sort_key, sort_dir=sort_dir, limit=limit, offset=offset, organization_id=organization_id, check_id=check_id)
 
     async def star_timeline_event(self, org_id: int, incident_type: str, ref_id: int, activity_id: int) -> Any | HTTPValidationError | None:
         return await _star_timeline_event.asyncio(client=self._client, org_id=org_id, incident_type=incident_type, ref_id=ref_id, activity_id=activity_id)

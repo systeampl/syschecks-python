@@ -6,7 +6,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
-from ...models.maintenance_window_response import MaintenanceWindowResponse
+from ...models.maintenance_window_out import MaintenanceWindowOut
 from ...types import UNSET, Response, Unset
 
 
@@ -40,14 +40,12 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> HTTPValidationError | list[MaintenanceWindowResponse] | None:
+) -> HTTPValidationError | list[MaintenanceWindowOut] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for response_200_item_data in _response_200:
-            response_200_item = MaintenanceWindowResponse.from_dict(
-                response_200_item_data
-            )
+            response_200_item = MaintenanceWindowOut.from_dict(response_200_item_data)
 
             response_200.append(response_200_item)
 
@@ -66,7 +64,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[HTTPValidationError | list[MaintenanceWindowResponse]]:
+) -> Response[HTTPValidationError | list[MaintenanceWindowOut]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -80,7 +78,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     active_only: bool | Unset = False,
     organization_id: int | None | Unset = UNSET,
-) -> Response[HTTPValidationError | list[MaintenanceWindowResponse]]:
+) -> Response[HTTPValidationError | list[MaintenanceWindowOut]]:
     """List maintenance windows
 
      Returns maintenance windows scoped to organizations the caller belongs to. Superadmins see all
@@ -95,7 +93,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | list[MaintenanceWindowResponse]]
+        Response[HTTPValidationError | list[MaintenanceWindowOut]]
     """
 
     kwargs = _get_kwargs(
@@ -115,7 +113,7 @@ def sync(
     client: AuthenticatedClient,
     active_only: bool | Unset = False,
     organization_id: int | None | Unset = UNSET,
-) -> HTTPValidationError | list[MaintenanceWindowResponse] | None:
+) -> HTTPValidationError | list[MaintenanceWindowOut] | None:
     """List maintenance windows
 
      Returns maintenance windows scoped to organizations the caller belongs to. Superadmins see all
@@ -130,7 +128,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | list[MaintenanceWindowResponse]
+        HTTPValidationError | list[MaintenanceWindowOut]
     """
 
     return sync_detailed(
@@ -145,7 +143,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     active_only: bool | Unset = False,
     organization_id: int | None | Unset = UNSET,
-) -> Response[HTTPValidationError | list[MaintenanceWindowResponse]]:
+) -> Response[HTTPValidationError | list[MaintenanceWindowOut]]:
     """List maintenance windows
 
      Returns maintenance windows scoped to organizations the caller belongs to. Superadmins see all
@@ -160,7 +158,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | list[MaintenanceWindowResponse]]
+        Response[HTTPValidationError | list[MaintenanceWindowOut]]
     """
 
     kwargs = _get_kwargs(
@@ -178,7 +176,7 @@ async def asyncio(
     client: AuthenticatedClient,
     active_only: bool | Unset = False,
     organization_id: int | None | Unset = UNSET,
-) -> HTTPValidationError | list[MaintenanceWindowResponse] | None:
+) -> HTTPValidationError | list[MaintenanceWindowOut] | None:
     """List maintenance windows
 
      Returns maintenance windows scoped to organizations the caller belongs to. Superadmins see all
@@ -193,7 +191,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | list[MaintenanceWindowResponse]
+        HTTPValidationError | list[MaintenanceWindowOut]
     """
 
     return (

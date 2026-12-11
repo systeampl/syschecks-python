@@ -7,18 +7,32 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     org_id: int,
+    *,
+    provider: None | str | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    json_provider: None | str | Unset
+    if isinstance(provider, Unset):
+        json_provider = UNSET
+    else:
+        json_provider = provider
+    params["provider"] = json_provider
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/api/organizations/{org_id}/warroom-bot-test".format(
             org_id=quote(str(org_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -57,13 +71,17 @@ def sync_detailed(
     org_id: int,
     *,
     client: AuthenticatedClient,
+    provider: None | str | Unset = UNSET,
 ) -> Response[Any | HTTPValidationError]:
     """Test Warroom Bot
 
-     Test war room bot configuration by creating and deleting a test channel.
+     Test the saved war-room credentials with read-only calls; nothing is created on the platform.
+
+    Tests `provider` when given, otherwise the org's default channel AND call providers.
 
     Args:
         org_id (int):
+        provider (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -75,6 +93,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         org_id=org_id,
+        provider=provider,
     )
 
     response = client.get_httpx_client().request(
@@ -88,13 +107,17 @@ def sync(
     org_id: int,
     *,
     client: AuthenticatedClient,
+    provider: None | str | Unset = UNSET,
 ) -> Any | HTTPValidationError | None:
     """Test Warroom Bot
 
-     Test war room bot configuration by creating and deleting a test channel.
+     Test the saved war-room credentials with read-only calls; nothing is created on the platform.
+
+    Tests `provider` when given, otherwise the org's default channel AND call providers.
 
     Args:
         org_id (int):
+        provider (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -107,6 +130,7 @@ def sync(
     return sync_detailed(
         org_id=org_id,
         client=client,
+        provider=provider,
     ).parsed
 
 
@@ -114,13 +138,17 @@ async def asyncio_detailed(
     org_id: int,
     *,
     client: AuthenticatedClient,
+    provider: None | str | Unset = UNSET,
 ) -> Response[Any | HTTPValidationError]:
     """Test Warroom Bot
 
-     Test war room bot configuration by creating and deleting a test channel.
+     Test the saved war-room credentials with read-only calls; nothing is created on the platform.
+
+    Tests `provider` when given, otherwise the org's default channel AND call providers.
 
     Args:
         org_id (int):
+        provider (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -132,6 +160,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         org_id=org_id,
+        provider=provider,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -143,13 +172,17 @@ async def asyncio(
     org_id: int,
     *,
     client: AuthenticatedClient,
+    provider: None | str | Unset = UNSET,
 ) -> Any | HTTPValidationError | None:
     """Test Warroom Bot
 
-     Test war room bot configuration by creating and deleting a test channel.
+     Test the saved war-room credentials with read-only calls; nothing is created on the platform.
+
+    Tests `provider` when given, otherwise the org's default channel AND call providers.
 
     Args:
         org_id (int):
+        provider (None | str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -163,5 +196,6 @@ async def asyncio(
         await asyncio_detailed(
             org_id=org_id,
             client=client,
+            provider=provider,
         )
     ).parsed

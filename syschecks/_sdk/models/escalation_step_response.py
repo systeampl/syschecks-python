@@ -16,52 +16,40 @@ T = TypeVar("T", bound="EscalationStepResponse")
 class EscalationStepResponse:
     """
     Attributes:
+        delay_minutes (int):
         id (int):
         step_order (int):
-        delay_minutes (int):
         target_type (str):
-        target_user_id (int | None | Unset):
-        target_schedule_id (int | None | Unset):
         target_channel_id (int | None | Unset):
-        webhook_url (None | str | Unset):
-        webhook_method (None | str | Unset):
+        target_schedule_id (int | None | Unset):
+        target_user_id (int | None | Unset):
         webhook_body_template (None | str | Unset):
+        webhook_method (None | str | Unset):
         webhook_timeout_seconds (int | None | Unset):
+        webhook_url (None | str | Unset):
     """
 
+    delay_minutes: int
     id: int
     step_order: int
-    delay_minutes: int
     target_type: str
-    target_user_id: int | None | Unset = UNSET
-    target_schedule_id: int | None | Unset = UNSET
     target_channel_id: int | None | Unset = UNSET
-    webhook_url: None | str | Unset = UNSET
-    webhook_method: None | str | Unset = UNSET
+    target_schedule_id: int | None | Unset = UNSET
+    target_user_id: int | None | Unset = UNSET
     webhook_body_template: None | str | Unset = UNSET
+    webhook_method: None | str | Unset = UNSET
     webhook_timeout_seconds: int | None | Unset = UNSET
+    webhook_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        delay_minutes = self.delay_minutes
+
         id = self.id
 
         step_order = self.step_order
 
-        delay_minutes = self.delay_minutes
-
         target_type = self.target_type
-
-        target_user_id: int | None | Unset
-        if isinstance(self.target_user_id, Unset):
-            target_user_id = UNSET
-        else:
-            target_user_id = self.target_user_id
-
-        target_schedule_id: int | None | Unset
-        if isinstance(self.target_schedule_id, Unset):
-            target_schedule_id = UNSET
-        else:
-            target_schedule_id = self.target_schedule_id
 
         target_channel_id: int | None | Unset
         if isinstance(self.target_channel_id, Unset):
@@ -69,17 +57,17 @@ class EscalationStepResponse:
         else:
             target_channel_id = self.target_channel_id
 
-        webhook_url: None | str | Unset
-        if isinstance(self.webhook_url, Unset):
-            webhook_url = UNSET
+        target_schedule_id: int | None | Unset
+        if isinstance(self.target_schedule_id, Unset):
+            target_schedule_id = UNSET
         else:
-            webhook_url = self.webhook_url
+            target_schedule_id = self.target_schedule_id
 
-        webhook_method: None | str | Unset
-        if isinstance(self.webhook_method, Unset):
-            webhook_method = UNSET
+        target_user_id: int | None | Unset
+        if isinstance(self.target_user_id, Unset):
+            target_user_id = UNSET
         else:
-            webhook_method = self.webhook_method
+            target_user_id = self.target_user_id
 
         webhook_body_template: None | str | Unset
         if isinstance(self.webhook_body_template, Unset):
@@ -87,58 +75,70 @@ class EscalationStepResponse:
         else:
             webhook_body_template = self.webhook_body_template
 
+        webhook_method: None | str | Unset
+        if isinstance(self.webhook_method, Unset):
+            webhook_method = UNSET
+        else:
+            webhook_method = self.webhook_method
+
         webhook_timeout_seconds: int | None | Unset
         if isinstance(self.webhook_timeout_seconds, Unset):
             webhook_timeout_seconds = UNSET
         else:
             webhook_timeout_seconds = self.webhook_timeout_seconds
 
+        webhook_url: None | str | Unset
+        if isinstance(self.webhook_url, Unset):
+            webhook_url = UNSET
+        else:
+            webhook_url = self.webhook_url
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "delay_minutes": delay_minutes,
                 "id": id,
                 "step_order": step_order,
-                "delay_minutes": delay_minutes,
                 "target_type": target_type,
             }
         )
-        if target_user_id is not UNSET:
-            field_dict["target_user_id"] = target_user_id
-        if target_schedule_id is not UNSET:
-            field_dict["target_schedule_id"] = target_schedule_id
         if target_channel_id is not UNSET:
             field_dict["target_channel_id"] = target_channel_id
-        if webhook_url is not UNSET:
-            field_dict["webhook_url"] = webhook_url
-        if webhook_method is not UNSET:
-            field_dict["webhook_method"] = webhook_method
+        if target_schedule_id is not UNSET:
+            field_dict["target_schedule_id"] = target_schedule_id
+        if target_user_id is not UNSET:
+            field_dict["target_user_id"] = target_user_id
         if webhook_body_template is not UNSET:
             field_dict["webhook_body_template"] = webhook_body_template
+        if webhook_method is not UNSET:
+            field_dict["webhook_method"] = webhook_method
         if webhook_timeout_seconds is not UNSET:
             field_dict["webhook_timeout_seconds"] = webhook_timeout_seconds
+        if webhook_url is not UNSET:
+            field_dict["webhook_url"] = webhook_url
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+        delay_minutes = d.pop("delay_minutes")
+
         id = d.pop("id")
 
         step_order = d.pop("step_order")
 
-        delay_minutes = d.pop("delay_minutes")
-
         target_type = d.pop("target_type")
 
-        def _parse_target_user_id(data: object) -> int | None | Unset:
+        def _parse_target_channel_id(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        target_user_id = _parse_target_user_id(d.pop("target_user_id", UNSET))
+        target_channel_id = _parse_target_channel_id(d.pop("target_channel_id", UNSET))
 
         def _parse_target_schedule_id(data: object) -> int | None | Unset:
             if data is None:
@@ -151,32 +151,14 @@ class EscalationStepResponse:
             d.pop("target_schedule_id", UNSET)
         )
 
-        def _parse_target_channel_id(data: object) -> int | None | Unset:
+        def _parse_target_user_id(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        target_channel_id = _parse_target_channel_id(d.pop("target_channel_id", UNSET))
-
-        def _parse_webhook_url(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        webhook_url = _parse_webhook_url(d.pop("webhook_url", UNSET))
-
-        def _parse_webhook_method(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        webhook_method = _parse_webhook_method(d.pop("webhook_method", UNSET))
+        target_user_id = _parse_target_user_id(d.pop("target_user_id", UNSET))
 
         def _parse_webhook_body_template(data: object) -> None | str | Unset:
             if data is None:
@@ -189,6 +171,15 @@ class EscalationStepResponse:
             d.pop("webhook_body_template", UNSET)
         )
 
+        def _parse_webhook_method(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        webhook_method = _parse_webhook_method(d.pop("webhook_method", UNSET))
+
         def _parse_webhook_timeout_seconds(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -200,18 +191,27 @@ class EscalationStepResponse:
             d.pop("webhook_timeout_seconds", UNSET)
         )
 
+        def _parse_webhook_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        webhook_url = _parse_webhook_url(d.pop("webhook_url", UNSET))
+
         escalation_step_response = cls(
+            delay_minutes=delay_minutes,
             id=id,
             step_order=step_order,
-            delay_minutes=delay_minutes,
             target_type=target_type,
-            target_user_id=target_user_id,
-            target_schedule_id=target_schedule_id,
             target_channel_id=target_channel_id,
-            webhook_url=webhook_url,
-            webhook_method=webhook_method,
+            target_schedule_id=target_schedule_id,
+            target_user_id=target_user_id,
             webhook_body_template=webhook_body_template,
+            webhook_method=webhook_method,
             webhook_timeout_seconds=webhook_timeout_seconds,
+            webhook_url=webhook_url,
         )
 
         escalation_step_response.additional_properties = d

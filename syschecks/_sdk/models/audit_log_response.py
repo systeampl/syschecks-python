@@ -22,32 +22,32 @@ class AuditLogResponse:
     """Response schema for a single audit log entry.
 
     Attributes:
-        id (int):
         action (AuditAction): Actions that can be logged in audit trail.
         created_at (str):
-        user_id (int | None | Unset):
-        user_email (None | str | Unset):
-        organization_id (int | None | Unset):
-        resource_type (None | str | Unset):
-        resource_id (int | None | Unset):
-        resource_name (None | str | Unset):
+        id (int):
         details (AuditLogResponseDetailsType0 | None | Unset):
         ip_address (None | str | Unset):
+        organization_id (int | None | Unset):
+        resource_id (int | None | Unset):
+        resource_name (None | str | Unset):
+        resource_type (None | str | Unset):
         user_agent (None | str | Unset):
+        user_email (None | str | Unset):
+        user_id (int | None | Unset):
     """
 
-    id: int
     action: AuditAction
     created_at: str
-    user_id: int | None | Unset = UNSET
-    user_email: None | str | Unset = UNSET
-    organization_id: int | None | Unset = UNSET
-    resource_type: None | str | Unset = UNSET
-    resource_id: int | None | Unset = UNSET
-    resource_name: None | str | Unset = UNSET
+    id: int
     details: AuditLogResponseDetailsType0 | None | Unset = UNSET
     ip_address: None | str | Unset = UNSET
+    organization_id: int | None | Unset = UNSET
+    resource_id: int | None | Unset = UNSET
+    resource_name: None | str | Unset = UNSET
+    resource_type: None | str | Unset = UNSET
     user_agent: None | str | Unset = UNSET
+    user_email: None | str | Unset = UNSET
+    user_id: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -55,47 +55,11 @@ class AuditLogResponse:
             AuditLogResponseDetailsType0,
         )
 
-        id = self.id
-
         action = self.action.value
 
         created_at = self.created_at
 
-        user_id: int | None | Unset
-        if isinstance(self.user_id, Unset):
-            user_id = UNSET
-        else:
-            user_id = self.user_id
-
-        user_email: None | str | Unset
-        if isinstance(self.user_email, Unset):
-            user_email = UNSET
-        else:
-            user_email = self.user_email
-
-        organization_id: int | None | Unset
-        if isinstance(self.organization_id, Unset):
-            organization_id = UNSET
-        else:
-            organization_id = self.organization_id
-
-        resource_type: None | str | Unset
-        if isinstance(self.resource_type, Unset):
-            resource_type = UNSET
-        else:
-            resource_type = self.resource_type
-
-        resource_id: int | None | Unset
-        if isinstance(self.resource_id, Unset):
-            resource_id = UNSET
-        else:
-            resource_id = self.resource_id
-
-        resource_name: None | str | Unset
-        if isinstance(self.resource_name, Unset):
-            resource_name = UNSET
-        else:
-            resource_name = self.resource_name
+        id = self.id
 
         details: dict[str, Any] | None | Unset
         if isinstance(self.details, Unset):
@@ -111,39 +75,75 @@ class AuditLogResponse:
         else:
             ip_address = self.ip_address
 
+        organization_id: int | None | Unset
+        if isinstance(self.organization_id, Unset):
+            organization_id = UNSET
+        else:
+            organization_id = self.organization_id
+
+        resource_id: int | None | Unset
+        if isinstance(self.resource_id, Unset):
+            resource_id = UNSET
+        else:
+            resource_id = self.resource_id
+
+        resource_name: None | str | Unset
+        if isinstance(self.resource_name, Unset):
+            resource_name = UNSET
+        else:
+            resource_name = self.resource_name
+
+        resource_type: None | str | Unset
+        if isinstance(self.resource_type, Unset):
+            resource_type = UNSET
+        else:
+            resource_type = self.resource_type
+
         user_agent: None | str | Unset
         if isinstance(self.user_agent, Unset):
             user_agent = UNSET
         else:
             user_agent = self.user_agent
 
+        user_email: None | str | Unset
+        if isinstance(self.user_email, Unset):
+            user_email = UNSET
+        else:
+            user_email = self.user_email
+
+        user_id: int | None | Unset
+        if isinstance(self.user_id, Unset):
+            user_id = UNSET
+        else:
+            user_id = self.user_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "id": id,
                 "action": action,
                 "created_at": created_at,
+                "id": id,
             }
         )
-        if user_id is not UNSET:
-            field_dict["user_id"] = user_id
-        if user_email is not UNSET:
-            field_dict["user_email"] = user_email
-        if organization_id is not UNSET:
-            field_dict["organization_id"] = organization_id
-        if resource_type is not UNSET:
-            field_dict["resource_type"] = resource_type
-        if resource_id is not UNSET:
-            field_dict["resource_id"] = resource_id
-        if resource_name is not UNSET:
-            field_dict["resource_name"] = resource_name
         if details is not UNSET:
             field_dict["details"] = details
         if ip_address is not UNSET:
             field_dict["ip_address"] = ip_address
+        if organization_id is not UNSET:
+            field_dict["organization_id"] = organization_id
+        if resource_id is not UNSET:
+            field_dict["resource_id"] = resource_id
+        if resource_name is not UNSET:
+            field_dict["resource_name"] = resource_name
+        if resource_type is not UNSET:
+            field_dict["resource_type"] = resource_type
         if user_agent is not UNSET:
             field_dict["user_agent"] = user_agent
+        if user_email is not UNSET:
+            field_dict["user_email"] = user_email
+        if user_id is not UNSET:
+            field_dict["user_id"] = user_id
 
         return field_dict
 
@@ -154,65 +154,11 @@ class AuditLogResponse:
         )
 
         d = dict(src_dict)
-        id = d.pop("id")
-
         action = AuditAction(d.pop("action"))
 
         created_at = d.pop("created_at")
 
-        def _parse_user_id(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        user_id = _parse_user_id(d.pop("user_id", UNSET))
-
-        def _parse_user_email(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        user_email = _parse_user_email(d.pop("user_email", UNSET))
-
-        def _parse_organization_id(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        organization_id = _parse_organization_id(d.pop("organization_id", UNSET))
-
-        def _parse_resource_type(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        resource_type = _parse_resource_type(d.pop("resource_type", UNSET))
-
-        def _parse_resource_id(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        resource_id = _parse_resource_id(d.pop("resource_id", UNSET))
-
-        def _parse_resource_name(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        resource_name = _parse_resource_name(d.pop("resource_name", UNSET))
+        id = d.pop("id")
 
         def _parse_details(data: object) -> AuditLogResponseDetailsType0 | None | Unset:
             if data is None:
@@ -240,6 +186,42 @@ class AuditLogResponse:
 
         ip_address = _parse_ip_address(d.pop("ip_address", UNSET))
 
+        def _parse_organization_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        organization_id = _parse_organization_id(d.pop("organization_id", UNSET))
+
+        def _parse_resource_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        resource_id = _parse_resource_id(d.pop("resource_id", UNSET))
+
+        def _parse_resource_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        resource_name = _parse_resource_name(d.pop("resource_name", UNSET))
+
+        def _parse_resource_type(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        resource_type = _parse_resource_type(d.pop("resource_type", UNSET))
+
         def _parse_user_agent(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -249,19 +231,37 @@ class AuditLogResponse:
 
         user_agent = _parse_user_agent(d.pop("user_agent", UNSET))
 
+        def _parse_user_email(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        user_email = _parse_user_email(d.pop("user_email", UNSET))
+
+        def _parse_user_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        user_id = _parse_user_id(d.pop("user_id", UNSET))
+
         audit_log_response = cls(
-            id=id,
             action=action,
             created_at=created_at,
-            user_id=user_id,
-            user_email=user_email,
-            organization_id=organization_id,
-            resource_type=resource_type,
-            resource_id=resource_id,
-            resource_name=resource_name,
+            id=id,
             details=details,
             ip_address=ip_address,
+            organization_id=organization_id,
+            resource_id=resource_id,
+            resource_name=resource_name,
+            resource_type=resource_type,
             user_agent=user_agent,
+            user_email=user_email,
+            user_id=user_id,
         )
 
         audit_log_response.additional_properties = d

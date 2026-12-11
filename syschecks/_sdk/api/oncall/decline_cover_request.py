@@ -63,6 +63,8 @@ def sync_detailed(
 ) -> Response[Any | HTTPValidationError]:
     """Decline Cover Request
 
+     The requester withdraws the request; anyone else only says they cannot take it.
+
     Args:
         org_id (int):
         cr_id (int):
@@ -95,6 +97,8 @@ def sync(
 ) -> Any | HTTPValidationError | None:
     """Decline Cover Request
 
+     The requester withdraws the request; anyone else only says they cannot take it.
+
     Args:
         org_id (int):
         cr_id (int):
@@ -121,6 +125,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
 ) -> Response[Any | HTTPValidationError]:
     """Decline Cover Request
+
+     The requester withdraws the request; anyone else only says they cannot take it.
 
     Args:
         org_id (int):
@@ -151,6 +157,8 @@ async def asyncio(
     client: AuthenticatedClient,
 ) -> Any | HTTPValidationError | None:
     """Decline Cover Request
+
+     The requester withdraws the request; anyone else only says they cannot take it.
 
     Args:
         org_id (int):

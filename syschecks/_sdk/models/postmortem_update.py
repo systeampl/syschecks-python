@@ -16,40 +16,31 @@ T = TypeVar("T", bound="PostmortemUpdate")
 class PostmortemUpdate:
     """
     Attributes:
-        title (None | str | Unset):
-        status (None | str | Unset):
-        summary (None | str | Unset):
+        action_items (list[Any] | None | Unset):
         impact (None | str | Unset):
         root_cause (None | str | Unset):
-        action_items (list[Any] | None | Unset):
+        status (None | str | Unset):
+        summary (None | str | Unset):
+        title (None | str | Unset):
     """
 
-    title: None | str | Unset = UNSET
-    status: None | str | Unset = UNSET
-    summary: None | str | Unset = UNSET
+    action_items: list[Any] | None | Unset = UNSET
     impact: None | str | Unset = UNSET
     root_cause: None | str | Unset = UNSET
-    action_items: list[Any] | None | Unset = UNSET
+    status: None | str | Unset = UNSET
+    summary: None | str | Unset = UNSET
+    title: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        title: None | str | Unset
-        if isinstance(self.title, Unset):
-            title = UNSET
-        else:
-            title = self.title
+        action_items: list[Any] | None | Unset
+        if isinstance(self.action_items, Unset):
+            action_items = UNSET
+        elif isinstance(self.action_items, list):
+            action_items = self.action_items
 
-        status: None | str | Unset
-        if isinstance(self.status, Unset):
-            status = UNSET
         else:
-            status = self.status
-
-        summary: None | str | Unset
-        if isinstance(self.summary, Unset):
-            summary = UNSET
-        else:
-            summary = self.summary
+            action_items = self.action_items
 
         impact: None | str | Unset
         if isinstance(self.impact, Unset):
@@ -63,30 +54,39 @@ class PostmortemUpdate:
         else:
             root_cause = self.root_cause
 
-        action_items: list[Any] | None | Unset
-        if isinstance(self.action_items, Unset):
-            action_items = UNSET
-        elif isinstance(self.action_items, list):
-            action_items = self.action_items
-
+        status: None | str | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
         else:
-            action_items = self.action_items
+            status = self.status
+
+        summary: None | str | Unset
+        if isinstance(self.summary, Unset):
+            summary = UNSET
+        else:
+            summary = self.summary
+
+        title: None | str | Unset
+        if isinstance(self.title, Unset):
+            title = UNSET
+        else:
+            title = self.title
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if title is not UNSET:
-            field_dict["title"] = title
-        if status is not UNSET:
-            field_dict["status"] = status
-        if summary is not UNSET:
-            field_dict["summary"] = summary
+        if action_items is not UNSET:
+            field_dict["action_items"] = action_items
         if impact is not UNSET:
             field_dict["impact"] = impact
         if root_cause is not UNSET:
             field_dict["root_cause"] = root_cause
-        if action_items is not UNSET:
-            field_dict["action_items"] = action_items
+        if status is not UNSET:
+            field_dict["status"] = status
+        if summary is not UNSET:
+            field_dict["summary"] = summary
+        if title is not UNSET:
+            field_dict["title"] = title
 
         return field_dict
 
@@ -94,32 +94,22 @@ class PostmortemUpdate:
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_title(data: object) -> None | str | Unset:
+        def _parse_action_items(data: object) -> list[Any] | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(None | str | Unset, data)
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                action_items_type_0 = cast(list[Any], data)
 
-        title = _parse_title(d.pop("title", UNSET))
+                return action_items_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[Any] | None | Unset, data)
 
-        def _parse_status(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        status = _parse_status(d.pop("status", UNSET))
-
-        def _parse_summary(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        summary = _parse_summary(d.pop("summary", UNSET))
+        action_items = _parse_action_items(d.pop("action_items", UNSET))
 
         def _parse_impact(data: object) -> None | str | Unset:
             if data is None:
@@ -139,30 +129,40 @@ class PostmortemUpdate:
 
         root_cause = _parse_root_cause(d.pop("root_cause", UNSET))
 
-        def _parse_action_items(data: object) -> list[Any] | None | Unset:
+        def _parse_status(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                action_items_type_0 = cast(list[Any], data)
+            return cast(None | str | Unset, data)
 
-                return action_items_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[Any] | None | Unset, data)
+        status = _parse_status(d.pop("status", UNSET))
 
-        action_items = _parse_action_items(d.pop("action_items", UNSET))
+        def _parse_summary(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        summary = _parse_summary(d.pop("summary", UNSET))
+
+        def _parse_title(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        title = _parse_title(d.pop("title", UNSET))
 
         postmortem_update = cls(
-            title=title,
-            status=status,
-            summary=summary,
+            action_items=action_items,
             impact=impact,
             root_cause=root_cause,
-            action_items=action_items,
+            status=status,
+            summary=summary,
+            title=title,
         )
 
         postmortem_update.additional_properties = d

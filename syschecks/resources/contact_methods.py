@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from syschecks._sdk.models.contact_method_create import ContactMethodCreate
+from syschecks._sdk.models.contact_method_created_response import ContactMethodCreatedResponse
 from syschecks._sdk.models.contact_method_response import ContactMethodResponse
 from syschecks._sdk.models.contact_method_update import ContactMethodUpdate
 from syschecks._sdk.models.contact_method_verify_response import ContactMethodVerifyResponse
@@ -25,7 +26,7 @@ class ContactMethods:
     def __init__(self, client) -> None:
         self._client = client
 
-    def create_contact_method(self, *, body: ContactMethodCreate) -> ContactMethodResponse | HTTPValidationError | None:
+    def create_contact_method(self, *, body: ContactMethodCreate) -> ContactMethodCreatedResponse | HTTPValidationError | None:
         return _create_contact_method.sync(client=self._client, body=body)
 
     def delete_contact_method(self, method_id: int) -> Any | HTTPValidationError | None:
@@ -57,7 +58,7 @@ class AsyncContactMethods:
     def __init__(self, client) -> None:
         self._client = client
 
-    async def create_contact_method(self, *, body: ContactMethodCreate) -> ContactMethodResponse | HTTPValidationError | None:
+    async def create_contact_method(self, *, body: ContactMethodCreate) -> ContactMethodCreatedResponse | HTTPValidationError | None:
         return await _create_contact_method.asyncio(client=self._client, body=body)
 
     async def delete_contact_method(self, method_id: int) -> Any | HTTPValidationError | None:

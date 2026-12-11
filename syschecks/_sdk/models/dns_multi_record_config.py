@@ -23,16 +23,16 @@ class DnsMultiRecordConfig:
     """
     Attributes:
         enabled (bool):
-        records (DnsMultiRecordConfigRecordsType0 | None | Unset):
-        dns_servers (list[str] | None | Unset):
         compare_servers (bool | None | Unset):  Default: False.
+        dns_servers (list[str] | None | Unset):
+        records (DnsMultiRecordConfigRecordsType0 | None | Unset):
         timeout_per_record (int | None | Unset):  Default: 5.
     """
 
     enabled: bool
-    records: DnsMultiRecordConfigRecordsType0 | None | Unset = UNSET
-    dns_servers: list[str] | None | Unset = UNSET
     compare_servers: bool | None | Unset = False
+    dns_servers: list[str] | None | Unset = UNSET
+    records: DnsMultiRecordConfigRecordsType0 | None | Unset = UNSET
     timeout_per_record: int | None | Unset = 5
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -43,13 +43,11 @@ class DnsMultiRecordConfig:
 
         enabled = self.enabled
 
-        records: dict[str, Any] | None | Unset
-        if isinstance(self.records, Unset):
-            records = UNSET
-        elif isinstance(self.records, DnsMultiRecordConfigRecordsType0):
-            records = self.records.to_dict()
+        compare_servers: bool | None | Unset
+        if isinstance(self.compare_servers, Unset):
+            compare_servers = UNSET
         else:
-            records = self.records
+            compare_servers = self.compare_servers
 
         dns_servers: list[str] | None | Unset
         if isinstance(self.dns_servers, Unset):
@@ -60,11 +58,13 @@ class DnsMultiRecordConfig:
         else:
             dns_servers = self.dns_servers
 
-        compare_servers: bool | None | Unset
-        if isinstance(self.compare_servers, Unset):
-            compare_servers = UNSET
+        records: dict[str, Any] | None | Unset
+        if isinstance(self.records, Unset):
+            records = UNSET
+        elif isinstance(self.records, DnsMultiRecordConfigRecordsType0):
+            records = self.records.to_dict()
         else:
-            compare_servers = self.compare_servers
+            records = self.records
 
         timeout_per_record: int | None | Unset
         if isinstance(self.timeout_per_record, Unset):
@@ -79,12 +79,12 @@ class DnsMultiRecordConfig:
                 "enabled": enabled,
             }
         )
-        if records is not UNSET:
-            field_dict["records"] = records
-        if dns_servers is not UNSET:
-            field_dict["dns_servers"] = dns_servers
         if compare_servers is not UNSET:
             field_dict["compare_servers"] = compare_servers
+        if dns_servers is not UNSET:
+            field_dict["dns_servers"] = dns_servers
+        if records is not UNSET:
+            field_dict["records"] = records
         if timeout_per_record is not UNSET:
             field_dict["timeout_per_record"] = timeout_per_record
 
@@ -98,6 +98,32 @@ class DnsMultiRecordConfig:
 
         d = dict(src_dict)
         enabled = d.pop("enabled")
+
+        def _parse_compare_servers(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        compare_servers = _parse_compare_servers(d.pop("compare_servers", UNSET))
+
+        def _parse_dns_servers(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                dns_servers_type_0 = cast(list[str], data)
+
+                return dns_servers_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        dns_servers = _parse_dns_servers(d.pop("dns_servers", UNSET))
 
         def _parse_records(
             data: object,
@@ -118,32 +144,6 @@ class DnsMultiRecordConfig:
 
         records = _parse_records(d.pop("records", UNSET))
 
-        def _parse_dns_servers(data: object) -> list[str] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                dns_servers_type_0 = cast(list[str], data)
-
-                return dns_servers_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[str] | None | Unset, data)
-
-        dns_servers = _parse_dns_servers(d.pop("dns_servers", UNSET))
-
-        def _parse_compare_servers(data: object) -> bool | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(bool | None | Unset, data)
-
-        compare_servers = _parse_compare_servers(d.pop("compare_servers", UNSET))
-
         def _parse_timeout_per_record(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -157,9 +157,9 @@ class DnsMultiRecordConfig:
 
         dns_multi_record_config = cls(
             enabled=enabled,
-            records=records,
-            dns_servers=dns_servers,
             compare_servers=compare_servers,
+            dns_servers=dns_servers,
+            records=records,
             timeout_per_record=timeout_per_record,
         )
 

@@ -18,19 +18,19 @@ class ReportGenerateRequest:
     Attributes:
         scope (str):
         scope_id (int):
-        period (str | Unset):  Default: '30d'.
         format_ (str | Unset):  Default: 'pdf'.
-        sections (list[str] | None | Unset):
+        period (str | Unset):  Default: '30d'.
         scope_check_ids (list[int] | None | Unset):
+        sections (list[str] | None | Unset):
         timezone (None | str | Unset):  Default: 'UTC'.
     """
 
     scope: str
     scope_id: int
-    period: str | Unset = "30d"
     format_: str | Unset = "pdf"
-    sections: list[str] | None | Unset = UNSET
+    period: str | Unset = "30d"
     scope_check_ids: list[int] | None | Unset = UNSET
+    sections: list[str] | None | Unset = UNSET
     timezone: None | str | Unset = "UTC"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -39,18 +39,9 @@ class ReportGenerateRequest:
 
         scope_id = self.scope_id
 
-        period = self.period
-
         format_ = self.format_
 
-        sections: list[str] | None | Unset
-        if isinstance(self.sections, Unset):
-            sections = UNSET
-        elif isinstance(self.sections, list):
-            sections = self.sections
-
-        else:
-            sections = self.sections
+        period = self.period
 
         scope_check_ids: list[int] | None | Unset
         if isinstance(self.scope_check_ids, Unset):
@@ -60,6 +51,15 @@ class ReportGenerateRequest:
 
         else:
             scope_check_ids = self.scope_check_ids
+
+        sections: list[str] | None | Unset
+        if isinstance(self.sections, Unset):
+            sections = UNSET
+        elif isinstance(self.sections, list):
+            sections = self.sections
+
+        else:
+            sections = self.sections
 
         timezone: None | str | Unset
         if isinstance(self.timezone, Unset):
@@ -75,14 +75,14 @@ class ReportGenerateRequest:
                 "scope_id": scope_id,
             }
         )
-        if period is not UNSET:
-            field_dict["period"] = period
         if format_ is not UNSET:
             field_dict["format"] = format_
-        if sections is not UNSET:
-            field_dict["sections"] = sections
+        if period is not UNSET:
+            field_dict["period"] = period
         if scope_check_ids is not UNSET:
             field_dict["scope_check_ids"] = scope_check_ids
+        if sections is not UNSET:
+            field_dict["sections"] = sections
         if timezone is not UNSET:
             field_dict["timezone"] = timezone
 
@@ -95,26 +95,9 @@ class ReportGenerateRequest:
 
         scope_id = d.pop("scope_id")
 
-        period = d.pop("period", UNSET)
-
         format_ = d.pop("format", UNSET)
 
-        def _parse_sections(data: object) -> list[str] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                sections_type_0 = cast(list[str], data)
-
-                return sections_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[str] | None | Unset, data)
-
-        sections = _parse_sections(d.pop("sections", UNSET))
+        period = d.pop("period", UNSET)
 
         def _parse_scope_check_ids(data: object) -> list[int] | None | Unset:
             if data is None:
@@ -133,6 +116,23 @@ class ReportGenerateRequest:
 
         scope_check_ids = _parse_scope_check_ids(d.pop("scope_check_ids", UNSET))
 
+        def _parse_sections(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                sections_type_0 = cast(list[str], data)
+
+                return sections_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        sections = _parse_sections(d.pop("sections", UNSET))
+
         def _parse_timezone(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -145,10 +145,10 @@ class ReportGenerateRequest:
         report_generate_request = cls(
             scope=scope,
             scope_id=scope_id,
-            period=period,
             format_=format_,
-            sections=sections,
+            period=period,
             scope_check_ids=scope_check_ids,
+            sections=sections,
             timezone=timezone,
         )
 

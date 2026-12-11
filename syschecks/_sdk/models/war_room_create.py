@@ -20,42 +20,30 @@ class WarRoomCreate:
     single-provider payload and gets normalized into the call half — see _split_halves.
 
         Attributes:
-            incident_type (str):
             incident_ref_id (int):
+            incident_type (str):
             name (str):
-            provider (None | str | Unset):
-            url (None | str | Unset):
             call_provider (None | str | Unset):
             call_url (None | str | Unset):
+            provider (None | str | Unset):
+            url (None | str | Unset):
     """
 
-    incident_type: str
     incident_ref_id: int
+    incident_type: str
     name: str
-    provider: None | str | Unset = UNSET
-    url: None | str | Unset = UNSET
     call_provider: None | str | Unset = UNSET
     call_url: None | str | Unset = UNSET
+    provider: None | str | Unset = UNSET
+    url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        incident_type = self.incident_type
-
         incident_ref_id = self.incident_ref_id
 
+        incident_type = self.incident_type
+
         name = self.name
-
-        provider: None | str | Unset
-        if isinstance(self.provider, Unset):
-            provider = UNSET
-        else:
-            provider = self.provider
-
-        url: None | str | Unset
-        if isinstance(self.url, Unset):
-            url = UNSET
-        else:
-            url = self.url
 
         call_provider: None | str | Unset
         if isinstance(self.call_provider, Unset):
@@ -69,52 +57,46 @@ class WarRoomCreate:
         else:
             call_url = self.call_url
 
+        provider: None | str | Unset
+        if isinstance(self.provider, Unset):
+            provider = UNSET
+        else:
+            provider = self.provider
+
+        url: None | str | Unset
+        if isinstance(self.url, Unset):
+            url = UNSET
+        else:
+            url = self.url
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "incident_type": incident_type,
                 "incident_ref_id": incident_ref_id,
+                "incident_type": incident_type,
                 "name": name,
             }
         )
-        if provider is not UNSET:
-            field_dict["provider"] = provider
-        if url is not UNSET:
-            field_dict["url"] = url
         if call_provider is not UNSET:
             field_dict["call_provider"] = call_provider
         if call_url is not UNSET:
             field_dict["call_url"] = call_url
+        if provider is not UNSET:
+            field_dict["provider"] = provider
+        if url is not UNSET:
+            field_dict["url"] = url
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        incident_type = d.pop("incident_type")
-
         incident_ref_id = d.pop("incident_ref_id")
 
+        incident_type = d.pop("incident_type")
+
         name = d.pop("name")
-
-        def _parse_provider(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        provider = _parse_provider(d.pop("provider", UNSET))
-
-        def _parse_url(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        url = _parse_url(d.pop("url", UNSET))
 
         def _parse_call_provider(data: object) -> None | str | Unset:
             if data is None:
@@ -134,14 +116,32 @@ class WarRoomCreate:
 
         call_url = _parse_call_url(d.pop("call_url", UNSET))
 
+        def _parse_provider(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        provider = _parse_provider(d.pop("provider", UNSET))
+
+        def _parse_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        url = _parse_url(d.pop("url", UNSET))
+
         war_room_create = cls(
-            incident_type=incident_type,
             incident_ref_id=incident_ref_id,
+            incident_type=incident_type,
             name=name,
-            provider=provider,
-            url=url,
             call_provider=call_provider,
             call_url=call_url,
+            provider=provider,
+            url=url,
         )
 
         war_room_create.additional_properties = d

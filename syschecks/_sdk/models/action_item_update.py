@@ -17,31 +17,19 @@ T = TypeVar("T", bound="ActionItemUpdate")
 class ActionItemUpdate:
     """
     Attributes:
-        status (None | str | Unset):
-        priority (None | str | Unset):
         assignee_user_id (int | None | Unset):
         due_date (datetime.date | None | Unset):
+        priority (None | str | Unset):
+        status (None | str | Unset):
     """
 
-    status: None | str | Unset = UNSET
-    priority: None | str | Unset = UNSET
     assignee_user_id: int | None | Unset = UNSET
     due_date: datetime.date | None | Unset = UNSET
+    priority: None | str | Unset = UNSET
+    status: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        status: None | str | Unset
-        if isinstance(self.status, Unset):
-            status = UNSET
-        else:
-            status = self.status
-
-        priority: None | str | Unset
-        if isinstance(self.priority, Unset):
-            priority = UNSET
-        else:
-            priority = self.priority
-
         assignee_user_id: int | None | Unset
         if isinstance(self.assignee_user_id, Unset):
             assignee_user_id = UNSET
@@ -56,41 +44,35 @@ class ActionItemUpdate:
         else:
             due_date = self.due_date
 
+        priority: None | str | Unset
+        if isinstance(self.priority, Unset):
+            priority = UNSET
+        else:
+            priority = self.priority
+
+        status: None | str | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        else:
+            status = self.status
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if status is not UNSET:
-            field_dict["status"] = status
-        if priority is not UNSET:
-            field_dict["priority"] = priority
         if assignee_user_id is not UNSET:
             field_dict["assignee_user_id"] = assignee_user_id
         if due_date is not UNSET:
             field_dict["due_date"] = due_date
+        if priority is not UNSET:
+            field_dict["priority"] = priority
+        if status is not UNSET:
+            field_dict["status"] = status
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-
-        def _parse_status(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        status = _parse_status(d.pop("status", UNSET))
-
-        def _parse_priority(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        priority = _parse_priority(d.pop("priority", UNSET))
 
         def _parse_assignee_user_id(data: object) -> int | None | Unset:
             if data is None:
@@ -118,11 +100,29 @@ class ActionItemUpdate:
 
         due_date = _parse_due_date(d.pop("due_date", UNSET))
 
+        def _parse_priority(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        priority = _parse_priority(d.pop("priority", UNSET))
+
+        def _parse_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status = _parse_status(d.pop("status", UNSET))
+
         action_item_update = cls(
-            status=status,
-            priority=priority,
             assignee_user_id=assignee_user_id,
             due_date=due_date,
+            priority=priority,
+            status=status,
         )
 
         action_item_update.additional_properties = d

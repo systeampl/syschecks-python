@@ -20,6 +20,7 @@ def _get_kwargs(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
     organization_id: int | None | Unset = UNSET,
+    check_id: int | None | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -71,6 +72,13 @@ def _get_kwargs(
     else:
         json_organization_id = organization_id
     params["organization_id"] = json_organization_id
+
+    json_check_id: int | None | Unset
+    if isinstance(check_id, Unset):
+        json_check_id = UNSET
+    else:
+        json_check_id = check_id
+    params["check_id"] = json_check_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -124,6 +132,7 @@ def sync_detailed(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
     organization_id: int | None | Unset = UNSET,
+    check_id: int | None | Unset = UNSET,
 ) -> Response[Any | HTTPValidationError]:
     """List incidents across all accessible checks
 
@@ -137,6 +146,7 @@ def sync_detailed(
         limit (int | Unset):  Default: 50.
         offset (int | Unset):  Default: 0.
         organization_id (int | None | Unset):
+        check_id (int | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,6 +166,7 @@ def sync_detailed(
         limit=limit,
         offset=offset,
         organization_id=organization_id,
+        check_id=check_id,
     )
 
     response = client.get_httpx_client().request(
@@ -177,6 +188,7 @@ def sync(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
     organization_id: int | None | Unset = UNSET,
+    check_id: int | None | Unset = UNSET,
 ) -> Any | HTTPValidationError | None:
     """List incidents across all accessible checks
 
@@ -190,6 +202,7 @@ def sync(
         limit (int | Unset):  Default: 50.
         offset (int | Unset):  Default: 0.
         organization_id (int | None | Unset):
+        check_id (int | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -210,6 +223,7 @@ def sync(
         limit=limit,
         offset=offset,
         organization_id=organization_id,
+        check_id=check_id,
     ).parsed
 
 
@@ -225,6 +239,7 @@ async def asyncio_detailed(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
     organization_id: int | None | Unset = UNSET,
+    check_id: int | None | Unset = UNSET,
 ) -> Response[Any | HTTPValidationError]:
     """List incidents across all accessible checks
 
@@ -238,6 +253,7 @@ async def asyncio_detailed(
         limit (int | Unset):  Default: 50.
         offset (int | Unset):  Default: 0.
         organization_id (int | None | Unset):
+        check_id (int | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -257,6 +273,7 @@ async def asyncio_detailed(
         limit=limit,
         offset=offset,
         organization_id=organization_id,
+        check_id=check_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -276,6 +293,7 @@ async def asyncio(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
     organization_id: int | None | Unset = UNSET,
+    check_id: int | None | Unset = UNSET,
 ) -> Any | HTTPValidationError | None:
     """List incidents across all accessible checks
 
@@ -289,6 +307,7 @@ async def asyncio(
         limit (int | Unset):  Default: 50.
         offset (int | Unset):  Default: 0.
         organization_id (int | None | Unset):
+        check_id (int | None | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -310,5 +329,6 @@ async def asyncio(
             limit=limit,
             offset=offset,
             organization_id=organization_id,
+            check_id=check_id,
         )
     ).parsed

@@ -25,46 +25,28 @@ class CloudProviderStatusItem:
     Attributes:
         provider (str):
         status (str):
-        summary (None | str | Unset):
-        last_checked (None | str | Unset):
-        source_url (None | str | Unset):
         incidents (list[CloudIncident] | Unset):
+        last_checked (None | str | Unset):
         scheduled_maintenances (list[CloudProviderStatusItemScheduledMaintenancesItem] | Unset):
+        source_url (None | str | Unset):
+        summary (None | str | Unset):
     """
 
     provider: str
     status: str
-    summary: None | str | Unset = UNSET
-    last_checked: None | str | Unset = UNSET
-    source_url: None | str | Unset = UNSET
     incidents: list[CloudIncident] | Unset = UNSET
+    last_checked: None | str | Unset = UNSET
     scheduled_maintenances: (
         list[CloudProviderStatusItemScheduledMaintenancesItem] | Unset
     ) = UNSET
+    source_url: None | str | Unset = UNSET
+    summary: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         provider = self.provider
 
         status = self.status
-
-        summary: None | str | Unset
-        if isinstance(self.summary, Unset):
-            summary = UNSET
-        else:
-            summary = self.summary
-
-        last_checked: None | str | Unset
-        if isinstance(self.last_checked, Unset):
-            last_checked = UNSET
-        else:
-            last_checked = self.last_checked
-
-        source_url: None | str | Unset
-        if isinstance(self.source_url, Unset):
-            source_url = UNSET
-        else:
-            source_url = self.source_url
 
         incidents: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.incidents, Unset):
@@ -73,12 +55,30 @@ class CloudProviderStatusItem:
                 incidents_item = incidents_item_data.to_dict()
                 incidents.append(incidents_item)
 
+        last_checked: None | str | Unset
+        if isinstance(self.last_checked, Unset):
+            last_checked = UNSET
+        else:
+            last_checked = self.last_checked
+
         scheduled_maintenances: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.scheduled_maintenances, Unset):
             scheduled_maintenances = []
             for scheduled_maintenances_item_data in self.scheduled_maintenances:
                 scheduled_maintenances_item = scheduled_maintenances_item_data.to_dict()
                 scheduled_maintenances.append(scheduled_maintenances_item)
+
+        source_url: None | str | Unset
+        if isinstance(self.source_url, Unset):
+            source_url = UNSET
+        else:
+            source_url = self.source_url
+
+        summary: None | str | Unset
+        if isinstance(self.summary, Unset):
+            summary = UNSET
+        else:
+            summary = self.summary
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -88,16 +88,16 @@ class CloudProviderStatusItem:
                 "status": status,
             }
         )
-        if summary is not UNSET:
-            field_dict["summary"] = summary
-        if last_checked is not UNSET:
-            field_dict["last_checked"] = last_checked
-        if source_url is not UNSET:
-            field_dict["source_url"] = source_url
         if incidents is not UNSET:
             field_dict["incidents"] = incidents
+        if last_checked is not UNSET:
+            field_dict["last_checked"] = last_checked
         if scheduled_maintenances is not UNSET:
             field_dict["scheduled_maintenances"] = scheduled_maintenances
+        if source_url is not UNSET:
+            field_dict["source_url"] = source_url
+        if summary is not UNSET:
+            field_dict["summary"] = summary
 
         return field_dict
 
@@ -113,14 +113,14 @@ class CloudProviderStatusItem:
 
         status = d.pop("status")
 
-        def _parse_summary(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+        _incidents = d.pop("incidents", UNSET)
+        incidents: list[CloudIncident] | Unset = UNSET
+        if _incidents is not UNSET:
+            incidents = []
+            for incidents_item_data in _incidents:
+                incidents_item = CloudIncident.from_dict(incidents_item_data)
 
-        summary = _parse_summary(d.pop("summary", UNSET))
+                incidents.append(incidents_item)
 
         def _parse_last_checked(data: object) -> None | str | Unset:
             if data is None:
@@ -130,24 +130,6 @@ class CloudProviderStatusItem:
             return cast(None | str | Unset, data)
 
         last_checked = _parse_last_checked(d.pop("last_checked", UNSET))
-
-        def _parse_source_url(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        source_url = _parse_source_url(d.pop("source_url", UNSET))
-
-        _incidents = d.pop("incidents", UNSET)
-        incidents: list[CloudIncident] | Unset = UNSET
-        if _incidents is not UNSET:
-            incidents = []
-            for incidents_item_data in _incidents:
-                incidents_item = CloudIncident.from_dict(incidents_item_data)
-
-                incidents.append(incidents_item)
 
         _scheduled_maintenances = d.pop("scheduled_maintenances", UNSET)
         scheduled_maintenances: (
@@ -164,14 +146,32 @@ class CloudProviderStatusItem:
 
                 scheduled_maintenances.append(scheduled_maintenances_item)
 
+        def _parse_source_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        source_url = _parse_source_url(d.pop("source_url", UNSET))
+
+        def _parse_summary(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        summary = _parse_summary(d.pop("summary", UNSET))
+
         cloud_provider_status_item = cls(
             provider=provider,
             status=status,
-            summary=summary,
-            last_checked=last_checked,
-            source_url=source_url,
             incidents=incidents,
+            last_checked=last_checked,
             scheduled_maintenances=scheduled_maintenances,
+            source_url=source_url,
+            summary=summary,
         )
 
         cloud_provider_status_item.additional_properties = d

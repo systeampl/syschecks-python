@@ -14,25 +14,25 @@ T = TypeVar("T", bound="ContactMethodVerifyResponse")
 class ContactMethodVerifyResponse:
     """
     Attributes:
-        success (bool):
         message (str):
+        success (bool):
     """
 
-    success: bool
     message: str
+    success: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        success = self.success
-
         message = self.message
+
+        success = self.success
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "success": success,
                 "message": message,
+                "success": success,
             }
         )
 
@@ -41,13 +41,13 @@ class ContactMethodVerifyResponse:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        success = d.pop("success")
-
         message = d.pop("message")
 
+        success = d.pop("success")
+
         contact_method_verify_response = cls(
-            success=success,
             message=message,
+            success=success,
         )
 
         contact_method_verify_response.additional_properties = d

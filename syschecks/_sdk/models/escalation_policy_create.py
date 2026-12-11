@@ -21,15 +21,19 @@ class EscalationPolicyCreate:
     """
     Attributes:
         name (str):
+        reminder_interval_minutes (int | Unset):  Default: 0.
         steps (list[EscalationStepSchema] | Unset):
     """
 
     name: str
+    reminder_interval_minutes: int | Unset = 0
     steps: list[EscalationStepSchema] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
+
+        reminder_interval_minutes = self.reminder_interval_minutes
 
         steps: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.steps, Unset):
@@ -45,6 +49,8 @@ class EscalationPolicyCreate:
                 "name": name,
             }
         )
+        if reminder_interval_minutes is not UNSET:
+            field_dict["reminder_interval_minutes"] = reminder_interval_minutes
         if steps is not UNSET:
             field_dict["steps"] = steps
 
@@ -57,6 +63,8 @@ class EscalationPolicyCreate:
         d = dict(src_dict)
         name = d.pop("name")
 
+        reminder_interval_minutes = d.pop("reminder_interval_minutes", UNSET)
+
         _steps = d.pop("steps", UNSET)
         steps: list[EscalationStepSchema] | Unset = UNSET
         if _steps is not UNSET:
@@ -68,6 +76,7 @@ class EscalationPolicyCreate:
 
         escalation_policy_create = cls(
             name=name,
+            reminder_interval_minutes=reminder_interval_minutes,
             steps=steps,
         )
 

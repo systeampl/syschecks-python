@@ -7,18 +7,27 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     page_id: int,
+    *,
+    check_live: bool | Unset = False,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["check_live"] = check_live
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/api/status-pages/{page_id}/verify-domain".format(
             page_id=quote(str(page_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -57,13 +66,16 @@ def sync_detailed(
     page_id: int,
     *,
     client: AuthenticatedClient,
+    check_live: bool | Unset = False,
 ) -> Response[Any | HTTPValidationError]:
     """Verify Custom Domain
 
-     Trigger domain verification for a status page.
+     Trigger domain verification for a status page. `?check_live=1` adds per-record `live`
+    diagnostics (fresh, not served from the cache).
 
     Args:
         page_id (int):
+        check_live (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -75,6 +87,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         page_id=page_id,
+        check_live=check_live,
     )
 
     response = client.get_httpx_client().request(
@@ -88,13 +101,16 @@ def sync(
     page_id: int,
     *,
     client: AuthenticatedClient,
+    check_live: bool | Unset = False,
 ) -> Any | HTTPValidationError | None:
     """Verify Custom Domain
 
-     Trigger domain verification for a status page.
+     Trigger domain verification for a status page. `?check_live=1` adds per-record `live`
+    diagnostics (fresh, not served from the cache).
 
     Args:
         page_id (int):
+        check_live (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -107,6 +123,7 @@ def sync(
     return sync_detailed(
         page_id=page_id,
         client=client,
+        check_live=check_live,
     ).parsed
 
 
@@ -114,13 +131,16 @@ async def asyncio_detailed(
     page_id: int,
     *,
     client: AuthenticatedClient,
+    check_live: bool | Unset = False,
 ) -> Response[Any | HTTPValidationError]:
     """Verify Custom Domain
 
-     Trigger domain verification for a status page.
+     Trigger domain verification for a status page. `?check_live=1` adds per-record `live`
+    diagnostics (fresh, not served from the cache).
 
     Args:
         page_id (int):
+        check_live (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -132,6 +152,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         page_id=page_id,
+        check_live=check_live,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -143,13 +164,16 @@ async def asyncio(
     page_id: int,
     *,
     client: AuthenticatedClient,
+    check_live: bool | Unset = False,
 ) -> Any | HTTPValidationError | None:
     """Verify Custom Domain
 
-     Trigger domain verification for a status page.
+     Trigger domain verification for a status page. `?check_live=1` adds per-record `live`
+    diagnostics (fresh, not served from the cache).
 
     Args:
         page_id (int):
+        check_live (bool | Unset):  Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -163,5 +187,6 @@ async def asyncio(
         await asyncio_detailed(
             page_id=page_id,
             client=client,
+            check_live=check_live,
         )
     ).parsed

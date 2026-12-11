@@ -19,43 +19,43 @@ class CheckLogPaginatedResponse:
     """Paginated response for check logs with infinite scroll support.
 
     Attributes:
-        items (list[CheckLogResponse]):
-        total (int):
-        offset (int):
-        limit (int):
         has_more (bool):
+        items (list[CheckLogResponse]):
+        limit (int):
+        offset (int):
+        total (int):
     """
 
-    items: list[CheckLogResponse]
-    total: int
-    offset: int
-    limit: int
     has_more: bool
+    items: list[CheckLogResponse]
+    limit: int
+    offset: int
+    total: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        has_more = self.has_more
+
         items = []
         for items_item_data in self.items:
             items_item = items_item_data.to_dict()
             items.append(items_item)
 
-        total = self.total
+        limit = self.limit
 
         offset = self.offset
 
-        limit = self.limit
-
-        has_more = self.has_more
+        total = self.total
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "items": items,
-                "total": total,
-                "offset": offset,
-                "limit": limit,
                 "has_more": has_more,
+                "items": items,
+                "limit": limit,
+                "offset": offset,
+                "total": total,
             }
         )
 
@@ -66,6 +66,8 @@ class CheckLogPaginatedResponse:
         from ..models.check_log_response import CheckLogResponse
 
         d = dict(src_dict)
+        has_more = d.pop("has_more")
+
         items = []
         _items = d.pop("items")
         for items_item_data in _items:
@@ -73,20 +75,18 @@ class CheckLogPaginatedResponse:
 
             items.append(items_item)
 
-        total = d.pop("total")
+        limit = d.pop("limit")
 
         offset = d.pop("offset")
 
-        limit = d.pop("limit")
-
-        has_more = d.pop("has_more")
+        total = d.pop("total")
 
         check_log_paginated_response = cls(
-            items=items,
-            total=total,
-            offset=offset,
-            limit=limit,
             has_more=has_more,
+            items=items,
+            limit=limit,
+            offset=offset,
+            total=total,
         )
 
         check_log_paginated_response.additional_properties = d

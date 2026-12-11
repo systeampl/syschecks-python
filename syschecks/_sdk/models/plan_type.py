@@ -2,6 +2,7 @@ from enum import Enum
 
 
 class PlanType(str, Enum):
+    BUSINESS = "BUSINESS"
     CUSTOM = "CUSTOM"
     ENTERPRISE = "ENTERPRISE"
     FREE = "FREE"

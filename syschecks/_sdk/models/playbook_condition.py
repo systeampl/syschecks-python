@@ -4,8 +4,10 @@ from collections.abc import Mapping
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 from typing_extensions import Self
+
+from ..models.playbook_condition_operator import PlaybookConditionOperator
+from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="PlaybookCondition")
 
@@ -15,31 +17,31 @@ class PlaybookCondition:
     """
     Attributes:
         field (str):
-        operator (str):
-        value (Any):
+        operator (PlaybookConditionOperator):
+        value (Any | Unset):
     """
 
     field: str
-    operator: str
-    value: Any
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
+    operator: PlaybookConditionOperator
+    value: Any | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         field = self.field
 
-        operator = self.operator
+        operator = self.operator.value
 
         value = self.value
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update(
             {
                 "field": field,
                 "operator": operator,
-                "value": value,
             }
         )
+        if value is not UNSET:
+            field_dict["value"] = value
 
         return field_dict
 
@@ -48,9 +50,9 @@ class PlaybookCondition:
         d = dict(src_dict)
         field = d.pop("field")
 
-        operator = d.pop("operator")
+        operator = PlaybookConditionOperator(d.pop("operator"))
 
-        value = d.pop("value")
+        value = d.pop("value", UNSET)
 
         playbook_condition = cls(
             field=field,
@@ -58,21 +60,4 @@ class PlaybookCondition:
             value=value,
         )
 
-        playbook_condition.additional_properties = d
         return playbook_condition
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

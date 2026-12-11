@@ -22,32 +22,34 @@ T = TypeVar("T", bound="MaintenanceWindowCreate")
 class MaintenanceWindowCreate:
     """
     Attributes:
+        end_time (str):
         name (str):
         start_time (str):
-        end_time (str):
-        description (None | str | Unset):
-        timezone (str | Unset):  Default: 'UTC'.
-        organization_id (int | None | Unset):
         check_ids (list[int] | None | Unset):
-        project_ids (list[int] | None | Unset):
+        description (None | str | Unset):
         is_recurring (bool | Unset):  Default: False.
-        recurrence_pattern (MaintenanceWindowCreateRecurrencePatternType0 | None | Unset):
         notify_before_minutes (int | None | Unset):
+        organization_id (int | None | Unset):
+        project_ids (list[int] | None | Unset):
+        recurrence_pattern (MaintenanceWindowCreateRecurrencePatternType0 | None | Unset):
+        show_on_status_page (bool | Unset):  Default: False.
+        timezone (str | Unset):  Default: 'UTC'.
     """
 
+    end_time: str
     name: str
     start_time: str
-    end_time: str
-    description: None | str | Unset = UNSET
-    timezone: str | Unset = "UTC"
-    organization_id: int | None | Unset = UNSET
     check_ids: list[int] | None | Unset = UNSET
-    project_ids: list[int] | None | Unset = UNSET
+    description: None | str | Unset = UNSET
     is_recurring: bool | Unset = False
+    notify_before_minutes: int | None | Unset = UNSET
+    organization_id: int | None | Unset = UNSET
+    project_ids: list[int] | None | Unset = UNSET
     recurrence_pattern: MaintenanceWindowCreateRecurrencePatternType0 | None | Unset = (
         UNSET
     )
-    notify_before_minutes: int | None | Unset = UNSET
+    show_on_status_page: bool | Unset = False
+    timezone: str | Unset = "UTC"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -55,25 +57,11 @@ class MaintenanceWindowCreate:
             MaintenanceWindowCreateRecurrencePatternType0,
         )
 
+        end_time = self.end_time
+
         name = self.name
 
         start_time = self.start_time
-
-        end_time = self.end_time
-
-        description: None | str | Unset
-        if isinstance(self.description, Unset):
-            description = UNSET
-        else:
-            description = self.description
-
-        timezone = self.timezone
-
-        organization_id: int | None | Unset
-        if isinstance(self.organization_id, Unset):
-            organization_id = UNSET
-        else:
-            organization_id = self.organization_id
 
         check_ids: list[int] | None | Unset
         if isinstance(self.check_ids, Unset):
@@ -84,6 +72,26 @@ class MaintenanceWindowCreate:
         else:
             check_ids = self.check_ids
 
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
+
+        is_recurring = self.is_recurring
+
+        notify_before_minutes: int | None | Unset
+        if isinstance(self.notify_before_minutes, Unset):
+            notify_before_minutes = UNSET
+        else:
+            notify_before_minutes = self.notify_before_minutes
+
+        organization_id: int | None | Unset
+        if isinstance(self.organization_id, Unset):
+            organization_id = UNSET
+        else:
+            organization_id = self.organization_id
+
         project_ids: list[int] | None | Unset
         if isinstance(self.project_ids, Unset):
             project_ids = UNSET
@@ -92,8 +100,6 @@ class MaintenanceWindowCreate:
 
         else:
             project_ids = self.project_ids
-
-        is_recurring = self.is_recurring
 
         recurrence_pattern: dict[str, Any] | None | Unset
         if isinstance(self.recurrence_pattern, Unset):
@@ -105,37 +111,37 @@ class MaintenanceWindowCreate:
         else:
             recurrence_pattern = self.recurrence_pattern
 
-        notify_before_minutes: int | None | Unset
-        if isinstance(self.notify_before_minutes, Unset):
-            notify_before_minutes = UNSET
-        else:
-            notify_before_minutes = self.notify_before_minutes
+        show_on_status_page = self.show_on_status_page
+
+        timezone = self.timezone
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "end_time": end_time,
                 "name": name,
                 "start_time": start_time,
-                "end_time": end_time,
             }
         )
-        if description is not UNSET:
-            field_dict["description"] = description
-        if timezone is not UNSET:
-            field_dict["timezone"] = timezone
-        if organization_id is not UNSET:
-            field_dict["organization_id"] = organization_id
         if check_ids is not UNSET:
             field_dict["check_ids"] = check_ids
-        if project_ids is not UNSET:
-            field_dict["project_ids"] = project_ids
+        if description is not UNSET:
+            field_dict["description"] = description
         if is_recurring is not UNSET:
             field_dict["is_recurring"] = is_recurring
-        if recurrence_pattern is not UNSET:
-            field_dict["recurrence_pattern"] = recurrence_pattern
         if notify_before_minutes is not UNSET:
             field_dict["notify_before_minutes"] = notify_before_minutes
+        if organization_id is not UNSET:
+            field_dict["organization_id"] = organization_id
+        if project_ids is not UNSET:
+            field_dict["project_ids"] = project_ids
+        if recurrence_pattern is not UNSET:
+            field_dict["recurrence_pattern"] = recurrence_pattern
+        if show_on_status_page is not UNSET:
+            field_dict["show_on_status_page"] = show_on_status_page
+        if timezone is not UNSET:
+            field_dict["timezone"] = timezone
 
         return field_dict
 
@@ -146,31 +152,11 @@ class MaintenanceWindowCreate:
         )
 
         d = dict(src_dict)
+        end_time = d.pop("end_time")
+
         name = d.pop("name")
 
         start_time = d.pop("start_time")
-
-        end_time = d.pop("end_time")
-
-        def _parse_description(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        description = _parse_description(d.pop("description", UNSET))
-
-        timezone = d.pop("timezone", UNSET)
-
-        def _parse_organization_id(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        organization_id = _parse_organization_id(d.pop("organization_id", UNSET))
 
         def _parse_check_ids(data: object) -> list[int] | None | Unset:
             if data is None:
@@ -189,6 +175,37 @@ class MaintenanceWindowCreate:
 
         check_ids = _parse_check_ids(d.pop("check_ids", UNSET))
 
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(d.pop("description", UNSET))
+
+        is_recurring = d.pop("is_recurring", UNSET)
+
+        def _parse_notify_before_minutes(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        notify_before_minutes = _parse_notify_before_minutes(
+            d.pop("notify_before_minutes", UNSET)
+        )
+
+        def _parse_organization_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        organization_id = _parse_organization_id(d.pop("organization_id", UNSET))
+
         def _parse_project_ids(data: object) -> list[int] | None | Unset:
             if data is None:
                 return data
@@ -205,8 +222,6 @@ class MaintenanceWindowCreate:
             return cast(list[int] | None | Unset, data)
 
         project_ids = _parse_project_ids(d.pop("project_ids", UNSET))
-
-        is_recurring = d.pop("is_recurring", UNSET)
 
         def _parse_recurrence_pattern(
             data: object,
@@ -233,29 +248,23 @@ class MaintenanceWindowCreate:
             d.pop("recurrence_pattern", UNSET)
         )
 
-        def _parse_notify_before_minutes(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
+        show_on_status_page = d.pop("show_on_status_page", UNSET)
 
-        notify_before_minutes = _parse_notify_before_minutes(
-            d.pop("notify_before_minutes", UNSET)
-        )
+        timezone = d.pop("timezone", UNSET)
 
         maintenance_window_create = cls(
+            end_time=end_time,
             name=name,
             start_time=start_time,
-            end_time=end_time,
-            description=description,
-            timezone=timezone,
-            organization_id=organization_id,
             check_ids=check_ids,
-            project_ids=project_ids,
+            description=description,
             is_recurring=is_recurring,
-            recurrence_pattern=recurrence_pattern,
             notify_before_minutes=notify_before_minutes,
+            organization_id=organization_id,
+            project_ids=project_ids,
+            recurrence_pattern=recurrence_pattern,
+            show_on_status_page=show_on_status_page,
+            timezone=timezone,
         )
 
         maintenance_window_create.additional_properties = d

@@ -18,33 +18,45 @@ class MembershipResponse:
     """
     Attributes:
         id (int):
-        organization_id (int):
         invited_at (str):
         is_pending (bool):
+        organization_id (int):
+        accepted_at (None | str | Unset):
+        invited_by_id (int | None | Unset):
         role (OrgRole | Unset):
         user_id (int | None | Unset):
-        invited_by_id (int | None | Unset):
-        accepted_at (None | str | Unset):
     """
 
     id: int
-    organization_id: int
     invited_at: str
     is_pending: bool
+    organization_id: int
+    accepted_at: None | str | Unset = UNSET
+    invited_by_id: int | None | Unset = UNSET
     role: OrgRole | Unset = UNSET
     user_id: int | None | Unset = UNSET
-    invited_by_id: int | None | Unset = UNSET
-    accepted_at: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        organization_id = self.organization_id
-
         invited_at = self.invited_at
 
         is_pending = self.is_pending
+
+        organization_id = self.organization_id
+
+        accepted_at: None | str | Unset
+        if isinstance(self.accepted_at, Unset):
+            accepted_at = UNSET
+        else:
+            accepted_at = self.accepted_at
+
+        invited_by_id: int | None | Unset
+        if isinstance(self.invited_by_id, Unset):
+            invited_by_id = UNSET
+        else:
+            invited_by_id = self.invited_by_id
 
         role: str | Unset = UNSET
         if not isinstance(self.role, Unset):
@@ -56,36 +68,24 @@ class MembershipResponse:
         else:
             user_id = self.user_id
 
-        invited_by_id: int | None | Unset
-        if isinstance(self.invited_by_id, Unset):
-            invited_by_id = UNSET
-        else:
-            invited_by_id = self.invited_by_id
-
-        accepted_at: None | str | Unset
-        if isinstance(self.accepted_at, Unset):
-            accepted_at = UNSET
-        else:
-            accepted_at = self.accepted_at
-
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "id": id,
-                "organization_id": organization_id,
                 "invited_at": invited_at,
                 "is_pending": is_pending,
+                "organization_id": organization_id,
             }
         )
+        if accepted_at is not UNSET:
+            field_dict["accepted_at"] = accepted_at
+        if invited_by_id is not UNSET:
+            field_dict["invited_by_id"] = invited_by_id
         if role is not UNSET:
             field_dict["role"] = role
         if user_id is not UNSET:
             field_dict["user_id"] = user_id
-        if invited_by_id is not UNSET:
-            field_dict["invited_by_id"] = invited_by_id
-        if accepted_at is not UNSET:
-            field_dict["accepted_at"] = accepted_at
 
         return field_dict
 
@@ -94,11 +94,29 @@ class MembershipResponse:
         d = dict(src_dict)
         id = d.pop("id")
 
-        organization_id = d.pop("organization_id")
-
         invited_at = d.pop("invited_at")
 
         is_pending = d.pop("is_pending")
+
+        organization_id = d.pop("organization_id")
+
+        def _parse_accepted_at(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        accepted_at = _parse_accepted_at(d.pop("accepted_at", UNSET))
+
+        def _parse_invited_by_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        invited_by_id = _parse_invited_by_id(d.pop("invited_by_id", UNSET))
 
         _role = d.pop("role", UNSET)
         role: OrgRole | Unset
@@ -116,33 +134,15 @@ class MembershipResponse:
 
         user_id = _parse_user_id(d.pop("user_id", UNSET))
 
-        def _parse_invited_by_id(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        invited_by_id = _parse_invited_by_id(d.pop("invited_by_id", UNSET))
-
-        def _parse_accepted_at(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        accepted_at = _parse_accepted_at(d.pop("accepted_at", UNSET))
-
         membership_response = cls(
             id=id,
-            organization_id=organization_id,
             invited_at=invited_at,
             is_pending=is_pending,
+            organization_id=organization_id,
+            accepted_at=accepted_at,
+            invited_by_id=invited_by_id,
             role=role,
             user_id=user_id,
-            invited_by_id=invited_by_id,
-            accepted_at=accepted_at,
         )
 
         membership_response.additional_properties = d

@@ -24,26 +24,26 @@ class ServiceCreate:
     Attributes:
         name (str):
         description (None | str | Unset):
-        repo_url (None | str | Unset):
         docs_url (None | str | Unset):
-        owner_team_id (int | None | Unset):
         escalation_policy_id (int | None | Unset):
-        slack_channel (None | str | Unset):
-        notification_channel_ids (list[int] | None | Unset):
-        tier (str | Unset):  Default: 'P3'.
         metadata_json (None | ServiceCreateMetadataJsonType0 | Unset):
+        notification_channel_ids (list[int] | None | Unset):
+        owner_team_id (int | None | Unset):
+        repo_url (None | str | Unset):
+        slack_channel (None | str | Unset):
+        tier (str | Unset):  Default: 'P3'.
     """
 
     name: str
     description: None | str | Unset = UNSET
-    repo_url: None | str | Unset = UNSET
     docs_url: None | str | Unset = UNSET
-    owner_team_id: int | None | Unset = UNSET
     escalation_policy_id: int | None | Unset = UNSET
-    slack_channel: None | str | Unset = UNSET
-    notification_channel_ids: list[int] | None | Unset = UNSET
-    tier: str | Unset = "P3"
     metadata_json: None | ServiceCreateMetadataJsonType0 | Unset = UNSET
+    notification_channel_ids: list[int] | None | Unset = UNSET
+    owner_team_id: int | None | Unset = UNSET
+    repo_url: None | str | Unset = UNSET
+    slack_channel: None | str | Unset = UNSET
+    tier: str | Unset = "P3"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -59,23 +59,11 @@ class ServiceCreate:
         else:
             description = self.description
 
-        repo_url: None | str | Unset
-        if isinstance(self.repo_url, Unset):
-            repo_url = UNSET
-        else:
-            repo_url = self.repo_url
-
         docs_url: None | str | Unset
         if isinstance(self.docs_url, Unset):
             docs_url = UNSET
         else:
             docs_url = self.docs_url
-
-        owner_team_id: int | None | Unset
-        if isinstance(self.owner_team_id, Unset):
-            owner_team_id = UNSET
-        else:
-            owner_team_id = self.owner_team_id
 
         escalation_policy_id: int | None | Unset
         if isinstance(self.escalation_policy_id, Unset):
@@ -83,11 +71,13 @@ class ServiceCreate:
         else:
             escalation_policy_id = self.escalation_policy_id
 
-        slack_channel: None | str | Unset
-        if isinstance(self.slack_channel, Unset):
-            slack_channel = UNSET
+        metadata_json: dict[str, Any] | None | Unset
+        if isinstance(self.metadata_json, Unset):
+            metadata_json = UNSET
+        elif isinstance(self.metadata_json, ServiceCreateMetadataJsonType0):
+            metadata_json = self.metadata_json.to_dict()
         else:
-            slack_channel = self.slack_channel
+            metadata_json = self.metadata_json
 
         notification_channel_ids: list[int] | None | Unset
         if isinstance(self.notification_channel_ids, Unset):
@@ -98,15 +88,25 @@ class ServiceCreate:
         else:
             notification_channel_ids = self.notification_channel_ids
 
-        tier = self.tier
-
-        metadata_json: dict[str, Any] | None | Unset
-        if isinstance(self.metadata_json, Unset):
-            metadata_json = UNSET
-        elif isinstance(self.metadata_json, ServiceCreateMetadataJsonType0):
-            metadata_json = self.metadata_json.to_dict()
+        owner_team_id: int | None | Unset
+        if isinstance(self.owner_team_id, Unset):
+            owner_team_id = UNSET
         else:
-            metadata_json = self.metadata_json
+            owner_team_id = self.owner_team_id
+
+        repo_url: None | str | Unset
+        if isinstance(self.repo_url, Unset):
+            repo_url = UNSET
+        else:
+            repo_url = self.repo_url
+
+        slack_channel: None | str | Unset
+        if isinstance(self.slack_channel, Unset):
+            slack_channel = UNSET
+        else:
+            slack_channel = self.slack_channel
+
+        tier = self.tier
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -117,22 +117,22 @@ class ServiceCreate:
         )
         if description is not UNSET:
             field_dict["description"] = description
-        if repo_url is not UNSET:
-            field_dict["repo_url"] = repo_url
         if docs_url is not UNSET:
             field_dict["docs_url"] = docs_url
-        if owner_team_id is not UNSET:
-            field_dict["owner_team_id"] = owner_team_id
         if escalation_policy_id is not UNSET:
             field_dict["escalation_policy_id"] = escalation_policy_id
-        if slack_channel is not UNSET:
-            field_dict["slack_channel"] = slack_channel
-        if notification_channel_ids is not UNSET:
-            field_dict["notification_channel_ids"] = notification_channel_ids
-        if tier is not UNSET:
-            field_dict["tier"] = tier
         if metadata_json is not UNSET:
             field_dict["metadata_json"] = metadata_json
+        if notification_channel_ids is not UNSET:
+            field_dict["notification_channel_ids"] = notification_channel_ids
+        if owner_team_id is not UNSET:
+            field_dict["owner_team_id"] = owner_team_id
+        if repo_url is not UNSET:
+            field_dict["repo_url"] = repo_url
+        if slack_channel is not UNSET:
+            field_dict["slack_channel"] = slack_channel
+        if tier is not UNSET:
+            field_dict["tier"] = tier
 
         return field_dict
 
@@ -154,15 +154,6 @@ class ServiceCreate:
 
         description = _parse_description(d.pop("description", UNSET))
 
-        def _parse_repo_url(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        repo_url = _parse_repo_url(d.pop("repo_url", UNSET))
-
         def _parse_docs_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -171,15 +162,6 @@ class ServiceCreate:
             return cast(None | str | Unset, data)
 
         docs_url = _parse_docs_url(d.pop("docs_url", UNSET))
-
-        def _parse_owner_team_id(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        owner_team_id = _parse_owner_team_id(d.pop("owner_team_id", UNSET))
 
         def _parse_escalation_policy_id(data: object) -> int | None | Unset:
             if data is None:
@@ -191,36 +173,6 @@ class ServiceCreate:
         escalation_policy_id = _parse_escalation_policy_id(
             d.pop("escalation_policy_id", UNSET)
         )
-
-        def _parse_slack_channel(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        slack_channel = _parse_slack_channel(d.pop("slack_channel", UNSET))
-
-        def _parse_notification_channel_ids(data: object) -> list[int] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                notification_channel_ids_type_0 = cast(list[int], data)
-
-                return notification_channel_ids_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[int] | None | Unset, data)
-
-        notification_channel_ids = _parse_notification_channel_ids(
-            d.pop("notification_channel_ids", UNSET)
-        )
-
-        tier = d.pop("tier", UNSET)
 
         def _parse_metadata_json(
             data: object,
@@ -241,17 +193,65 @@ class ServiceCreate:
 
         metadata_json = _parse_metadata_json(d.pop("metadata_json", UNSET))
 
+        def _parse_notification_channel_ids(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                notification_channel_ids_type_0 = cast(list[int], data)
+
+                return notification_channel_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        notification_channel_ids = _parse_notification_channel_ids(
+            d.pop("notification_channel_ids", UNSET)
+        )
+
+        def _parse_owner_team_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        owner_team_id = _parse_owner_team_id(d.pop("owner_team_id", UNSET))
+
+        def _parse_repo_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        repo_url = _parse_repo_url(d.pop("repo_url", UNSET))
+
+        def _parse_slack_channel(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        slack_channel = _parse_slack_channel(d.pop("slack_channel", UNSET))
+
+        tier = d.pop("tier", UNSET)
+
         service_create = cls(
             name=name,
             description=description,
-            repo_url=repo_url,
             docs_url=docs_url,
-            owner_team_id=owner_team_id,
             escalation_policy_id=escalation_policy_id,
-            slack_channel=slack_channel,
-            notification_channel_ids=notification_channel_ids,
-            tier=tier,
             metadata_json=metadata_json,
+            notification_channel_ids=notification_channel_ids,
+            owner_team_id=owner_team_id,
+            repo_url=repo_url,
+            slack_channel=slack_channel,
+            tier=tier,
         )
 
         service_create.additional_properties = d

@@ -17,25 +17,19 @@ class OrganizationCreate:
     """
     Attributes:
         name (str):
-        slug (None | str | Unset):
         billing_email (None | str | Unset):
         plan_id (int | None | Unset):
+        slug (None | str | Unset):
     """
 
     name: str
-    slug: None | str | Unset = UNSET
     billing_email: None | str | Unset = UNSET
     plan_id: int | None | Unset = UNSET
+    slug: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
-
-        slug: None | str | Unset
-        if isinstance(self.slug, Unset):
-            slug = UNSET
-        else:
-            slug = self.slug
 
         billing_email: None | str | Unset
         if isinstance(self.billing_email, Unset):
@@ -49,6 +43,12 @@ class OrganizationCreate:
         else:
             plan_id = self.plan_id
 
+        slug: None | str | Unset
+        if isinstance(self.slug, Unset):
+            slug = UNSET
+        else:
+            slug = self.slug
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -56,12 +56,12 @@ class OrganizationCreate:
                 "name": name,
             }
         )
-        if slug is not UNSET:
-            field_dict["slug"] = slug
         if billing_email is not UNSET:
             field_dict["billing_email"] = billing_email
         if plan_id is not UNSET:
             field_dict["plan_id"] = plan_id
+        if slug is not UNSET:
+            field_dict["slug"] = slug
 
         return field_dict
 
@@ -69,15 +69,6 @@ class OrganizationCreate:
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
-
-        def _parse_slug(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        slug = _parse_slug(d.pop("slug", UNSET))
 
         def _parse_billing_email(data: object) -> None | str | Unset:
             if data is None:
@@ -97,11 +88,20 @@ class OrganizationCreate:
 
         plan_id = _parse_plan_id(d.pop("plan_id", UNSET))
 
+        def _parse_slug(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        slug = _parse_slug(d.pop("slug", UNSET))
+
         organization_create = cls(
             name=name,
-            slug=slug,
             billing_email=billing_email,
             plan_id=plan_id,
+            slug=slug,
         )
 
         organization_create.additional_properties = d

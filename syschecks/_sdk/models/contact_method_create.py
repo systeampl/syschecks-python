@@ -17,29 +17,29 @@ class ContactMethodCreate:
     """
     Attributes:
         kind (str):
-        value (None | str | Unset):
         label (None | str | Unset):
+        value (None | str | Unset):
     """
 
     kind: str
-    value: None | str | Unset = UNSET
     label: None | str | Unset = UNSET
+    value: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         kind = self.kind
-
-        value: None | str | Unset
-        if isinstance(self.value, Unset):
-            value = UNSET
-        else:
-            value = self.value
 
         label: None | str | Unset
         if isinstance(self.label, Unset):
             label = UNSET
         else:
             label = self.label
+
+        value: None | str | Unset
+        if isinstance(self.value, Unset):
+            value = UNSET
+        else:
+            value = self.value
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -48,10 +48,10 @@ class ContactMethodCreate:
                 "kind": kind,
             }
         )
-        if value is not UNSET:
-            field_dict["value"] = value
         if label is not UNSET:
             field_dict["label"] = label
+        if value is not UNSET:
+            field_dict["value"] = value
 
         return field_dict
 
@@ -59,15 +59,6 @@ class ContactMethodCreate:
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         kind = d.pop("kind")
-
-        def _parse_value(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        value = _parse_value(d.pop("value", UNSET))
 
         def _parse_label(data: object) -> None | str | Unset:
             if data is None:
@@ -78,10 +69,19 @@ class ContactMethodCreate:
 
         label = _parse_label(d.pop("label", UNSET))
 
+        def _parse_value(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        value = _parse_value(d.pop("value", UNSET))
+
         contact_method_create = cls(
             kind=kind,
-            value=value,
             label=label,
+            value=value,
         )
 
         contact_method_create.additional_properties = d

@@ -20,28 +20,36 @@ T = TypeVar("T", bound="EscalationPolicyUpdate")
 class EscalationPolicyUpdate:
     """
     Attributes:
-        name (None | str | Unset):
         is_active (bool | None | Unset):
+        name (None | str | Unset):
+        reminder_interval_minutes (int | None | Unset):
         steps (list[EscalationStepSchema] | None | Unset):
     """
 
-    name: None | str | Unset = UNSET
     is_active: bool | None | Unset = UNSET
+    name: None | str | Unset = UNSET
+    reminder_interval_minutes: int | None | Unset = UNSET
     steps: list[EscalationStepSchema] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        is_active: bool | None | Unset
+        if isinstance(self.is_active, Unset):
+            is_active = UNSET
+        else:
+            is_active = self.is_active
+
         name: None | str | Unset
         if isinstance(self.name, Unset):
             name = UNSET
         else:
             name = self.name
 
-        is_active: bool | None | Unset
-        if isinstance(self.is_active, Unset):
-            is_active = UNSET
+        reminder_interval_minutes: int | None | Unset
+        if isinstance(self.reminder_interval_minutes, Unset):
+            reminder_interval_minutes = UNSET
         else:
-            is_active = self.is_active
+            reminder_interval_minutes = self.reminder_interval_minutes
 
         steps: list[dict[str, Any]] | None | Unset
         if isinstance(self.steps, Unset):
@@ -58,10 +66,12 @@ class EscalationPolicyUpdate:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if name is not UNSET:
-            field_dict["name"] = name
         if is_active is not UNSET:
             field_dict["is_active"] = is_active
+        if name is not UNSET:
+            field_dict["name"] = name
+        if reminder_interval_minutes is not UNSET:
+            field_dict["reminder_interval_minutes"] = reminder_interval_minutes
         if steps is not UNSET:
             field_dict["steps"] = steps
 
@@ -73,6 +83,15 @@ class EscalationPolicyUpdate:
 
         d = dict(src_dict)
 
+        def _parse_is_active(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        is_active = _parse_is_active(d.pop("is_active", UNSET))
+
         def _parse_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -82,14 +101,16 @@ class EscalationPolicyUpdate:
 
         name = _parse_name(d.pop("name", UNSET))
 
-        def _parse_is_active(data: object) -> bool | None | Unset:
+        def _parse_reminder_interval_minutes(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(bool | None | Unset, data)
+            return cast(int | None | Unset, data)
 
-        is_active = _parse_is_active(d.pop("is_active", UNSET))
+        reminder_interval_minutes = _parse_reminder_interval_minutes(
+            d.pop("reminder_interval_minutes", UNSET)
+        )
 
         def _parse_steps(data: object) -> list[EscalationStepSchema] | None | Unset:
             if data is None:
@@ -116,8 +137,9 @@ class EscalationPolicyUpdate:
         steps = _parse_steps(d.pop("steps", UNSET))
 
         escalation_policy_update = cls(
-            name=name,
             is_active=is_active,
+            name=name,
+            reminder_interval_minutes=reminder_interval_minutes,
             steps=steps,
         )
 

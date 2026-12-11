@@ -23,26 +23,26 @@ T = TypeVar("T", bound="NotificationChannelCreate")
 class NotificationChannelCreate:
     """
     Attributes:
-        name (str):
         channel_type (ChannelType):
         config (NotificationChannelCreateConfig):
+        name (str):
         is_active (bool | Unset):  Default: True.
         organization_id (int | None | Unset):
     """
 
-    name: str
     channel_type: ChannelType
     config: NotificationChannelCreateConfig
+    name: str
     is_active: bool | Unset = True
     organization_id: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        name = self.name
-
         channel_type = self.channel_type.value
 
         config = self.config.to_dict()
+
+        name = self.name
 
         is_active = self.is_active
 
@@ -56,9 +56,9 @@ class NotificationChannelCreate:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "name": name,
                 "channel_type": channel_type,
                 "config": config,
+                "name": name,
             }
         )
         if is_active is not UNSET:
@@ -75,11 +75,11 @@ class NotificationChannelCreate:
         )
 
         d = dict(src_dict)
-        name = d.pop("name")
-
         channel_type = ChannelType(d.pop("channel_type"))
 
         config = NotificationChannelCreateConfig.from_dict(d.pop("config"))
+
+        name = d.pop("name")
 
         is_active = d.pop("is_active", UNSET)
 
@@ -93,9 +93,9 @@ class NotificationChannelCreate:
         organization_id = _parse_organization_id(d.pop("organization_id", UNSET))
 
         notification_channel_create = cls(
-            name=name,
             channel_type=channel_type,
             config=config,
+            name=name,
             is_active=is_active,
             organization_id=organization_id,
         )

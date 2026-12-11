@@ -17,29 +17,29 @@ class TeamCreate:
     """
     Attributes:
         name (str):
-        slug (None | str | Unset):
         description (None | str | Unset):
+        slug (None | str | Unset):
     """
 
     name: str
-    slug: None | str | Unset = UNSET
     description: None | str | Unset = UNSET
+    slug: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
-
-        slug: None | str | Unset
-        if isinstance(self.slug, Unset):
-            slug = UNSET
-        else:
-            slug = self.slug
 
         description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
+
+        slug: None | str | Unset
+        if isinstance(self.slug, Unset):
+            slug = UNSET
+        else:
+            slug = self.slug
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -48,10 +48,10 @@ class TeamCreate:
                 "name": name,
             }
         )
-        if slug is not UNSET:
-            field_dict["slug"] = slug
         if description is not UNSET:
             field_dict["description"] = description
+        if slug is not UNSET:
+            field_dict["slug"] = slug
 
         return field_dict
 
@@ -59,15 +59,6 @@ class TeamCreate:
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
         name = d.pop("name")
-
-        def _parse_slug(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        slug = _parse_slug(d.pop("slug", UNSET))
 
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
@@ -78,10 +69,19 @@ class TeamCreate:
 
         description = _parse_description(d.pop("description", UNSET))
 
+        def _parse_slug(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        slug = _parse_slug(d.pop("slug", UNSET))
+
         team_create = cls(
             name=name,
-            slug=slug,
             description=description,
+            slug=slug,
         )
 
         team_create.additional_properties = d
