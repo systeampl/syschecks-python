@@ -16,17 +16,23 @@ T = TypeVar("T", bound="WarRoomUpdate")
 class WarRoomUpdate:
     """
     Attributes:
+        call_url (None | str | Unset):
         name (None | str | Unset):
         url (None | str | Unset):
-        call_url (None | str | Unset):
     """
 
+    call_url: None | str | Unset = UNSET
     name: None | str | Unset = UNSET
     url: None | str | Unset = UNSET
-    call_url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        call_url: None | str | Unset
+        if isinstance(self.call_url, Unset):
+            call_url = UNSET
+        else:
+            call_url = self.call_url
+
         name: None | str | Unset
         if isinstance(self.name, Unset):
             name = UNSET
@@ -39,27 +45,30 @@ class WarRoomUpdate:
         else:
             url = self.url
 
-        call_url: None | str | Unset
-        if isinstance(self.call_url, Unset):
-            call_url = UNSET
-        else:
-            call_url = self.call_url
-
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if call_url is not UNSET:
+            field_dict["call_url"] = call_url
         if name is not UNSET:
             field_dict["name"] = name
         if url is not UNSET:
             field_dict["url"] = url
-        if call_url is not UNSET:
-            field_dict["call_url"] = call_url
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+
+        def _parse_call_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        call_url = _parse_call_url(d.pop("call_url", UNSET))
 
         def _parse_name(data: object) -> None | str | Unset:
             if data is None:
@@ -79,19 +88,10 @@ class WarRoomUpdate:
 
         url = _parse_url(d.pop("url", UNSET))
 
-        def _parse_call_url(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        call_url = _parse_call_url(d.pop("call_url", UNSET))
-
         war_room_update = cls(
+            call_url=call_url,
             name=name,
             url=url,
-            call_url=call_url,
         )
 
         war_room_update.additional_properties = d

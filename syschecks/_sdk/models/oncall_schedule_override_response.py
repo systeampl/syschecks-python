@@ -16,34 +16,28 @@ T = TypeVar("T", bound="OncallScheduleOverrideResponse")
 class OncallScheduleOverrideResponse:
     """
     Attributes:
+        created_by_id (int):
         id (int):
         user_id (int):
-        created_by_id (int):
-        start_time (None | str | Unset):
         end_time (None | str | Unset):
         reason (None | str | Unset):
+        start_time (None | str | Unset):
     """
 
+    created_by_id: int
     id: int
     user_id: int
-    created_by_id: int
-    start_time: None | str | Unset = UNSET
     end_time: None | str | Unset = UNSET
     reason: None | str | Unset = UNSET
+    start_time: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        created_by_id = self.created_by_id
+
         id = self.id
 
         user_id = self.user_id
-
-        created_by_id = self.created_by_id
-
-        start_time: None | str | Unset
-        if isinstance(self.start_time, Unset):
-            start_time = UNSET
-        else:
-            start_time = self.start_time
 
         end_time: None | str | Unset
         if isinstance(self.end_time, Unset):
@@ -57,41 +51,38 @@ class OncallScheduleOverrideResponse:
         else:
             reason = self.reason
 
+        start_time: None | str | Unset
+        if isinstance(self.start_time, Unset):
+            start_time = UNSET
+        else:
+            start_time = self.start_time
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "created_by_id": created_by_id,
                 "id": id,
                 "user_id": user_id,
-                "created_by_id": created_by_id,
             }
         )
-        if start_time is not UNSET:
-            field_dict["start_time"] = start_time
         if end_time is not UNSET:
             field_dict["end_time"] = end_time
         if reason is not UNSET:
             field_dict["reason"] = reason
+        if start_time is not UNSET:
+            field_dict["start_time"] = start_time
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+        created_by_id = d.pop("created_by_id")
+
         id = d.pop("id")
 
         user_id = d.pop("user_id")
-
-        created_by_id = d.pop("created_by_id")
-
-        def _parse_start_time(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        start_time = _parse_start_time(d.pop("start_time", UNSET))
 
         def _parse_end_time(data: object) -> None | str | Unset:
             if data is None:
@@ -111,13 +102,22 @@ class OncallScheduleOverrideResponse:
 
         reason = _parse_reason(d.pop("reason", UNSET))
 
+        def _parse_start_time(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        start_time = _parse_start_time(d.pop("start_time", UNSET))
+
         oncall_schedule_override_response = cls(
+            created_by_id=created_by_id,
             id=id,
             user_id=user_id,
-            created_by_id=created_by_id,
-            start_time=start_time,
             end_time=end_time,
             reason=reason,
+            start_time=start_time,
         )
 
         oncall_schedule_override_response.additional_properties = d

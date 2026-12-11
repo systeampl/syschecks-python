@@ -16,32 +16,38 @@ T = TypeVar("T", bound="CloudIncident")
 class CloudIncident:
     """
     Attributes:
-        service_name (None | str | Unset):
         region (None | str | Unset):
+        service_name (None | str | Unset):
+        started_at (None | str | Unset):
         status (None | str | Unset):
         summary (None | str | Unset):
-        started_at (None | str | Unset):
     """
 
-    service_name: None | str | Unset = UNSET
     region: None | str | Unset = UNSET
+    service_name: None | str | Unset = UNSET
+    started_at: None | str | Unset = UNSET
     status: None | str | Unset = UNSET
     summary: None | str | Unset = UNSET
-    started_at: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        region: None | str | Unset
+        if isinstance(self.region, Unset):
+            region = UNSET
+        else:
+            region = self.region
+
         service_name: None | str | Unset
         if isinstance(self.service_name, Unset):
             service_name = UNSET
         else:
             service_name = self.service_name
 
-        region: None | str | Unset
-        if isinstance(self.region, Unset):
-            region = UNSET
+        started_at: None | str | Unset
+        if isinstance(self.started_at, Unset):
+            started_at = UNSET
         else:
-            region = self.region
+            started_at = self.started_at
 
         status: None | str | Unset
         if isinstance(self.status, Unset):
@@ -55,31 +61,34 @@ class CloudIncident:
         else:
             summary = self.summary
 
-        started_at: None | str | Unset
-        if isinstance(self.started_at, Unset):
-            started_at = UNSET
-        else:
-            started_at = self.started_at
-
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if service_name is not UNSET:
-            field_dict["service_name"] = service_name
         if region is not UNSET:
             field_dict["region"] = region
+        if service_name is not UNSET:
+            field_dict["service_name"] = service_name
+        if started_at is not UNSET:
+            field_dict["started_at"] = started_at
         if status is not UNSET:
             field_dict["status"] = status
         if summary is not UNSET:
             field_dict["summary"] = summary
-        if started_at is not UNSET:
-            field_dict["started_at"] = started_at
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+
+        def _parse_region(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        region = _parse_region(d.pop("region", UNSET))
 
         def _parse_service_name(data: object) -> None | str | Unset:
             if data is None:
@@ -90,14 +99,14 @@ class CloudIncident:
 
         service_name = _parse_service_name(d.pop("service_name", UNSET))
 
-        def _parse_region(data: object) -> None | str | Unset:
+        def _parse_started_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        region = _parse_region(d.pop("region", UNSET))
+        started_at = _parse_started_at(d.pop("started_at", UNSET))
 
         def _parse_status(data: object) -> None | str | Unset:
             if data is None:
@@ -117,21 +126,12 @@ class CloudIncident:
 
         summary = _parse_summary(d.pop("summary", UNSET))
 
-        def _parse_started_at(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        started_at = _parse_started_at(d.pop("started_at", UNSET))
-
         cloud_incident = cls(
-            service_name=service_name,
             region=region,
+            service_name=service_name,
+            started_at=started_at,
             status=status,
             summary=summary,
-            started_at=started_at,
         )
 
         cloud_incident.additional_properties = d

@@ -5,7 +5,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.maintenance_window_response import MaintenanceWindowResponse
+from ...models.maintenance_window_out import MaintenanceWindowOut
 from ...types import Response
 
 
@@ -21,14 +21,12 @@ def _get_kwargs() -> dict[str, Any]:
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> list[MaintenanceWindowResponse] | None:
+) -> list[MaintenanceWindowOut] | None:
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for response_200_item_data in _response_200:
-            response_200_item = MaintenanceWindowResponse.from_dict(
-                response_200_item_data
-            )
+            response_200_item = MaintenanceWindowOut.from_dict(response_200_item_data)
 
             response_200.append(response_200_item)
 
@@ -42,7 +40,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[list[MaintenanceWindowResponse]]:
+) -> Response[list[MaintenanceWindowOut]]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -54,7 +52,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[list[MaintenanceWindowResponse]]:
+) -> Response[list[MaintenanceWindowOut]]:
     """List active maintenance windows
 
      Returns only maintenance windows where the current time is between start_time and end_time, scoped
@@ -65,7 +63,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list[MaintenanceWindowResponse]]
+        Response[list[MaintenanceWindowOut]]
     """
 
     kwargs = _get_kwargs()
@@ -80,7 +78,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient,
-) -> list[MaintenanceWindowResponse] | None:
+) -> list[MaintenanceWindowOut] | None:
     """List active maintenance windows
 
      Returns only maintenance windows where the current time is between start_time and end_time, scoped
@@ -91,7 +89,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list[MaintenanceWindowResponse]
+        list[MaintenanceWindowOut]
     """
 
     return sync_detailed(
@@ -102,7 +100,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
-) -> Response[list[MaintenanceWindowResponse]]:
+) -> Response[list[MaintenanceWindowOut]]:
     """List active maintenance windows
 
      Returns only maintenance windows where the current time is between start_time and end_time, scoped
@@ -113,7 +111,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[list[MaintenanceWindowResponse]]
+        Response[list[MaintenanceWindowOut]]
     """
 
     kwargs = _get_kwargs()
@@ -126,7 +124,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient,
-) -> list[MaintenanceWindowResponse] | None:
+) -> list[MaintenanceWindowOut] | None:
     """List active maintenance windows
 
      Returns only maintenance windows where the current time is between start_time and end_time, scoped
@@ -137,7 +135,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        list[MaintenanceWindowResponse]
+        list[MaintenanceWindowOut]
     """
 
     return (

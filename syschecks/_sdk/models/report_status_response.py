@@ -16,36 +16,24 @@ T = TypeVar("T", bound="ReportStatusResponse")
 class ReportStatusResponse:
     """
     Attributes:
-        uuid (str):
         status (str):
-        file_size_bytes (int | None | Unset):
-        error_message (None | str | Unset):
+        uuid (str):
         download_url (None | str | Unset):
+        error_message (None | str | Unset):
+        file_size_bytes (int | None | Unset):
     """
 
-    uuid: str
     status: str
-    file_size_bytes: int | None | Unset = UNSET
-    error_message: None | str | Unset = UNSET
+    uuid: str
     download_url: None | str | Unset = UNSET
+    error_message: None | str | Unset = UNSET
+    file_size_bytes: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        uuid = self.uuid
-
         status = self.status
 
-        file_size_bytes: int | None | Unset
-        if isinstance(self.file_size_bytes, Unset):
-            file_size_bytes = UNSET
-        else:
-            file_size_bytes = self.file_size_bytes
-
-        error_message: None | str | Unset
-        if isinstance(self.error_message, Unset):
-            error_message = UNSET
-        else:
-            error_message = self.error_message
+        uuid = self.uuid
 
         download_url: None | str | Unset
         if isinstance(self.download_url, Unset):
@@ -53,47 +41,41 @@ class ReportStatusResponse:
         else:
             download_url = self.download_url
 
+        error_message: None | str | Unset
+        if isinstance(self.error_message, Unset):
+            error_message = UNSET
+        else:
+            error_message = self.error_message
+
+        file_size_bytes: int | None | Unset
+        if isinstance(self.file_size_bytes, Unset):
+            file_size_bytes = UNSET
+        else:
+            file_size_bytes = self.file_size_bytes
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "uuid": uuid,
                 "status": status,
+                "uuid": uuid,
             }
         )
-        if file_size_bytes is not UNSET:
-            field_dict["file_size_bytes"] = file_size_bytes
-        if error_message is not UNSET:
-            field_dict["error_message"] = error_message
         if download_url is not UNSET:
             field_dict["download_url"] = download_url
+        if error_message is not UNSET:
+            field_dict["error_message"] = error_message
+        if file_size_bytes is not UNSET:
+            field_dict["file_size_bytes"] = file_size_bytes
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        uuid = d.pop("uuid")
-
         status = d.pop("status")
 
-        def _parse_file_size_bytes(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        file_size_bytes = _parse_file_size_bytes(d.pop("file_size_bytes", UNSET))
-
-        def _parse_error_message(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        error_message = _parse_error_message(d.pop("error_message", UNSET))
+        uuid = d.pop("uuid")
 
         def _parse_download_url(data: object) -> None | str | Unset:
             if data is None:
@@ -104,12 +86,30 @@ class ReportStatusResponse:
 
         download_url = _parse_download_url(d.pop("download_url", UNSET))
 
+        def _parse_error_message(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        error_message = _parse_error_message(d.pop("error_message", UNSET))
+
+        def _parse_file_size_bytes(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        file_size_bytes = _parse_file_size_bytes(d.pop("file_size_bytes", UNSET))
+
         report_status_response = cls(
-            uuid=uuid,
             status=status,
-            file_size_bytes=file_size_bytes,
-            error_message=error_message,
+            uuid=uuid,
             download_url=download_url,
+            error_message=error_message,
+            file_size_bytes=file_size_bytes,
         )
 
         report_status_response.additional_properties = d

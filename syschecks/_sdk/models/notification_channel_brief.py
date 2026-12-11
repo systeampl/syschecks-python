@@ -18,30 +18,32 @@ class NotificationChannelBrief:
     """Brief channel info for embedding in Check responses.
 
     Attributes:
-        id (int):
-        name (str):
         channel_type (ChannelType):
+        id (int):
         is_active (bool):
-        organization_id (int | None | Unset):
+        name (str):
         is_org_channel (bool | Unset):  Default: False.
+        organization_id (int | None | Unset):
     """
 
-    id: int
-    name: str
     channel_type: ChannelType
+    id: int
     is_active: bool
-    organization_id: int | None | Unset = UNSET
+    name: str
     is_org_channel: bool | Unset = False
+    organization_id: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        channel_type = self.channel_type.value
+
         id = self.id
+
+        is_active = self.is_active
 
         name = self.name
 
-        channel_type = self.channel_type.value
-
-        is_active = self.is_active
+        is_org_channel = self.is_org_channel
 
         organization_id: int | None | Unset
         if isinstance(self.organization_id, Unset):
@@ -49,35 +51,35 @@ class NotificationChannelBrief:
         else:
             organization_id = self.organization_id
 
-        is_org_channel = self.is_org_channel
-
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "id": id,
-                "name": name,
                 "channel_type": channel_type,
+                "id": id,
                 "is_active": is_active,
+                "name": name,
             }
         )
-        if organization_id is not UNSET:
-            field_dict["organization_id"] = organization_id
         if is_org_channel is not UNSET:
             field_dict["is_org_channel"] = is_org_channel
+        if organization_id is not UNSET:
+            field_dict["organization_id"] = organization_id
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+        channel_type = ChannelType(d.pop("channel_type"))
+
         id = d.pop("id")
+
+        is_active = d.pop("is_active")
 
         name = d.pop("name")
 
-        channel_type = ChannelType(d.pop("channel_type"))
-
-        is_active = d.pop("is_active")
+        is_org_channel = d.pop("is_org_channel", UNSET)
 
         def _parse_organization_id(data: object) -> int | None | Unset:
             if data is None:
@@ -88,15 +90,13 @@ class NotificationChannelBrief:
 
         organization_id = _parse_organization_id(d.pop("organization_id", UNSET))
 
-        is_org_channel = d.pop("is_org_channel", UNSET)
-
         notification_channel_brief = cls(
-            id=id,
-            name=name,
             channel_type=channel_type,
+            id=id,
             is_active=is_active,
-            organization_id=organization_id,
+            name=name,
             is_org_channel=is_org_channel,
+            organization_id=organization_id,
         )
 
         notification_channel_brief.additional_properties = d

@@ -69,7 +69,7 @@ This SDK is **generated** from the curated OpenAPI spec (the source of truth):
 Nothing under `syschecks/` is hand-edited. Regenerate after a spec change:
 
 ```bash
-./scripts/generate.sh            # uses ../syschecks-openapi/syschecks-openapi.json
+./scripts/generate.sh            # uses ../healtchecks/tools/openapi/syschecks-openapi.json
 ./scripts/generate.sh path/to/spec.json
 ```
 

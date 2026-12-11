@@ -70,7 +70,7 @@ def sync_detailed(
 ) -> Response[Any | HTTPValidationError]:
     """Send test alert notification
 
-     Send a test notification to verify alert templates (for admins/testing).
+     Send a test alert through every active channel of the check, formatted like a real one.
 
     Args:
         check_id (int):
@@ -104,7 +104,7 @@ def sync(
 ) -> Any | HTTPValidationError | None:
     """Send test alert notification
 
-     Send a test notification to verify alert templates (for admins/testing).
+     Send a test alert through every active channel of the check, formatted like a real one.
 
     Args:
         check_id (int):
@@ -133,7 +133,7 @@ async def asyncio_detailed(
 ) -> Response[Any | HTTPValidationError]:
     """Send test alert notification
 
-     Send a test notification to verify alert templates (for admins/testing).
+     Send a test alert through every active channel of the check, formatted like a real one.
 
     Args:
         check_id (int):
@@ -165,7 +165,7 @@ async def asyncio(
 ) -> Any | HTTPValidationError | None:
     """Send test alert notification
 
-     Send a test notification to verify alert templates (for admins/testing).
+     Send a test alert through every active channel of the check, formatted like a real one.
 
     Args:
         check_id (int):

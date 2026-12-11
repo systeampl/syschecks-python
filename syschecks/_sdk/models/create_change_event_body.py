@@ -22,28 +22,28 @@ T = TypeVar("T", bound="CreateChangeEventBody")
 class CreateChangeEventBody:
     """
     Attributes:
-        organization_id (int):
         event_type (str):
-        source (str):
+        organization_id (int):
         service_name (str):
-        description (None | str | Unset):
-        revision (None | str | Unset):
-        url (None | str | Unset):
-        triggered_by (None | str | Unset):
-        metadata (CreateChangeEventBodyMetadataType0 | None | Unset):
+        source (str):
         created_at (None | str | Unset):
+        description (None | str | Unset):
+        metadata (CreateChangeEventBodyMetadataType0 | None | Unset):
+        revision (None | str | Unset):
+        triggered_by (None | str | Unset):
+        url (None | str | Unset):
     """
 
-    organization_id: int
     event_type: str
-    source: str
+    organization_id: int
     service_name: str
-    description: None | str | Unset = UNSET
-    revision: None | str | Unset = UNSET
-    url: None | str | Unset = UNSET
-    triggered_by: None | str | Unset = UNSET
-    metadata: CreateChangeEventBodyMetadataType0 | None | Unset = UNSET
+    source: str
     created_at: None | str | Unset = UNSET
+    description: None | str | Unset = UNSET
+    metadata: CreateChangeEventBodyMetadataType0 | None | Unset = UNSET
+    revision: None | str | Unset = UNSET
+    triggered_by: None | str | Unset = UNSET
+    url: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -51,37 +51,25 @@ class CreateChangeEventBody:
             CreateChangeEventBodyMetadataType0,
         )
 
+        event_type = self.event_type
+
         organization_id = self.organization_id
 
-        event_type = self.event_type
+        service_name = self.service_name
 
         source = self.source
 
-        service_name = self.service_name
+        created_at: None | str | Unset
+        if isinstance(self.created_at, Unset):
+            created_at = UNSET
+        else:
+            created_at = self.created_at
 
         description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
         else:
             description = self.description
-
-        revision: None | str | Unset
-        if isinstance(self.revision, Unset):
-            revision = UNSET
-        else:
-            revision = self.revision
-
-        url: None | str | Unset
-        if isinstance(self.url, Unset):
-            url = UNSET
-        else:
-            url = self.url
-
-        triggered_by: None | str | Unset
-        if isinstance(self.triggered_by, Unset):
-            triggered_by = UNSET
-        else:
-            triggered_by = self.triggered_by
 
         metadata: dict[str, Any] | None | Unset
         if isinstance(self.metadata, Unset):
@@ -91,34 +79,46 @@ class CreateChangeEventBody:
         else:
             metadata = self.metadata
 
-        created_at: None | str | Unset
-        if isinstance(self.created_at, Unset):
-            created_at = UNSET
+        revision: None | str | Unset
+        if isinstance(self.revision, Unset):
+            revision = UNSET
         else:
-            created_at = self.created_at
+            revision = self.revision
+
+        triggered_by: None | str | Unset
+        if isinstance(self.triggered_by, Unset):
+            triggered_by = UNSET
+        else:
+            triggered_by = self.triggered_by
+
+        url: None | str | Unset
+        if isinstance(self.url, Unset):
+            url = UNSET
+        else:
+            url = self.url
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "organization_id": organization_id,
                 "event_type": event_type,
-                "source": source,
+                "organization_id": organization_id,
                 "service_name": service_name,
+                "source": source,
             }
         )
-        if description is not UNSET:
-            field_dict["description"] = description
-        if revision is not UNSET:
-            field_dict["revision"] = revision
-        if url is not UNSET:
-            field_dict["url"] = url
-        if triggered_by is not UNSET:
-            field_dict["triggered_by"] = triggered_by
-        if metadata is not UNSET:
-            field_dict["metadata"] = metadata
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
+        if description is not UNSET:
+            field_dict["description"] = description
+        if metadata is not UNSET:
+            field_dict["metadata"] = metadata
+        if revision is not UNSET:
+            field_dict["revision"] = revision
+        if triggered_by is not UNSET:
+            field_dict["triggered_by"] = triggered_by
+        if url is not UNSET:
+            field_dict["url"] = url
 
         return field_dict
 
@@ -129,13 +129,22 @@ class CreateChangeEventBody:
         )
 
         d = dict(src_dict)
+        event_type = d.pop("event_type")
+
         organization_id = d.pop("organization_id")
 
-        event_type = d.pop("event_type")
+        service_name = d.pop("service_name")
 
         source = d.pop("source")
 
-        service_name = d.pop("service_name")
+        def _parse_created_at(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        created_at = _parse_created_at(d.pop("created_at", UNSET))
 
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
@@ -145,33 +154,6 @@ class CreateChangeEventBody:
             return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
-
-        def _parse_revision(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        revision = _parse_revision(d.pop("revision", UNSET))
-
-        def _parse_url(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        url = _parse_url(d.pop("url", UNSET))
-
-        def _parse_triggered_by(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        triggered_by = _parse_triggered_by(d.pop("triggered_by", UNSET))
 
         def _parse_metadata(
             data: object,
@@ -192,26 +174,44 @@ class CreateChangeEventBody:
 
         metadata = _parse_metadata(d.pop("metadata", UNSET))
 
-        def _parse_created_at(data: object) -> None | str | Unset:
+        def _parse_revision(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        created_at = _parse_created_at(d.pop("created_at", UNSET))
+        revision = _parse_revision(d.pop("revision", UNSET))
+
+        def _parse_triggered_by(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        triggered_by = _parse_triggered_by(d.pop("triggered_by", UNSET))
+
+        def _parse_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        url = _parse_url(d.pop("url", UNSET))
 
         create_change_event_body = cls(
-            organization_id=organization_id,
             event_type=event_type,
-            source=source,
+            organization_id=organization_id,
             service_name=service_name,
-            description=description,
-            revision=revision,
-            url=url,
-            triggered_by=triggered_by,
-            metadata=metadata,
+            source=source,
             created_at=created_at,
+            description=description,
+            metadata=metadata,
+            revision=revision,
+            triggered_by=triggered_by,
+            url=url,
         )
 
         create_change_event_body.additional_properties = d

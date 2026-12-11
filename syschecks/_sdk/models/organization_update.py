@@ -22,22 +22,22 @@ T = TypeVar("T", bound="OrganizationUpdate")
 class OrganizationUpdate:
     """
     Attributes:
-        name (None | str | Unset):
-        slug (None | str | Unset):
         billing_email (None | str | Unset):
-        plan_id (int | None | Unset):
+        custom_features (None | OrganizationUpdateCustomFeaturesType0 | Unset):
         custom_max_checks (int | None | Unset):
         custom_min_interval (int | None | Unset):
-        custom_features (None | OrganizationUpdateCustomFeaturesType0 | Unset):
+        name (None | str | Unset):
+        plan_id (int | None | Unset):
+        slug (None | str | Unset):
     """
 
-    name: None | str | Unset = UNSET
-    slug: None | str | Unset = UNSET
     billing_email: None | str | Unset = UNSET
-    plan_id: int | None | Unset = UNSET
+    custom_features: None | OrganizationUpdateCustomFeaturesType0 | Unset = UNSET
     custom_max_checks: int | None | Unset = UNSET
     custom_min_interval: int | None | Unset = UNSET
-    custom_features: None | OrganizationUpdateCustomFeaturesType0 | Unset = UNSET
+    name: None | str | Unset = UNSET
+    plan_id: int | None | Unset = UNSET
+    slug: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -45,29 +45,19 @@ class OrganizationUpdate:
             OrganizationUpdateCustomFeaturesType0,
         )
 
-        name: None | str | Unset
-        if isinstance(self.name, Unset):
-            name = UNSET
-        else:
-            name = self.name
-
-        slug: None | str | Unset
-        if isinstance(self.slug, Unset):
-            slug = UNSET
-        else:
-            slug = self.slug
-
         billing_email: None | str | Unset
         if isinstance(self.billing_email, Unset):
             billing_email = UNSET
         else:
             billing_email = self.billing_email
 
-        plan_id: int | None | Unset
-        if isinstance(self.plan_id, Unset):
-            plan_id = UNSET
+        custom_features: dict[str, Any] | None | Unset
+        if isinstance(self.custom_features, Unset):
+            custom_features = UNSET
+        elif isinstance(self.custom_features, OrganizationUpdateCustomFeaturesType0):
+            custom_features = self.custom_features.to_dict()
         else:
-            plan_id = self.plan_id
+            custom_features = self.custom_features
 
         custom_max_checks: int | None | Unset
         if isinstance(self.custom_max_checks, Unset):
@@ -81,31 +71,41 @@ class OrganizationUpdate:
         else:
             custom_min_interval = self.custom_min_interval
 
-        custom_features: dict[str, Any] | None | Unset
-        if isinstance(self.custom_features, Unset):
-            custom_features = UNSET
-        elif isinstance(self.custom_features, OrganizationUpdateCustomFeaturesType0):
-            custom_features = self.custom_features.to_dict()
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
         else:
-            custom_features = self.custom_features
+            name = self.name
+
+        plan_id: int | None | Unset
+        if isinstance(self.plan_id, Unset):
+            plan_id = UNSET
+        else:
+            plan_id = self.plan_id
+
+        slug: None | str | Unset
+        if isinstance(self.slug, Unset):
+            slug = UNSET
+        else:
+            slug = self.slug
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if name is not UNSET:
-            field_dict["name"] = name
-        if slug is not UNSET:
-            field_dict["slug"] = slug
         if billing_email is not UNSET:
             field_dict["billing_email"] = billing_email
-        if plan_id is not UNSET:
-            field_dict["plan_id"] = plan_id
+        if custom_features is not UNSET:
+            field_dict["custom_features"] = custom_features
         if custom_max_checks is not UNSET:
             field_dict["custom_max_checks"] = custom_max_checks
         if custom_min_interval is not UNSET:
             field_dict["custom_min_interval"] = custom_min_interval
-        if custom_features is not UNSET:
-            field_dict["custom_features"] = custom_features
+        if name is not UNSET:
+            field_dict["name"] = name
+        if plan_id is not UNSET:
+            field_dict["plan_id"] = plan_id
+        if slug is not UNSET:
+            field_dict["slug"] = slug
 
         return field_dict
 
@@ -117,24 +117,6 @@ class OrganizationUpdate:
 
         d = dict(src_dict)
 
-        def _parse_name(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        name = _parse_name(d.pop("name", UNSET))
-
-        def _parse_slug(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        slug = _parse_slug(d.pop("slug", UNSET))
-
         def _parse_billing_email(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -143,35 +125,6 @@ class OrganizationUpdate:
             return cast(None | str | Unset, data)
 
         billing_email = _parse_billing_email(d.pop("billing_email", UNSET))
-
-        def _parse_plan_id(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        plan_id = _parse_plan_id(d.pop("plan_id", UNSET))
-
-        def _parse_custom_max_checks(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        custom_max_checks = _parse_custom_max_checks(d.pop("custom_max_checks", UNSET))
-
-        def _parse_custom_min_interval(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        custom_min_interval = _parse_custom_min_interval(
-            d.pop("custom_min_interval", UNSET)
-        )
 
         def _parse_custom_features(
             data: object,
@@ -194,14 +147,61 @@ class OrganizationUpdate:
 
         custom_features = _parse_custom_features(d.pop("custom_features", UNSET))
 
+        def _parse_custom_max_checks(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        custom_max_checks = _parse_custom_max_checks(d.pop("custom_max_checks", UNSET))
+
+        def _parse_custom_min_interval(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        custom_min_interval = _parse_custom_min_interval(
+            d.pop("custom_min_interval", UNSET)
+        )
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
+        def _parse_plan_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        plan_id = _parse_plan_id(d.pop("plan_id", UNSET))
+
+        def _parse_slug(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        slug = _parse_slug(d.pop("slug", UNSET))
+
         organization_update = cls(
-            name=name,
-            slug=slug,
             billing_email=billing_email,
-            plan_id=plan_id,
+            custom_features=custom_features,
             custom_max_checks=custom_max_checks,
             custom_min_interval=custom_min_interval,
-            custom_features=custom_features,
+            name=name,
+            plan_id=plan_id,
+            slug=slug,
         )
 
         organization_update.additional_properties = d

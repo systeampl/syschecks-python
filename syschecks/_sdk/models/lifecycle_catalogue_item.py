@@ -16,23 +16,17 @@ T = TypeVar("T", bound="LifecycleCatalogueItem")
 class LifecycleCatalogueItem:
     """
     Attributes:
-        vendor (None | str | Unset):
         platform (None | str | Unset):
         resource_id (None | str | Unset):
+        vendor (None | str | Unset):
     """
 
-    vendor: None | str | Unset = UNSET
     platform: None | str | Unset = UNSET
     resource_id: None | str | Unset = UNSET
+    vendor: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        vendor: None | str | Unset
-        if isinstance(self.vendor, Unset):
-            vendor = UNSET
-        else:
-            vendor = self.vendor
-
         platform: None | str | Unset
         if isinstance(self.platform, Unset):
             platform = UNSET
@@ -45,30 +39,27 @@ class LifecycleCatalogueItem:
         else:
             resource_id = self.resource_id
 
+        vendor: None | str | Unset
+        if isinstance(self.vendor, Unset):
+            vendor = UNSET
+        else:
+            vendor = self.vendor
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if vendor is not UNSET:
-            field_dict["vendor"] = vendor
         if platform is not UNSET:
             field_dict["platform"] = platform
         if resource_id is not UNSET:
             field_dict["resource_id"] = resource_id
+        if vendor is not UNSET:
+            field_dict["vendor"] = vendor
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-
-        def _parse_vendor(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        vendor = _parse_vendor(d.pop("vendor", UNSET))
 
         def _parse_platform(data: object) -> None | str | Unset:
             if data is None:
@@ -88,10 +79,19 @@ class LifecycleCatalogueItem:
 
         resource_id = _parse_resource_id(d.pop("resource_id", UNSET))
 
+        def _parse_vendor(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        vendor = _parse_vendor(d.pop("vendor", UNSET))
+
         lifecycle_catalogue_item = cls(
-            vendor=vendor,
             platform=platform,
             resource_id=resource_id,
+            vendor=vendor,
         )
 
         lifecycle_catalogue_item.additional_properties = d

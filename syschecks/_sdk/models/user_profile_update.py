@@ -16,35 +16,29 @@ T = TypeVar("T", bound="UserProfileUpdate")
 class UserProfileUpdate:
     """
     Attributes:
-        full_name (None | str | Unset):
         avatar_url (None | str | Unset):
         bio (None | str | Unset):
-        phone (None | str | Unset):
-        country (None | str | Unset):
-        timezone (None | str | Unset):
-        language (None | str | Unset):
-        job_title (None | str | Unset):
         company (None | str | Unset):
+        country (None | str | Unset):
+        full_name (None | str | Unset):
+        job_title (None | str | Unset):
+        language (None | str | Unset):
+        phone (None | str | Unset):
+        timezone (None | str | Unset):
     """
 
-    full_name: None | str | Unset = UNSET
     avatar_url: None | str | Unset = UNSET
     bio: None | str | Unset = UNSET
-    phone: None | str | Unset = UNSET
-    country: None | str | Unset = UNSET
-    timezone: None | str | Unset = UNSET
-    language: None | str | Unset = UNSET
-    job_title: None | str | Unset = UNSET
     company: None | str | Unset = UNSET
+    country: None | str | Unset = UNSET
+    full_name: None | str | Unset = UNSET
+    job_title: None | str | Unset = UNSET
+    language: None | str | Unset = UNSET
+    phone: None | str | Unset = UNSET
+    timezone: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        full_name: None | str | Unset
-        if isinstance(self.full_name, Unset):
-            full_name = UNSET
-        else:
-            full_name = self.full_name
-
         avatar_url: None | str | Unset
         if isinstance(self.avatar_url, Unset):
             avatar_url = UNSET
@@ -57,11 +51,11 @@ class UserProfileUpdate:
         else:
             bio = self.bio
 
-        phone: None | str | Unset
-        if isinstance(self.phone, Unset):
-            phone = UNSET
+        company: None | str | Unset
+        if isinstance(self.company, Unset):
+            company = UNSET
         else:
-            phone = self.phone
+            company = self.company
 
         country: None | str | Unset
         if isinstance(self.country, Unset):
@@ -69,17 +63,11 @@ class UserProfileUpdate:
         else:
             country = self.country
 
-        timezone: None | str | Unset
-        if isinstance(self.timezone, Unset):
-            timezone = UNSET
+        full_name: None | str | Unset
+        if isinstance(self.full_name, Unset):
+            full_name = UNSET
         else:
-            timezone = self.timezone
-
-        language: None | str | Unset
-        if isinstance(self.language, Unset):
-            language = UNSET
-        else:
-            language = self.language
+            full_name = self.full_name
 
         job_title: None | str | Unset
         if isinstance(self.job_title, Unset):
@@ -87,48 +75,51 @@ class UserProfileUpdate:
         else:
             job_title = self.job_title
 
-        company: None | str | Unset
-        if isinstance(self.company, Unset):
-            company = UNSET
+        language: None | str | Unset
+        if isinstance(self.language, Unset):
+            language = UNSET
         else:
-            company = self.company
+            language = self.language
+
+        phone: None | str | Unset
+        if isinstance(self.phone, Unset):
+            phone = UNSET
+        else:
+            phone = self.phone
+
+        timezone: None | str | Unset
+        if isinstance(self.timezone, Unset):
+            timezone = UNSET
+        else:
+            timezone = self.timezone
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if full_name is not UNSET:
-            field_dict["full_name"] = full_name
         if avatar_url is not UNSET:
             field_dict["avatar_url"] = avatar_url
         if bio is not UNSET:
             field_dict["bio"] = bio
-        if phone is not UNSET:
-            field_dict["phone"] = phone
-        if country is not UNSET:
-            field_dict["country"] = country
-        if timezone is not UNSET:
-            field_dict["timezone"] = timezone
-        if language is not UNSET:
-            field_dict["language"] = language
-        if job_title is not UNSET:
-            field_dict["job_title"] = job_title
         if company is not UNSET:
             field_dict["company"] = company
+        if country is not UNSET:
+            field_dict["country"] = country
+        if full_name is not UNSET:
+            field_dict["full_name"] = full_name
+        if job_title is not UNSET:
+            field_dict["job_title"] = job_title
+        if language is not UNSET:
+            field_dict["language"] = language
+        if phone is not UNSET:
+            field_dict["phone"] = phone
+        if timezone is not UNSET:
+            field_dict["timezone"] = timezone
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-
-        def _parse_full_name(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        full_name = _parse_full_name(d.pop("full_name", UNSET))
 
         def _parse_avatar_url(data: object) -> None | str | Unset:
             if data is None:
@@ -148,14 +139,14 @@ class UserProfileUpdate:
 
         bio = _parse_bio(d.pop("bio", UNSET))
 
-        def _parse_phone(data: object) -> None | str | Unset:
+        def _parse_company(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        phone = _parse_phone(d.pop("phone", UNSET))
+        company = _parse_company(d.pop("company", UNSET))
 
         def _parse_country(data: object) -> None | str | Unset:
             if data is None:
@@ -166,23 +157,14 @@ class UserProfileUpdate:
 
         country = _parse_country(d.pop("country", UNSET))
 
-        def _parse_timezone(data: object) -> None | str | Unset:
+        def _parse_full_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        timezone = _parse_timezone(d.pop("timezone", UNSET))
-
-        def _parse_language(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        language = _parse_language(d.pop("language", UNSET))
+        full_name = _parse_full_name(d.pop("full_name", UNSET))
 
         def _parse_job_title(data: object) -> None | str | Unset:
             if data is None:
@@ -193,25 +175,43 @@ class UserProfileUpdate:
 
         job_title = _parse_job_title(d.pop("job_title", UNSET))
 
-        def _parse_company(data: object) -> None | str | Unset:
+        def _parse_language(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        company = _parse_company(d.pop("company", UNSET))
+        language = _parse_language(d.pop("language", UNSET))
+
+        def _parse_phone(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        phone = _parse_phone(d.pop("phone", UNSET))
+
+        def _parse_timezone(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        timezone = _parse_timezone(d.pop("timezone", UNSET))
 
         user_profile_update = cls(
-            full_name=full_name,
             avatar_url=avatar_url,
             bio=bio,
-            phone=phone,
-            country=country,
-            timezone=timezone,
-            language=language,
-            job_title=job_title,
             company=company,
+            country=country,
+            full_name=full_name,
+            job_title=job_title,
+            language=language,
+            phone=phone,
+            timezone=timezone,
         )
 
         user_profile_update.additional_properties = d

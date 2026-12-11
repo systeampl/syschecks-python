@@ -16,56 +16,56 @@ T = TypeVar("T", bound="TeamResponse")
 class TeamResponse:
     """
     Attributes:
-        id (int):
-        organization_id (int):
-        name (str):
-        slug (str):
-        is_active (bool):
         created_by_id (int):
+        id (int):
+        is_active (bool):
         member_count (int):
-        description (None | str | Unset):
+        name (str):
+        organization_id (int):
+        slug (str):
         created_at (None | str | Unset):
+        description (None | str | Unset):
         updated_at (None | str | Unset):
     """
 
-    id: int
-    organization_id: int
-    name: str
-    slug: str
-    is_active: bool
     created_by_id: int
+    id: int
+    is_active: bool
     member_count: int
-    description: None | str | Unset = UNSET
+    name: str
+    organization_id: int
+    slug: str
     created_at: None | str | Unset = UNSET
+    description: None | str | Unset = UNSET
     updated_at: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        created_by_id = self.created_by_id
+
         id = self.id
-
-        organization_id = self.organization_id
-
-        name = self.name
-
-        slug = self.slug
 
         is_active = self.is_active
 
-        created_by_id = self.created_by_id
-
         member_count = self.member_count
 
-        description: None | str | Unset
-        if isinstance(self.description, Unset):
-            description = UNSET
-        else:
-            description = self.description
+        name = self.name
+
+        organization_id = self.organization_id
+
+        slug = self.slug
 
         created_at: None | str | Unset
         if isinstance(self.created_at, Unset):
             created_at = UNSET
         else:
             created_at = self.created_at
+
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
 
         updated_at: None | str | Unset
         if isinstance(self.updated_at, Unset):
@@ -77,19 +77,19 @@ class TeamResponse:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "id": id,
-                "organization_id": organization_id,
-                "name": name,
-                "slug": slug,
-                "is_active": is_active,
                 "created_by_id": created_by_id,
+                "id": id,
+                "is_active": is_active,
                 "member_count": member_count,
+                "name": name,
+                "organization_id": organization_id,
+                "slug": slug,
             }
         )
-        if description is not UNSET:
-            field_dict["description"] = description
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
+        if description is not UNSET:
+            field_dict["description"] = description
         if updated_at is not UNSET:
             field_dict["updated_at"] = updated_at
 
@@ -98,28 +98,19 @@ class TeamResponse:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+        created_by_id = d.pop("created_by_id")
+
         id = d.pop("id")
-
-        organization_id = d.pop("organization_id")
-
-        name = d.pop("name")
-
-        slug = d.pop("slug")
 
         is_active = d.pop("is_active")
 
-        created_by_id = d.pop("created_by_id")
-
         member_count = d.pop("member_count")
 
-        def _parse_description(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+        name = d.pop("name")
 
-        description = _parse_description(d.pop("description", UNSET))
+        organization_id = d.pop("organization_id")
+
+        slug = d.pop("slug")
 
         def _parse_created_at(data: object) -> None | str | Unset:
             if data is None:
@@ -129,6 +120,15 @@ class TeamResponse:
             return cast(None | str | Unset, data)
 
         created_at = _parse_created_at(d.pop("created_at", UNSET))
+
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(d.pop("description", UNSET))
 
         def _parse_updated_at(data: object) -> None | str | Unset:
             if data is None:
@@ -140,15 +140,15 @@ class TeamResponse:
         updated_at = _parse_updated_at(d.pop("updated_at", UNSET))
 
         team_response = cls(
-            id=id,
-            organization_id=organization_id,
-            name=name,
-            slug=slug,
-            is_active=is_active,
             created_by_id=created_by_id,
+            id=id,
+            is_active=is_active,
             member_count=member_count,
-            description=description,
+            name=name,
+            organization_id=organization_id,
+            slug=slug,
             created_at=created_at,
+            description=description,
             updated_at=updated_at,
         )
 

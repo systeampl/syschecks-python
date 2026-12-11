@@ -18,24 +18,30 @@ class StatusPageCreate:
     Attributes:
         name (str):
         slug (str):
-        check_ids (list[int]):
-        description (None | str | Unset):
-        is_public (bool | Unset):  Default: True.
+        accent_color (None | str | Unset):
+        check_ids (list[int] | Unset):
         custom_domain (None | str | Unset):
-        logo_url (None | str | Unset):
-        show_inbound_incidents (bool | Unset):  Default: False.
+        description (None | str | Unset):
         inbound_min_severity (str | Unset):  Default: 'critical'.
+        is_public (bool | Unset):  Default: True.
+        logo_url (None | str | Unset):
+        organization_id (int | None | Unset):
+        show_inbound_incidents (bool | Unset):  Default: False.
+        theme (None | str | Unset):
     """
 
     name: str
     slug: str
-    check_ids: list[int]
-    description: None | str | Unset = UNSET
-    is_public: bool | Unset = True
+    accent_color: None | str | Unset = UNSET
+    check_ids: list[int] | Unset = UNSET
     custom_domain: None | str | Unset = UNSET
-    logo_url: None | str | Unset = UNSET
-    show_inbound_incidents: bool | Unset = False
+    description: None | str | Unset = UNSET
     inbound_min_severity: str | Unset = "critical"
+    is_public: bool | Unset = True
+    logo_url: None | str | Unset = UNSET
+    organization_id: int | None | Unset = UNSET
+    show_inbound_incidents: bool | Unset = False
+    theme: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,15 +49,15 @@ class StatusPageCreate:
 
         slug = self.slug
 
-        check_ids = self.check_ids
-
-        description: None | str | Unset
-        if isinstance(self.description, Unset):
-            description = UNSET
+        accent_color: None | str | Unset
+        if isinstance(self.accent_color, Unset):
+            accent_color = UNSET
         else:
-            description = self.description
+            accent_color = self.accent_color
 
-        is_public = self.is_public
+        check_ids: list[int] | Unset = UNSET
+        if not isinstance(self.check_ids, Unset):
+            check_ids = self.check_ids
 
         custom_domain: None | str | Unset
         if isinstance(self.custom_domain, Unset):
@@ -59,15 +65,35 @@ class StatusPageCreate:
         else:
             custom_domain = self.custom_domain
 
+        description: None | str | Unset
+        if isinstance(self.description, Unset):
+            description = UNSET
+        else:
+            description = self.description
+
+        inbound_min_severity = self.inbound_min_severity
+
+        is_public = self.is_public
+
         logo_url: None | str | Unset
         if isinstance(self.logo_url, Unset):
             logo_url = UNSET
         else:
             logo_url = self.logo_url
 
+        organization_id: int | None | Unset
+        if isinstance(self.organization_id, Unset):
+            organization_id = UNSET
+        else:
+            organization_id = self.organization_id
+
         show_inbound_incidents = self.show_inbound_incidents
 
-        inbound_min_severity = self.inbound_min_severity
+        theme: None | str | Unset
+        if isinstance(self.theme, Unset):
+            theme = UNSET
+        else:
+            theme = self.theme
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -75,21 +101,28 @@ class StatusPageCreate:
             {
                 "name": name,
                 "slug": slug,
-                "check_ids": check_ids,
             }
         )
-        if description is not UNSET:
-            field_dict["description"] = description
-        if is_public is not UNSET:
-            field_dict["is_public"] = is_public
+        if accent_color is not UNSET:
+            field_dict["accent_color"] = accent_color
+        if check_ids is not UNSET:
+            field_dict["check_ids"] = check_ids
         if custom_domain is not UNSET:
             field_dict["custom_domain"] = custom_domain
-        if logo_url is not UNSET:
-            field_dict["logo_url"] = logo_url
-        if show_inbound_incidents is not UNSET:
-            field_dict["show_inbound_incidents"] = show_inbound_incidents
+        if description is not UNSET:
+            field_dict["description"] = description
         if inbound_min_severity is not UNSET:
             field_dict["inbound_min_severity"] = inbound_min_severity
+        if is_public is not UNSET:
+            field_dict["is_public"] = is_public
+        if logo_url is not UNSET:
+            field_dict["logo_url"] = logo_url
+        if organization_id is not UNSET:
+            field_dict["organization_id"] = organization_id
+        if show_inbound_incidents is not UNSET:
+            field_dict["show_inbound_incidents"] = show_inbound_incidents
+        if theme is not UNSET:
+            field_dict["theme"] = theme
 
         return field_dict
 
@@ -100,18 +133,16 @@ class StatusPageCreate:
 
         slug = d.pop("slug")
 
-        check_ids = cast(list[int], d.pop("check_ids"))
-
-        def _parse_description(data: object) -> None | str | Unset:
+        def _parse_accent_color(data: object) -> None | str | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(None | str | Unset, data)
 
-        description = _parse_description(d.pop("description", UNSET))
+        accent_color = _parse_accent_color(d.pop("accent_color", UNSET))
 
-        is_public = d.pop("is_public", UNSET)
+        check_ids = cast(list[int], d.pop("check_ids", UNSET))
 
         def _parse_custom_domain(data: object) -> None | str | Unset:
             if data is None:
@@ -122,6 +153,19 @@ class StatusPageCreate:
 
         custom_domain = _parse_custom_domain(d.pop("custom_domain", UNSET))
 
+        def _parse_description(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        description = _parse_description(d.pop("description", UNSET))
+
+        inbound_min_severity = d.pop("inbound_min_severity", UNSET)
+
+        is_public = d.pop("is_public", UNSET)
+
         def _parse_logo_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -131,20 +175,39 @@ class StatusPageCreate:
 
         logo_url = _parse_logo_url(d.pop("logo_url", UNSET))
 
+        def _parse_organization_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        organization_id = _parse_organization_id(d.pop("organization_id", UNSET))
+
         show_inbound_incidents = d.pop("show_inbound_incidents", UNSET)
 
-        inbound_min_severity = d.pop("inbound_min_severity", UNSET)
+        def _parse_theme(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        theme = _parse_theme(d.pop("theme", UNSET))
 
         status_page_create = cls(
             name=name,
             slug=slug,
+            accent_color=accent_color,
             check_ids=check_ids,
-            description=description,
-            is_public=is_public,
             custom_domain=custom_domain,
-            logo_url=logo_url,
-            show_inbound_incidents=show_inbound_incidents,
+            description=description,
             inbound_min_severity=inbound_min_severity,
+            is_public=is_public,
+            logo_url=logo_url,
+            organization_id=organization_id,
+            show_inbound_incidents=show_inbound_incidents,
+            theme=theme,
         )
 
         status_page_create.additional_properties = d

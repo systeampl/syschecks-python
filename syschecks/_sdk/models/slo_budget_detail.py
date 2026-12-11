@@ -14,35 +14,35 @@ T = TypeVar("T", bound="SLOBudgetDetail")
 class SLOBudgetDetail:
     """
     Attributes:
-        total_minutes (float):
         consumed_minutes (float):
         remaining_minutes (float):
         remaining_percentage (float):
+        total_minutes (float):
     """
 
-    total_minutes: float
     consumed_minutes: float
     remaining_minutes: float
     remaining_percentage: float
+    total_minutes: float
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        total_minutes = self.total_minutes
-
         consumed_minutes = self.consumed_minutes
 
         remaining_minutes = self.remaining_minutes
 
         remaining_percentage = self.remaining_percentage
 
+        total_minutes = self.total_minutes
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "total_minutes": total_minutes,
                 "consumed_minutes": consumed_minutes,
                 "remaining_minutes": remaining_minutes,
                 "remaining_percentage": remaining_percentage,
+                "total_minutes": total_minutes,
             }
         )
 
@@ -51,19 +51,19 @@ class SLOBudgetDetail:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        total_minutes = d.pop("total_minutes")
-
         consumed_minutes = d.pop("consumed_minutes")
 
         remaining_minutes = d.pop("remaining_minutes")
 
         remaining_percentage = d.pop("remaining_percentage")
 
+        total_minutes = d.pop("total_minutes")
+
         slo_budget_detail = cls(
-            total_minutes=total_minutes,
             consumed_minutes=consumed_minutes,
             remaining_minutes=remaining_minutes,
             remaining_percentage=remaining_percentage,
+            total_minutes=total_minutes,
         )
 
         slo_budget_detail.additional_properties = d

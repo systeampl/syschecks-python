@@ -11,6 +11,7 @@ from .._sdk.api.lifecycle import delete_lifecycle_watch as _delete_lifecycle_wat
 from .._sdk.api.lifecycle import get_lifecycle_catalogue as _get_lifecycle_catalogue
 from .._sdk.api.lifecycle import get_lifecycle_watch as _get_lifecycle_watch
 from .._sdk.api.lifecycle import list_lifecycle_events as _list_lifecycle_events
+from .._sdk.api.lifecycle import list_lifecycle_sources as _list_lifecycle_sources
 from .._sdk.api.lifecycle import list_lifecycle_watches as _list_lifecycle_watches
 from .._sdk.api.lifecycle import upsert_lifecycle_watch as _upsert_lifecycle_watch
 
@@ -30,6 +31,9 @@ class Lifecycle:
 
     def list_lifecycle_events(self) -> list[LifecycleEventItem] | None:
         return _list_lifecycle_events.sync(client=self._client)
+
+    def list_lifecycle_sources(self) -> syschecks._sdk.types.Response[typing.Any]:
+        return _list_lifecycle_sources.sync_detailed(client=self._client)
 
     def list_lifecycle_watches(self, org_id: int) -> HTTPValidationError | list[LifecycleWatchResponse] | None:
         return _list_lifecycle_watches.sync(client=self._client, org_id=org_id)
@@ -53,6 +57,9 @@ class AsyncLifecycle:
 
     async def list_lifecycle_events(self) -> list[LifecycleEventItem] | None:
         return await _list_lifecycle_events.asyncio(client=self._client)
+
+    async def list_lifecycle_sources(self) -> syschecks._sdk.types.Response[typing.Any]:
+        return await _list_lifecycle_sources.asyncio_detailed(client=self._client)
 
     async def list_lifecycle_watches(self, org_id: int) -> HTTPValidationError | list[LifecycleWatchResponse] | None:
         return await _list_lifecycle_watches.asyncio(client=self._client, org_id=org_id)

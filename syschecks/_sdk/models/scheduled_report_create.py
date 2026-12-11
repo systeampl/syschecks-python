@@ -16,55 +16,46 @@ T = TypeVar("T", bound="ScheduledReportCreate")
 class ScheduledReportCreate:
     """
     Attributes:
+        email_recipients (str):
         name (str):
+        schedule (str):
         scope (str):
         scope_id (int):
-        schedule (str):
-        email_recipients (str):
         format_ (str | Unset):  Default: 'pdf'.
         period (str | Unset):  Default: '7d'.
-        sections (list[str] | None | Unset):
         scope_check_ids (list[int] | None | Unset):
+        sections (list[str] | None | Unset):
         send_hour (int | Unset):  Default: 6.
         send_weekday (int | Unset):  Default: 0.
     """
 
+    email_recipients: str
     name: str
+    schedule: str
     scope: str
     scope_id: int
-    schedule: str
-    email_recipients: str
     format_: str | Unset = "pdf"
     period: str | Unset = "7d"
-    sections: list[str] | None | Unset = UNSET
     scope_check_ids: list[int] | None | Unset = UNSET
+    sections: list[str] | None | Unset = UNSET
     send_hour: int | Unset = 6
     send_weekday: int | Unset = 0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        email_recipients = self.email_recipients
+
         name = self.name
+
+        schedule = self.schedule
 
         scope = self.scope
 
         scope_id = self.scope_id
 
-        schedule = self.schedule
-
-        email_recipients = self.email_recipients
-
         format_ = self.format_
 
         period = self.period
-
-        sections: list[str] | None | Unset
-        if isinstance(self.sections, Unset):
-            sections = UNSET
-        elif isinstance(self.sections, list):
-            sections = self.sections
-
-        else:
-            sections = self.sections
 
         scope_check_ids: list[int] | None | Unset
         if isinstance(self.scope_check_ids, Unset):
@@ -75,6 +66,15 @@ class ScheduledReportCreate:
         else:
             scope_check_ids = self.scope_check_ids
 
+        sections: list[str] | None | Unset
+        if isinstance(self.sections, Unset):
+            sections = UNSET
+        elif isinstance(self.sections, list):
+            sections = self.sections
+
+        else:
+            sections = self.sections
+
         send_hour = self.send_hour
 
         send_weekday = self.send_weekday
@@ -83,21 +83,21 @@ class ScheduledReportCreate:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "email_recipients": email_recipients,
                 "name": name,
+                "schedule": schedule,
                 "scope": scope,
                 "scope_id": scope_id,
-                "schedule": schedule,
-                "email_recipients": email_recipients,
             }
         )
         if format_ is not UNSET:
             field_dict["format"] = format_
         if period is not UNSET:
             field_dict["period"] = period
-        if sections is not UNSET:
-            field_dict["sections"] = sections
         if scope_check_ids is not UNSET:
             field_dict["scope_check_ids"] = scope_check_ids
+        if sections is not UNSET:
+            field_dict["sections"] = sections
         if send_hour is not UNSET:
             field_dict["send_hour"] = send_hour
         if send_weekday is not UNSET:
@@ -108,36 +108,19 @@ class ScheduledReportCreate:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+        email_recipients = d.pop("email_recipients")
+
         name = d.pop("name")
+
+        schedule = d.pop("schedule")
 
         scope = d.pop("scope")
 
         scope_id = d.pop("scope_id")
 
-        schedule = d.pop("schedule")
-
-        email_recipients = d.pop("email_recipients")
-
         format_ = d.pop("format", UNSET)
 
         period = d.pop("period", UNSET)
-
-        def _parse_sections(data: object) -> list[str] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                sections_type_0 = cast(list[str], data)
-
-                return sections_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[str] | None | Unset, data)
-
-        sections = _parse_sections(d.pop("sections", UNSET))
 
         def _parse_scope_check_ids(data: object) -> list[int] | None | Unset:
             if data is None:
@@ -156,20 +139,37 @@ class ScheduledReportCreate:
 
         scope_check_ids = _parse_scope_check_ids(d.pop("scope_check_ids", UNSET))
 
+        def _parse_sections(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                sections_type_0 = cast(list[str], data)
+
+                return sections_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        sections = _parse_sections(d.pop("sections", UNSET))
+
         send_hour = d.pop("send_hour", UNSET)
 
         send_weekday = d.pop("send_weekday", UNSET)
 
         scheduled_report_create = cls(
+            email_recipients=email_recipients,
             name=name,
+            schedule=schedule,
             scope=scope,
             scope_id=scope_id,
-            schedule=schedule,
-            email_recipients=email_recipients,
             format_=format_,
             period=period,
-            sections=sections,
             scope_check_ids=scope_check_ids,
+            sections=sections,
             send_hour=send_hour,
             send_weekday=send_weekday,
         )

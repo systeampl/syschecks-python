@@ -72,7 +72,7 @@ def sync_detailed(
 ) -> Response[HTTPValidationError | OrganizationSettingsResponse]:
     """Update Organization Settings
 
-     Update organization settings. Requires ADMIN access.
+     Update organization settings. Requires ADMIN access (OWNER to change SSO policies).
 
     Args:
         org_id (int):
@@ -107,7 +107,7 @@ def sync(
 ) -> HTTPValidationError | OrganizationSettingsResponse | None:
     """Update Organization Settings
 
-     Update organization settings. Requires ADMIN access.
+     Update organization settings. Requires ADMIN access (OWNER to change SSO policies).
 
     Args:
         org_id (int):
@@ -137,7 +137,7 @@ async def asyncio_detailed(
 ) -> Response[HTTPValidationError | OrganizationSettingsResponse]:
     """Update Organization Settings
 
-     Update organization settings. Requires ADMIN access.
+     Update organization settings. Requires ADMIN access (OWNER to change SSO policies).
 
     Args:
         org_id (int):
@@ -170,7 +170,7 @@ async def asyncio(
 ) -> HTTPValidationError | OrganizationSettingsResponse | None:
     """Update Organization Settings
 
-     Update organization settings. Requires ADMIN access.
+     Update organization settings. Requires ADMIN access (OWNER to change SSO policies).
 
     Args:
         org_id (int):

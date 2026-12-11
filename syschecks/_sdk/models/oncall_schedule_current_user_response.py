@@ -16,20 +16,20 @@ T = TypeVar("T", bound="OncallScheduleCurrentUserResponse")
 class OncallScheduleCurrentUserResponse:
     """
     Attributes:
-        id (int):
         email (str):
+        id (int):
         full_name (None | str | Unset):
     """
 
-    id: int
     email: str
+    id: int
     full_name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
-
         email = self.email
+
+        id = self.id
 
         full_name: None | str | Unset
         if isinstance(self.full_name, Unset):
@@ -41,8 +41,8 @@ class OncallScheduleCurrentUserResponse:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "id": id,
                 "email": email,
+                "id": id,
             }
         )
         if full_name is not UNSET:
@@ -53,9 +53,9 @@ class OncallScheduleCurrentUserResponse:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        id = d.pop("id")
-
         email = d.pop("email")
+
+        id = d.pop("id")
 
         def _parse_full_name(data: object) -> None | str | Unset:
             if data is None:
@@ -67,8 +67,8 @@ class OncallScheduleCurrentUserResponse:
         full_name = _parse_full_name(d.pop("full_name", UNSET))
 
         oncall_schedule_current_user_response = cls(
-            id=id,
             email=email,
+            id=id,
             full_name=full_name,
         )
 

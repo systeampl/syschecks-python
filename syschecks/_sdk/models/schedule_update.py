@@ -20,44 +20,40 @@ T = TypeVar("T", bound="ScheduleUpdate")
 class ScheduleUpdate:
     """
     Attributes:
-        name (None | str | Unset):
-        timezone (None | str | Unset):
-        rotation_type (None | str | Unset):
         is_active (bool | None | Unset):
+        name (None | str | Unset):
         participants (list[ParticipantSchema] | None | Unset):
+        rotation_end (None | str | Unset):
+        rotation_length (int | None | Unset):
+        rotation_start (None | str | Unset):
+        rotation_type (None | str | Unset):
+        rotation_unit (None | str | Unset):
+        timezone (None | str | Unset):
     """
 
-    name: None | str | Unset = UNSET
-    timezone: None | str | Unset = UNSET
-    rotation_type: None | str | Unset = UNSET
     is_active: bool | None | Unset = UNSET
+    name: None | str | Unset = UNSET
     participants: list[ParticipantSchema] | None | Unset = UNSET
+    rotation_end: None | str | Unset = UNSET
+    rotation_length: int | None | Unset = UNSET
+    rotation_start: None | str | Unset = UNSET
+    rotation_type: None | str | Unset = UNSET
+    rotation_unit: None | str | Unset = UNSET
+    timezone: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        name: None | str | Unset
-        if isinstance(self.name, Unset):
-            name = UNSET
-        else:
-            name = self.name
-
-        timezone: None | str | Unset
-        if isinstance(self.timezone, Unset):
-            timezone = UNSET
-        else:
-            timezone = self.timezone
-
-        rotation_type: None | str | Unset
-        if isinstance(self.rotation_type, Unset):
-            rotation_type = UNSET
-        else:
-            rotation_type = self.rotation_type
-
         is_active: bool | None | Unset
         if isinstance(self.is_active, Unset):
             is_active = UNSET
         else:
             is_active = self.is_active
+
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
 
         participants: list[dict[str, Any]] | None | Unset
         if isinstance(self.participants, Unset):
@@ -71,19 +67,63 @@ class ScheduleUpdate:
         else:
             participants = self.participants
 
+        rotation_end: None | str | Unset
+        if isinstance(self.rotation_end, Unset):
+            rotation_end = UNSET
+        else:
+            rotation_end = self.rotation_end
+
+        rotation_length: int | None | Unset
+        if isinstance(self.rotation_length, Unset):
+            rotation_length = UNSET
+        else:
+            rotation_length = self.rotation_length
+
+        rotation_start: None | str | Unset
+        if isinstance(self.rotation_start, Unset):
+            rotation_start = UNSET
+        else:
+            rotation_start = self.rotation_start
+
+        rotation_type: None | str | Unset
+        if isinstance(self.rotation_type, Unset):
+            rotation_type = UNSET
+        else:
+            rotation_type = self.rotation_type
+
+        rotation_unit: None | str | Unset
+        if isinstance(self.rotation_unit, Unset):
+            rotation_unit = UNSET
+        else:
+            rotation_unit = self.rotation_unit
+
+        timezone: None | str | Unset
+        if isinstance(self.timezone, Unset):
+            timezone = UNSET
+        else:
+            timezone = self.timezone
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if name is not UNSET:
-            field_dict["name"] = name
-        if timezone is not UNSET:
-            field_dict["timezone"] = timezone
-        if rotation_type is not UNSET:
-            field_dict["rotation_type"] = rotation_type
         if is_active is not UNSET:
             field_dict["is_active"] = is_active
+        if name is not UNSET:
+            field_dict["name"] = name
         if participants is not UNSET:
             field_dict["participants"] = participants
+        if rotation_end is not UNSET:
+            field_dict["rotation_end"] = rotation_end
+        if rotation_length is not UNSET:
+            field_dict["rotation_length"] = rotation_length
+        if rotation_start is not UNSET:
+            field_dict["rotation_start"] = rotation_start
+        if rotation_type is not UNSET:
+            field_dict["rotation_type"] = rotation_type
+        if rotation_unit is not UNSET:
+            field_dict["rotation_unit"] = rotation_unit
+        if timezone is not UNSET:
+            field_dict["timezone"] = timezone
 
         return field_dict
 
@@ -93,33 +133,6 @@ class ScheduleUpdate:
 
         d = dict(src_dict)
 
-        def _parse_name(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        name = _parse_name(d.pop("name", UNSET))
-
-        def _parse_timezone(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        timezone = _parse_timezone(d.pop("timezone", UNSET))
-
-        def _parse_rotation_type(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        rotation_type = _parse_rotation_type(d.pop("rotation_type", UNSET))
-
         def _parse_is_active(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -128,6 +141,15 @@ class ScheduleUpdate:
             return cast(bool | None | Unset, data)
 
         is_active = _parse_is_active(d.pop("is_active", UNSET))
+
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
 
         def _parse_participants(data: object) -> list[ParticipantSchema] | None | Unset:
             if data is None:
@@ -153,12 +175,70 @@ class ScheduleUpdate:
 
         participants = _parse_participants(d.pop("participants", UNSET))
 
+        def _parse_rotation_end(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        rotation_end = _parse_rotation_end(d.pop("rotation_end", UNSET))
+
+        def _parse_rotation_length(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        rotation_length = _parse_rotation_length(d.pop("rotation_length", UNSET))
+
+        def _parse_rotation_start(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        rotation_start = _parse_rotation_start(d.pop("rotation_start", UNSET))
+
+        def _parse_rotation_type(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        rotation_type = _parse_rotation_type(d.pop("rotation_type", UNSET))
+
+        def _parse_rotation_unit(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        rotation_unit = _parse_rotation_unit(d.pop("rotation_unit", UNSET))
+
+        def _parse_timezone(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        timezone = _parse_timezone(d.pop("timezone", UNSET))
+
         schedule_update = cls(
-            name=name,
-            timezone=timezone,
-            rotation_type=rotation_type,
             is_active=is_active,
+            name=name,
             participants=participants,
+            rotation_end=rotation_end,
+            rotation_length=rotation_length,
+            rotation_start=rotation_start,
+            rotation_type=rotation_type,
+            rotation_unit=rotation_unit,
+            timezone=timezone,
         )
 
         schedule_update.additional_properties = d

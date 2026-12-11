@@ -4,6 +4,8 @@ from __future__ import annotations
 from syschecks._sdk.models.add_check_dependency_body import AddCheckDependencyBody
 from syschecks._sdk.models.body_add_check_provider_dependency_api_checks_check_id_provider_dependencies_post import BodyAddCheckProviderDependencyApiChecksCheckIdProviderDependenciesPost
 from syschecks._sdk.models.body_update_check_provider_dependency_api_checks_check_id_provider_dependencies_link_id_put import BodyUpdateCheckProviderDependencyApiChecksCheckIdProviderDependenciesLinkIdPut
+from syschecks._sdk.models.bulk_check_action import BulkCheckAction
+from syschecks._sdk.models.check_agent_event_response import CheckAgentEventResponse
 from syschecks._sdk.models.check_channel_assignment import CheckChannelAssignment
 from syschecks._sdk.models.check_create import CheckCreate
 from syschecks._sdk.models.check_log_paginated_response import CheckLogPaginatedResponse
@@ -27,6 +29,7 @@ from .._sdk.api.checks import acknowledge_check_slo as _acknowledge_check_slo
 from .._sdk.api.checks import add_check_dependency as _add_check_dependency
 from .._sdk.api.checks import add_check_provider_dependency as _add_check_provider_dependency
 from .._sdk.api.checks import approve_dns_snapshot as _approve_dns_snapshot
+from .._sdk.api.checks import bulk_check_action as _bulk_check_action
 from .._sdk.api.checks import clone_check as _clone_check
 from .._sdk.api.checks import create_check_slo as _create_check_slo
 from .._sdk.api.checks import create_new_check as _create_new_check
@@ -34,9 +37,11 @@ from .._sdk.api.checks import delete_check_provider_dependency as _delete_check_
 from .._sdk.api.checks import delete_check_slo as _delete_check_slo
 from .._sdk.api.checks import export_check_incidents_csv as _export_check_incidents_csv
 from .._sdk.api.checks import export_check_logs_csv as _export_check_logs_csv
+from .._sdk.api.checks import get_check_agent_events as _get_check_agent_events
 from .._sdk.api.checks import get_check_channels as _get_check_channels
 from .._sdk.api.checks import get_check_dependencies as _get_check_dependencies
 from .._sdk.api.checks import get_check_details as _get_check_details
+from .._sdk.api.checks import get_check_heatmap as _get_check_heatmap
 from .._sdk.api.checks import get_check_incident_detail as _get_check_incident_detail
 from .._sdk.api.checks import get_check_incidents as _get_check_incidents
 from .._sdk.api.checks import get_check_logs as _get_check_logs
@@ -52,13 +57,15 @@ from .._sdk.api.checks import get_dns_multi_record as _get_dns_multi_record
 from .._sdk.api.checks import get_dns_snapshot as _get_dns_snapshot
 from .._sdk.api.checks import get_geo_histogram as _get_geo_histogram
 from .._sdk.api.checks import get_oidc_realm_statuses as _get_oidc_realm_statuses
+from .._sdk.api.checks import get_ping_source as _get_ping_source
+from .._sdk.api.checks import get_region_percentiles as _get_region_percentiles
 from .._sdk.api.checks import get_slo_summary as _get_slo_summary
+from .._sdk.api.checks import get_status_grid as _get_status_grid
 from .._sdk.api.checks import list_checks as _list_checks
 from .._sdk.api.checks import refresh_check_slo as _refresh_check_slo
 from .._sdk.api.checks import remove_check as _remove_check
 from .._sdk.api.checks import remove_check_dependency as _remove_check_dependency
 from .._sdk.api.checks import resolve_check_incident as _resolve_check_incident
-from .._sdk.api.checks import rotate_check_uuid as _rotate_check_uuid
 from .._sdk.api.checks import run_check_now as _run_check_now
 from .._sdk.api.checks import send_test_alert as _send_test_alert
 from .._sdk.api.checks import set_check_channels as _set_check_channels
@@ -88,6 +95,9 @@ class Checks:
     def approve_dns_snapshot(self, check_id: int) -> Any | HTTPValidationError | None:
         return _approve_dns_snapshot.sync(client=self._client, check_id=check_id)
 
+    def bulk_check_action(self, *, body: BulkCheckAction) -> Any | HTTPValidationError | None:
+        return _bulk_check_action.sync(client=self._client, body=body)
+
     def clone_check(self, check_id: int) -> CheckResponse | HTTPValidationError | None:
         return _clone_check.sync(client=self._client, check_id=check_id)
 
@@ -109,6 +119,9 @@ class Checks:
     def export_check_logs_csv(self, check_id: int, *, limit: int | Unset = 500) -> Any | HTTPValidationError | None:
         return _export_check_logs_csv.sync(client=self._client, check_id=check_id, limit=limit)
 
+    def get_check_agent_events(self, check_id: int, *, period: str | Unset = '24h') -> HTTPValidationError | list[CheckAgentEventResponse] | None:
+        return _get_check_agent_events.sync(client=self._client, check_id=check_id, period=period)
+
     def get_check_channels(self, check_id: int) -> HTTPValidationError | list[NotificationChannelBrief] | None:
         return _get_check_channels.sync(client=self._client, check_id=check_id)
 
@@ -117,6 +130,9 @@ class Checks:
 
     def get_check_details(self, check_id: int) -> CheckResponse | HTTPValidationError | None:
         return _get_check_details.sync(client=self._client, check_id=check_id)
+
+    def get_check_heatmap(self, check_id: int) -> Any | HTTPValidationError | None:
+        return _get_check_heatmap.sync(client=self._client, check_id=check_id)
 
     def get_check_incident_detail(self, check_id: int, log_id: int) -> Any | HTTPValidationError | None:
         return _get_check_incident_detail.sync(client=self._client, check_id=check_id, log_id=log_id)
@@ -163,8 +179,17 @@ class Checks:
     def get_oidc_realm_statuses(self, check_id: int) -> Any | HTTPValidationError | None:
         return _get_oidc_realm_statuses.sync(client=self._client, check_id=check_id)
 
+    def get_ping_source(self, check_id: int) -> Any | HTTPValidationError | None:
+        return _get_ping_source.sync(client=self._client, check_id=check_id)
+
+    def get_region_percentiles(self, check_id: int, *, period: str | Unset = '24h') -> Any | HTTPValidationError | None:
+        return _get_region_percentiles.sync(client=self._client, check_id=check_id, period=period)
+
     def get_slo_summary(self) -> SLOSummaryResponse | None:
         return _get_slo_summary.sync(client=self._client)
+
+    def get_status_grid(self, *, check_ids: str | Unset = '', range_: str | Unset = '7d') -> Any | HTTPValidationError | None:
+        return _get_status_grid.sync(client=self._client, check_ids=check_ids, range_=range_)
 
     def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> HTTPValidationError | list[CheckResponse] | None:
         return _list_checks.sync(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, limit=limit, offset=offset)
@@ -180,9 +205,6 @@ class Checks:
 
     def resolve_check_incident(self, check_id: int, log_id: int) -> Any | HTTPValidationError | None:
         return _resolve_check_incident.sync(client=self._client, check_id=check_id, log_id=log_id)
-
-    def rotate_check_uuid(self, check_id: int) -> Any | HTTPValidationError | None:
-        return _rotate_check_uuid.sync(client=self._client, check_id=check_id)
 
     def run_check_now(self, check_id: int) -> Any | HTTPValidationError | None:
         return _run_check_now.sync(client=self._client, check_id=check_id)
@@ -234,6 +256,9 @@ class AsyncChecks:
     async def approve_dns_snapshot(self, check_id: int) -> Any | HTTPValidationError | None:
         return await _approve_dns_snapshot.asyncio(client=self._client, check_id=check_id)
 
+    async def bulk_check_action(self, *, body: BulkCheckAction) -> Any | HTTPValidationError | None:
+        return await _bulk_check_action.asyncio(client=self._client, body=body)
+
     async def clone_check(self, check_id: int) -> CheckResponse | HTTPValidationError | None:
         return await _clone_check.asyncio(client=self._client, check_id=check_id)
 
@@ -255,6 +280,9 @@ class AsyncChecks:
     async def export_check_logs_csv(self, check_id: int, *, limit: int | Unset = 500) -> Any | HTTPValidationError | None:
         return await _export_check_logs_csv.asyncio(client=self._client, check_id=check_id, limit=limit)
 
+    async def get_check_agent_events(self, check_id: int, *, period: str | Unset = '24h') -> HTTPValidationError | list[CheckAgentEventResponse] | None:
+        return await _get_check_agent_events.asyncio(client=self._client, check_id=check_id, period=period)
+
     async def get_check_channels(self, check_id: int) -> HTTPValidationError | list[NotificationChannelBrief] | None:
         return await _get_check_channels.asyncio(client=self._client, check_id=check_id)
 
@@ -263,6 +291,9 @@ class AsyncChecks:
 
     async def get_check_details(self, check_id: int) -> CheckResponse | HTTPValidationError | None:
         return await _get_check_details.asyncio(client=self._client, check_id=check_id)
+
+    async def get_check_heatmap(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _get_check_heatmap.asyncio(client=self._client, check_id=check_id)
 
     async def get_check_incident_detail(self, check_id: int, log_id: int) -> Any | HTTPValidationError | None:
         return await _get_check_incident_detail.asyncio(client=self._client, check_id=check_id, log_id=log_id)
@@ -309,8 +340,17 @@ class AsyncChecks:
     async def get_oidc_realm_statuses(self, check_id: int) -> Any | HTTPValidationError | None:
         return await _get_oidc_realm_statuses.asyncio(client=self._client, check_id=check_id)
 
+    async def get_ping_source(self, check_id: int) -> Any | HTTPValidationError | None:
+        return await _get_ping_source.asyncio(client=self._client, check_id=check_id)
+
+    async def get_region_percentiles(self, check_id: int, *, period: str | Unset = '24h') -> Any | HTTPValidationError | None:
+        return await _get_region_percentiles.asyncio(client=self._client, check_id=check_id, period=period)
+
     async def get_slo_summary(self) -> SLOSummaryResponse | None:
         return await _get_slo_summary.asyncio(client=self._client)
+
+    async def get_status_grid(self, *, check_ids: str | Unset = '', range_: str | Unset = '7d') -> Any | HTTPValidationError | None:
+        return await _get_status_grid.asyncio(client=self._client, check_ids=check_ids, range_=range_)
 
     async def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> HTTPValidationError | list[CheckResponse] | None:
         return await _list_checks.asyncio(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, limit=limit, offset=offset)
@@ -326,9 +366,6 @@ class AsyncChecks:
 
     async def resolve_check_incident(self, check_id: int, log_id: int) -> Any | HTTPValidationError | None:
         return await _resolve_check_incident.asyncio(client=self._client, check_id=check_id, log_id=log_id)
-
-    async def rotate_check_uuid(self, check_id: int) -> Any | HTTPValidationError | None:
-        return await _rotate_check_uuid.asyncio(client=self._client, check_id=check_id)
 
     async def run_check_now(self, check_id: int) -> Any | HTTPValidationError | None:
         return await _run_check_now.asyncio(client=self._client, check_id=check_id)

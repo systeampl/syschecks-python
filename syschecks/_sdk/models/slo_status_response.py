@@ -22,13 +22,13 @@ class SLOStatusResponse:
     """
     Attributes:
         check_id (int):
-        slo (None | SLOResponse | Unset):
         budget (None | SLOBudgetDetail | Unset):
+        slo (None | SLOResponse | Unset):
     """
 
     check_id: int
-    slo: None | SLOResponse | Unset = UNSET
     budget: None | SLOBudgetDetail | Unset = UNSET
+    slo: None | SLOResponse | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,14 +36,6 @@ class SLOStatusResponse:
         from ..models.slo_response import SLOResponse
 
         check_id = self.check_id
-
-        slo: dict[str, Any] | None | Unset
-        if isinstance(self.slo, Unset):
-            slo = UNSET
-        elif isinstance(self.slo, SLOResponse):
-            slo = self.slo.to_dict()
-        else:
-            slo = self.slo
 
         budget: dict[str, Any] | None | Unset
         if isinstance(self.budget, Unset):
@@ -53,6 +45,14 @@ class SLOStatusResponse:
         else:
             budget = self.budget
 
+        slo: dict[str, Any] | None | Unset
+        if isinstance(self.slo, Unset):
+            slo = UNSET
+        elif isinstance(self.slo, SLOResponse):
+            slo = self.slo.to_dict()
+        else:
+            slo = self.slo
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -60,10 +60,10 @@ class SLOStatusResponse:
                 "check_id": check_id,
             }
         )
-        if slo is not UNSET:
-            field_dict["slo"] = slo
         if budget is not UNSET:
             field_dict["budget"] = budget
+        if slo is not UNSET:
+            field_dict["slo"] = slo
 
         return field_dict
 
@@ -74,23 +74,6 @@ class SLOStatusResponse:
 
         d = dict(src_dict)
         check_id = d.pop("check_id")
-
-        def _parse_slo(data: object) -> None | SLOResponse | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, dict):
-                    raise TypeError()
-                slo_type_0 = SLOResponse.from_dict(data)
-
-                return slo_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | SLOResponse | Unset, data)
-
-        slo = _parse_slo(d.pop("slo", UNSET))
 
         def _parse_budget(data: object) -> None | SLOBudgetDetail | Unset:
             if data is None:
@@ -109,10 +92,27 @@ class SLOStatusResponse:
 
         budget = _parse_budget(d.pop("budget", UNSET))
 
+        def _parse_slo(data: object) -> None | SLOResponse | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                slo_type_0 = SLOResponse.from_dict(data)
+
+                return slo_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SLOResponse | Unset, data)
+
+        slo = _parse_slo(d.pop("slo", UNSET))
+
         slo_status_response = cls(
             check_id=check_id,
-            slo=slo,
             budget=budget,
+            slo=slo,
         )
 
         slo_status_response.additional_properties = d

@@ -20,33 +20,33 @@ T = TypeVar("T", bound="PlaybookResponse")
 class PlaybookResponse:
     """
     Attributes:
-        id (int):
-        organization_id (int):
-        name (str):
-        description (None | str):
-        is_active (bool):
-        trigger_type (str):
-        trigger_conditions (None | PlaybookResponseTriggerConditionsType0):
-        service_id (int | None):
-        suppress_default_notifications (bool):
-        steps (list[Any]):
-        created_by_id (int):
         created_at (str):
+        created_by_id (int):
+        description (None | str):
+        id (int):
+        is_active (bool):
+        name (str):
+        organization_id (int):
+        service_id (int | None):
+        steps (list[Any]):
+        suppress_default_notifications (bool):
+        trigger_conditions (None | PlaybookResponseTriggerConditionsType0):
+        trigger_type (str):
         updated_at (str):
     """
 
-    id: int
-    organization_id: int
-    name: str
-    description: None | str
-    is_active: bool
-    trigger_type: str
-    trigger_conditions: None | PlaybookResponseTriggerConditionsType0
-    service_id: int | None
-    suppress_default_notifications: bool
-    steps: list[Any]
-    created_by_id: int
     created_at: str
+    created_by_id: int
+    description: None | str
+    id: int
+    is_active: bool
+    name: str
+    organization_id: int
+    service_id: int | None
+    steps: list[Any]
+    suppress_default_notifications: bool
+    trigger_conditions: None | PlaybookResponseTriggerConditionsType0
+    trigger_type: str
     updated_at: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -55,18 +55,27 @@ class PlaybookResponse:
             PlaybookResponseTriggerConditionsType0,
         )
 
-        id = self.id
+        created_at = self.created_at
 
-        organization_id = self.organization_id
-
-        name = self.name
+        created_by_id = self.created_by_id
 
         description: None | str
         description = self.description
 
+        id = self.id
+
         is_active = self.is_active
 
-        trigger_type = self.trigger_type
+        name = self.name
+
+        organization_id = self.organization_id
+
+        service_id: int | None
+        service_id = self.service_id
+
+        steps = self.steps
+
+        suppress_default_notifications = self.suppress_default_notifications
 
         trigger_conditions: dict[str, Any] | None
         if isinstance(self.trigger_conditions, PlaybookResponseTriggerConditionsType0):
@@ -74,16 +83,7 @@ class PlaybookResponse:
         else:
             trigger_conditions = self.trigger_conditions
 
-        service_id: int | None
-        service_id = self.service_id
-
-        suppress_default_notifications = self.suppress_default_notifications
-
-        steps = self.steps
-
-        created_by_id = self.created_by_id
-
-        created_at = self.created_at
+        trigger_type = self.trigger_type
 
         updated_at = self.updated_at
 
@@ -91,18 +91,18 @@ class PlaybookResponse:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "id": id,
-                "organization_id": organization_id,
-                "name": name,
-                "description": description,
-                "is_active": is_active,
-                "trigger_type": trigger_type,
-                "trigger_conditions": trigger_conditions,
-                "service_id": service_id,
-                "suppress_default_notifications": suppress_default_notifications,
-                "steps": steps,
-                "created_by_id": created_by_id,
                 "created_at": created_at,
+                "created_by_id": created_by_id,
+                "description": description,
+                "id": id,
+                "is_active": is_active,
+                "name": name,
+                "organization_id": organization_id,
+                "service_id": service_id,
+                "steps": steps,
+                "suppress_default_notifications": suppress_default_notifications,
+                "trigger_conditions": trigger_conditions,
+                "trigger_type": trigger_type,
                 "updated_at": updated_at,
             }
         )
@@ -116,11 +116,9 @@ class PlaybookResponse:
         )
 
         d = dict(src_dict)
-        id = d.pop("id")
+        created_at = d.pop("created_at")
 
-        organization_id = d.pop("organization_id")
-
-        name = d.pop("name")
+        created_by_id = d.pop("created_by_id")
 
         def _parse_description(data: object) -> None | str:
             if data is None:
@@ -129,9 +127,24 @@ class PlaybookResponse:
 
         description = _parse_description(d.pop("description"))
 
+        id = d.pop("id")
+
         is_active = d.pop("is_active")
 
-        trigger_type = d.pop("trigger_type")
+        name = d.pop("name")
+
+        organization_id = d.pop("organization_id")
+
+        def _parse_service_id(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        service_id = _parse_service_id(d.pop("service_id"))
+
+        steps = cast(list[Any], d.pop("steps"))
+
+        suppress_default_notifications = d.pop("suppress_default_notifications")
 
         def _parse_trigger_conditions(
             data: object,
@@ -152,36 +165,23 @@ class PlaybookResponse:
 
         trigger_conditions = _parse_trigger_conditions(d.pop("trigger_conditions"))
 
-        def _parse_service_id(data: object) -> int | None:
-            if data is None:
-                return data
-            return cast(int | None, data)
-
-        service_id = _parse_service_id(d.pop("service_id"))
-
-        suppress_default_notifications = d.pop("suppress_default_notifications")
-
-        steps = cast(list[Any], d.pop("steps"))
-
-        created_by_id = d.pop("created_by_id")
-
-        created_at = d.pop("created_at")
+        trigger_type = d.pop("trigger_type")
 
         updated_at = d.pop("updated_at")
 
         playbook_response = cls(
-            id=id,
-            organization_id=organization_id,
-            name=name,
-            description=description,
-            is_active=is_active,
-            trigger_type=trigger_type,
-            trigger_conditions=trigger_conditions,
-            service_id=service_id,
-            suppress_default_notifications=suppress_default_notifications,
-            steps=steps,
-            created_by_id=created_by_id,
             created_at=created_at,
+            created_by_id=created_by_id,
+            description=description,
+            id=id,
+            is_active=is_active,
+            name=name,
+            organization_id=organization_id,
+            service_id=service_id,
+            steps=steps,
+            suppress_default_notifications=suppress_default_notifications,
+            trigger_conditions=trigger_conditions,
+            trigger_type=trigger_type,
             updated_at=updated_at,
         )
 

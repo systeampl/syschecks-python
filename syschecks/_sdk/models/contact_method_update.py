@@ -16,49 +16,40 @@ T = TypeVar("T", bound="ContactMethodUpdate")
 class ContactMethodUpdate:
     """
     Attributes:
-        label (None | str | Unset):
         enabled (bool | None | Unset):
+        label (None | str | Unset):
     """
 
-    label: None | str | Unset = UNSET
     enabled: bool | None | Unset = UNSET
+    label: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        label: None | str | Unset
-        if isinstance(self.label, Unset):
-            label = UNSET
-        else:
-            label = self.label
-
         enabled: bool | None | Unset
         if isinstance(self.enabled, Unset):
             enabled = UNSET
         else:
             enabled = self.enabled
 
+        label: None | str | Unset
+        if isinstance(self.label, Unset):
+            label = UNSET
+        else:
+            label = self.label
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if label is not UNSET:
-            field_dict["label"] = label
         if enabled is not UNSET:
             field_dict["enabled"] = enabled
+        if label is not UNSET:
+            field_dict["label"] = label
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-
-        def _parse_label(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        label = _parse_label(d.pop("label", UNSET))
 
         def _parse_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -69,9 +60,18 @@ class ContactMethodUpdate:
 
         enabled = _parse_enabled(d.pop("enabled", UNSET))
 
+        def _parse_label(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        label = _parse_label(d.pop("label", UNSET))
+
         contact_method_update = cls(
-            label=label,
             enabled=enabled,
+            label=label,
         )
 
         contact_method_update.additional_properties = d

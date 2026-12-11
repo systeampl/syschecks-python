@@ -13,7 +13,7 @@ from syschecks import (
     Unset,
 )
 
-EXPECTED_NAMESPACES = 23
+EXPECTED_NAMESPACES = 22
 
 
 def _client():

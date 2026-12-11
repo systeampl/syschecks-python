@@ -22,15 +22,15 @@ T = TypeVar("T", bound="NotificationChannelUpdate")
 class NotificationChannelUpdate:
     """
     Attributes:
-        name (None | str | Unset):
         config (None | NotificationChannelUpdateConfigType0 | Unset):
         is_active (bool | None | Unset):
+        name (None | str | Unset):
         organization_id (int | None | Unset):  Default: -1.
     """
 
-    name: None | str | Unset = UNSET
     config: None | NotificationChannelUpdateConfigType0 | Unset = UNSET
     is_active: bool | None | Unset = UNSET
+    name: None | str | Unset = UNSET
     organization_id: int | None | Unset = -1
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -38,12 +38,6 @@ class NotificationChannelUpdate:
         from ..models.notification_channel_update_config_type_0 import (
             NotificationChannelUpdateConfigType0,
         )
-
-        name: None | str | Unset
-        if isinstance(self.name, Unset):
-            name = UNSET
-        else:
-            name = self.name
 
         config: dict[str, Any] | None | Unset
         if isinstance(self.config, Unset):
@@ -59,6 +53,12 @@ class NotificationChannelUpdate:
         else:
             is_active = self.is_active
 
+        name: None | str | Unset
+        if isinstance(self.name, Unset):
+            name = UNSET
+        else:
+            name = self.name
+
         organization_id: int | None | Unset
         if isinstance(self.organization_id, Unset):
             organization_id = UNSET
@@ -68,12 +68,12 @@ class NotificationChannelUpdate:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if name is not UNSET:
-            field_dict["name"] = name
         if config is not UNSET:
             field_dict["config"] = config
         if is_active is not UNSET:
             field_dict["is_active"] = is_active
+        if name is not UNSET:
+            field_dict["name"] = name
         if organization_id is not UNSET:
             field_dict["organization_id"] = organization_id
 
@@ -86,15 +86,6 @@ class NotificationChannelUpdate:
         )
 
         d = dict(src_dict)
-
-        def _parse_name(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        name = _parse_name(d.pop("name", UNSET))
 
         def _parse_config(
             data: object,
@@ -124,6 +115,15 @@ class NotificationChannelUpdate:
 
         is_active = _parse_is_active(d.pop("is_active", UNSET))
 
+        def _parse_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        name = _parse_name(d.pop("name", UNSET))
+
         def _parse_organization_id(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -134,9 +134,9 @@ class NotificationChannelUpdate:
         organization_id = _parse_organization_id(d.pop("organization_id", UNSET))
 
         notification_channel_update = cls(
-            name=name,
             config=config,
             is_active=is_active,
+            name=name,
             organization_id=organization_id,
         )
 

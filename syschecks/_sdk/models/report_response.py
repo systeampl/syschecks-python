@@ -16,50 +16,38 @@ T = TypeVar("T", bound="ReportResponse")
 class ReportResponse:
     """
     Attributes:
-        uuid (str):
-        scope (str):
         format_ (str):
         period (str):
+        scope (str):
         status (str):
-        scope_name (None | str | Unset):
-        file_size_bytes (int | None | Unset):
+        uuid (str):
         created_at (None | str | Unset):
         expires_at (None | str | Unset):
+        file_size_bytes (int | None | Unset):
+        scope_name (None | str | Unset):
     """
 
-    uuid: str
-    scope: str
     format_: str
     period: str
+    scope: str
     status: str
-    scope_name: None | str | Unset = UNSET
-    file_size_bytes: int | None | Unset = UNSET
+    uuid: str
     created_at: None | str | Unset = UNSET
     expires_at: None | str | Unset = UNSET
+    file_size_bytes: int | None | Unset = UNSET
+    scope_name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        uuid = self.uuid
-
-        scope = self.scope
-
         format_ = self.format_
 
         period = self.period
 
+        scope = self.scope
+
         status = self.status
 
-        scope_name: None | str | Unset
-        if isinstance(self.scope_name, Unset):
-            scope_name = UNSET
-        else:
-            scope_name = self.scope_name
-
-        file_size_bytes: int | None | Unset
-        if isinstance(self.file_size_bytes, Unset):
-            file_size_bytes = UNSET
-        else:
-            file_size_bytes = self.file_size_bytes
+        uuid = self.uuid
 
         created_at: None | str | Unset
         if isinstance(self.created_at, Unset):
@@ -73,58 +61,52 @@ class ReportResponse:
         else:
             expires_at = self.expires_at
 
+        file_size_bytes: int | None | Unset
+        if isinstance(self.file_size_bytes, Unset):
+            file_size_bytes = UNSET
+        else:
+            file_size_bytes = self.file_size_bytes
+
+        scope_name: None | str | Unset
+        if isinstance(self.scope_name, Unset):
+            scope_name = UNSET
+        else:
+            scope_name = self.scope_name
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "uuid": uuid,
-                "scope": scope,
                 "format": format_,
                 "period": period,
+                "scope": scope,
                 "status": status,
+                "uuid": uuid,
             }
         )
-        if scope_name is not UNSET:
-            field_dict["scope_name"] = scope_name
-        if file_size_bytes is not UNSET:
-            field_dict["file_size_bytes"] = file_size_bytes
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
         if expires_at is not UNSET:
             field_dict["expires_at"] = expires_at
+        if file_size_bytes is not UNSET:
+            field_dict["file_size_bytes"] = file_size_bytes
+        if scope_name is not UNSET:
+            field_dict["scope_name"] = scope_name
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        uuid = d.pop("uuid")
-
-        scope = d.pop("scope")
-
         format_ = d.pop("format")
 
         period = d.pop("period")
 
+        scope = d.pop("scope")
+
         status = d.pop("status")
 
-        def _parse_scope_name(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        scope_name = _parse_scope_name(d.pop("scope_name", UNSET))
-
-        def _parse_file_size_bytes(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        file_size_bytes = _parse_file_size_bytes(d.pop("file_size_bytes", UNSET))
+        uuid = d.pop("uuid")
 
         def _parse_created_at(data: object) -> None | str | Unset:
             if data is None:
@@ -144,16 +126,34 @@ class ReportResponse:
 
         expires_at = _parse_expires_at(d.pop("expires_at", UNSET))
 
+        def _parse_file_size_bytes(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        file_size_bytes = _parse_file_size_bytes(d.pop("file_size_bytes", UNSET))
+
+        def _parse_scope_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        scope_name = _parse_scope_name(d.pop("scope_name", UNSET))
+
         report_response = cls(
-            uuid=uuid,
-            scope=scope,
             format_=format_,
             period=period,
+            scope=scope,
             status=status,
-            scope_name=scope_name,
-            file_size_bytes=file_size_bytes,
+            uuid=uuid,
             created_at=created_at,
             expires_at=expires_at,
+            file_size_bytes=file_size_bytes,
+            scope_name=scope_name,
         )
 
         report_response.additional_properties = d

@@ -76,8 +76,8 @@ class WarRooms:
     def remove_war_room_member(self, org_id: int, room_id: int, member_id: int) -> Any | HTTPValidationError | None:
         return _remove_war_room_member.sync(client=self._client, org_id=org_id, room_id=room_id, member_id=member_id)
 
-    def test_warroom_bot(self, org_id: int) -> Any | HTTPValidationError | None:
-        return _test_warroom_bot.sync(client=self._client, org_id=org_id)
+    def test_warroom_bot(self, org_id: int, *, provider: str | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+        return _test_warroom_bot.sync(client=self._client, org_id=org_id, provider=provider)
 
     def unfurl_link(self, org_id: int, room_id: int, *, url_query: str) -> Any | HTTPValidationError | None:
         return _unfurl_link.sync(client=self._client, org_id=org_id, room_id=room_id, url_query=url_query)
@@ -135,8 +135,8 @@ class AsyncWarRooms:
     async def remove_war_room_member(self, org_id: int, room_id: int, member_id: int) -> Any | HTTPValidationError | None:
         return await _remove_war_room_member.asyncio(client=self._client, org_id=org_id, room_id=room_id, member_id=member_id)
 
-    async def test_warroom_bot(self, org_id: int) -> Any | HTTPValidationError | None:
-        return await _test_warroom_bot.asyncio(client=self._client, org_id=org_id)
+    async def test_warroom_bot(self, org_id: int, *, provider: str | Unset | None = UNSET) -> Any | HTTPValidationError | None:
+        return await _test_warroom_bot.asyncio(client=self._client, org_id=org_id, provider=provider)
 
     async def unfurl_link(self, org_id: int, room_id: int, *, url_query: str) -> Any | HTTPValidationError | None:
         return await _unfurl_link.asyncio(client=self._client, org_id=org_id, room_id=room_id, url_query=url_query)

@@ -4,10 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "syschecks"
-version = "0.1.0a10"
+version = "0.1.0a11"
 description = "Official Python SDK for the Syschecks API"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "SysTeam" }]
 keywords = ["syschecks", "monitoring", "healthchecks", "oncall", "incidents", "sdk"]
@@ -17,11 +17,10 @@ classifiers = [
     "Intended Audience :: System Administrators",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: System :: Monitoring",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Typing :: Typed",
@@ -30,6 +29,7 @@ dependencies = [
     "httpx>=0.23,<0.29",
     "attrs>=22.2.0",
     "python-dateutil>=2.8.0",
+    "typing-extensions>=4.0",
 ]
 
 [project.urls]

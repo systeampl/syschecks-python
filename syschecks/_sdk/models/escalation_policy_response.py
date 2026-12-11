@@ -21,35 +21,37 @@ class EscalationPolicyResponse:
     """
     Attributes:
         id (int):
-        organization_id (int):
-        name (str):
         is_active (bool):
+        name (str):
+        organization_id (int):
         created_at (None | str | Unset):
-        updated_at (None | str | Unset):
+        reminder_interval_minutes (int | Unset):  Default: 0.
+        steps (list[EscalationStepResponse] | Unset):
         team_id (int | None | Unset):
         team_name (None | str | Unset):
-        steps (list[EscalationStepResponse] | Unset):
+        updated_at (None | str | Unset):
     """
 
     id: int
-    organization_id: int
-    name: str
     is_active: bool
+    name: str
+    organization_id: int
     created_at: None | str | Unset = UNSET
-    updated_at: None | str | Unset = UNSET
+    reminder_interval_minutes: int | Unset = 0
+    steps: list[EscalationStepResponse] | Unset = UNSET
     team_id: int | None | Unset = UNSET
     team_name: None | str | Unset = UNSET
-    steps: list[EscalationStepResponse] | Unset = UNSET
+    updated_at: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
 
-        organization_id = self.organization_id
+        is_active = self.is_active
 
         name = self.name
 
-        is_active = self.is_active
+        organization_id = self.organization_id
 
         created_at: None | str | Unset
         if isinstance(self.created_at, Unset):
@@ -57,11 +59,14 @@ class EscalationPolicyResponse:
         else:
             created_at = self.created_at
 
-        updated_at: None | str | Unset
-        if isinstance(self.updated_at, Unset):
-            updated_at = UNSET
-        else:
-            updated_at = self.updated_at
+        reminder_interval_minutes = self.reminder_interval_minutes
+
+        steps: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.steps, Unset):
+            steps = []
+            for steps_item_data in self.steps:
+                steps_item = steps_item_data.to_dict()
+                steps.append(steps_item)
 
         team_id: int | None | Unset
         if isinstance(self.team_id, Unset):
@@ -75,33 +80,34 @@ class EscalationPolicyResponse:
         else:
             team_name = self.team_name
 
-        steps: list[dict[str, Any]] | Unset = UNSET
-        if not isinstance(self.steps, Unset):
-            steps = []
-            for steps_item_data in self.steps:
-                steps_item = steps_item_data.to_dict()
-                steps.append(steps_item)
+        updated_at: None | str | Unset
+        if isinstance(self.updated_at, Unset):
+            updated_at = UNSET
+        else:
+            updated_at = self.updated_at
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "id": id,
-                "organization_id": organization_id,
-                "name": name,
                 "is_active": is_active,
+                "name": name,
+                "organization_id": organization_id,
             }
         )
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
-        if updated_at is not UNSET:
-            field_dict["updated_at"] = updated_at
+        if reminder_interval_minutes is not UNSET:
+            field_dict["reminder_interval_minutes"] = reminder_interval_minutes
+        if steps is not UNSET:
+            field_dict["steps"] = steps
         if team_id is not UNSET:
             field_dict["team_id"] = team_id
         if team_name is not UNSET:
             field_dict["team_name"] = team_name
-        if steps is not UNSET:
-            field_dict["steps"] = steps
+        if updated_at is not UNSET:
+            field_dict["updated_at"] = updated_at
 
         return field_dict
 
@@ -112,11 +118,11 @@ class EscalationPolicyResponse:
         d = dict(src_dict)
         id = d.pop("id")
 
-        organization_id = d.pop("organization_id")
+        is_active = d.pop("is_active")
 
         name = d.pop("name")
 
-        is_active = d.pop("is_active")
+        organization_id = d.pop("organization_id")
 
         def _parse_created_at(data: object) -> None | str | Unset:
             if data is None:
@@ -127,14 +133,16 @@ class EscalationPolicyResponse:
 
         created_at = _parse_created_at(d.pop("created_at", UNSET))
 
-        def _parse_updated_at(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
+        reminder_interval_minutes = d.pop("reminder_interval_minutes", UNSET)
 
-        updated_at = _parse_updated_at(d.pop("updated_at", UNSET))
+        _steps = d.pop("steps", UNSET)
+        steps: list[EscalationStepResponse] | Unset = UNSET
+        if _steps is not UNSET:
+            steps = []
+            for steps_item_data in _steps:
+                steps_item = EscalationStepResponse.from_dict(steps_item_data)
+
+                steps.append(steps_item)
 
         def _parse_team_id(data: object) -> int | None | Unset:
             if data is None:
@@ -154,25 +162,26 @@ class EscalationPolicyResponse:
 
         team_name = _parse_team_name(d.pop("team_name", UNSET))
 
-        _steps = d.pop("steps", UNSET)
-        steps: list[EscalationStepResponse] | Unset = UNSET
-        if _steps is not UNSET:
-            steps = []
-            for steps_item_data in _steps:
-                steps_item = EscalationStepResponse.from_dict(steps_item_data)
+        def _parse_updated_at(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
 
-                steps.append(steps_item)
+        updated_at = _parse_updated_at(d.pop("updated_at", UNSET))
 
         escalation_policy_response = cls(
             id=id,
-            organization_id=organization_id,
-            name=name,
             is_active=is_active,
+            name=name,
+            organization_id=organization_id,
             created_at=created_at,
-            updated_at=updated_at,
+            reminder_interval_minutes=reminder_interval_minutes,
+            steps=steps,
             team_id=team_id,
             team_name=team_name,
-            steps=steps,
+            updated_at=updated_at,
         )
 
         escalation_policy_response.additional_properties = d

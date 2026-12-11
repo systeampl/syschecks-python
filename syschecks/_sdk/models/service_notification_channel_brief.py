@@ -14,30 +14,30 @@ T = TypeVar("T", bound="ServiceNotificationChannelBrief")
 class ServiceNotificationChannelBrief:
     """
     Attributes:
+        channel_type (str):
         id (int):
         name (str):
-        channel_type (str):
     """
 
+    channel_type: str
     id: int
     name: str
-    channel_type: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        channel_type = self.channel_type
+
         id = self.id
 
         name = self.name
-
-        channel_type = self.channel_type
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "channel_type": channel_type,
                 "id": id,
                 "name": name,
-                "channel_type": channel_type,
             }
         )
 
@@ -46,16 +46,16 @@ class ServiceNotificationChannelBrief:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+        channel_type = d.pop("channel_type")
+
         id = d.pop("id")
 
         name = d.pop("name")
 
-        channel_type = d.pop("channel_type")
-
         service_notification_channel_brief = cls(
+            channel_type=channel_type,
             id=id,
             name=name,
-            channel_type=channel_type,
         )
 
         service_notification_channel_brief.additional_properties = d

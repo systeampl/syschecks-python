@@ -22,11 +22,11 @@ T = TypeVar("T", bound="TestAlertRequest")
 class TestAlertRequest:
     """
     Attributes:
-        alert_type (str):
+        alert_type (str | Unset):  Default: 'status_change'.
         extra_details (None | TestAlertRequestExtraDetailsType0 | Unset):
     """
 
-    alert_type: str
+    alert_type: str | Unset = "status_change"
     extra_details: None | TestAlertRequestExtraDetailsType0 | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -47,11 +47,9 @@ class TestAlertRequest:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update(
-            {
-                "alert_type": alert_type,
-            }
-        )
+        field_dict.update({})
+        if alert_type is not UNSET:
+            field_dict["alert_type"] = alert_type
         if extra_details is not UNSET:
             field_dict["extra_details"] = extra_details
 
@@ -64,7 +62,7 @@ class TestAlertRequest:
         )
 
         d = dict(src_dict)
-        alert_type = d.pop("alert_type")
+        alert_type = d.pop("alert_type", UNSET)
 
         def _parse_extra_details(
             data: object,

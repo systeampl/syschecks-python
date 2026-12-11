@@ -17,25 +17,25 @@ class NotificationRuleItem:
     """
     Attributes:
         contact_method_id (int):
-        urgency (str | Unset):  Default: 'high'.
         delay_seconds (int | Unset):  Default: 0.
         priority (int | Unset):  Default: 0.
+        urgency (str | Unset):  Default: 'high'.
     """
 
     contact_method_id: int
-    urgency: str | Unset = "high"
     delay_seconds: int | Unset = 0
     priority: int | Unset = 0
+    urgency: str | Unset = "high"
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         contact_method_id = self.contact_method_id
 
-        urgency = self.urgency
-
         delay_seconds = self.delay_seconds
 
         priority = self.priority
+
+        urgency = self.urgency
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -44,12 +44,12 @@ class NotificationRuleItem:
                 "contact_method_id": contact_method_id,
             }
         )
-        if urgency is not UNSET:
-            field_dict["urgency"] = urgency
         if delay_seconds is not UNSET:
             field_dict["delay_seconds"] = delay_seconds
         if priority is not UNSET:
             field_dict["priority"] = priority
+        if urgency is not UNSET:
+            field_dict["urgency"] = urgency
 
         return field_dict
 
@@ -58,17 +58,17 @@ class NotificationRuleItem:
         d = dict(src_dict)
         contact_method_id = d.pop("contact_method_id")
 
-        urgency = d.pop("urgency", UNSET)
-
         delay_seconds = d.pop("delay_seconds", UNSET)
 
         priority = d.pop("priority", UNSET)
 
+        urgency = d.pop("urgency", UNSET)
+
         notification_rule_item = cls(
             contact_method_id=contact_method_id,
-            urgency=urgency,
             delay_seconds=delay_seconds,
             priority=priority,
+            urgency=urgency,
         )
 
         notification_rule_item.additional_properties = d

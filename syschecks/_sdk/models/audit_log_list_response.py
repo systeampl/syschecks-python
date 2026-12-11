@@ -20,17 +20,17 @@ class AuditLogListResponse:
 
     Attributes:
         items (list[AuditLogResponse]):
-        total (int):
         page (int):
-        per_page (int):
         pages (int):
+        per_page (int):
+        total (int):
     """
 
     items: list[AuditLogResponse]
-    total: int
     page: int
-    per_page: int
     pages: int
+    per_page: int
+    total: int
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -39,23 +39,23 @@ class AuditLogListResponse:
             items_item = items_item_data.to_dict()
             items.append(items_item)
 
-        total = self.total
-
         page = self.page
+
+        pages = self.pages
 
         per_page = self.per_page
 
-        pages = self.pages
+        total = self.total
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "items": items,
-                "total": total,
                 "page": page,
-                "per_page": per_page,
                 "pages": pages,
+                "per_page": per_page,
+                "total": total,
             }
         )
 
@@ -73,20 +73,20 @@ class AuditLogListResponse:
 
             items.append(items_item)
 
-        total = d.pop("total")
-
         page = d.pop("page")
-
-        per_page = d.pop("per_page")
 
         pages = d.pop("pages")
 
+        per_page = d.pop("per_page")
+
+        total = d.pop("total")
+
         audit_log_list_response = cls(
             items=items,
-            total=total,
             page=page,
-            per_page=per_page,
             pages=pages,
+            per_page=per_page,
+            total=total,
         )
 
         audit_log_list_response.additional_properties = d

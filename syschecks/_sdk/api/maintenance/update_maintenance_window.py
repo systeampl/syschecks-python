@@ -7,7 +7,7 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
-from ...models.maintenance_window_response import MaintenanceWindowResponse
+from ...models.maintenance_window_out import MaintenanceWindowOut
 from ...models.maintenance_window_update import MaintenanceWindowUpdate
 from ...types import Response
 
@@ -36,9 +36,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> HTTPValidationError | MaintenanceWindowResponse | None:
+) -> HTTPValidationError | MaintenanceWindowOut | None:
     if response.status_code == 200:
-        response_200 = MaintenanceWindowResponse.from_dict(response.json())
+        response_200 = MaintenanceWindowOut.from_dict(response.json())
 
         return response_200
 
@@ -55,7 +55,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[HTTPValidationError | MaintenanceWindowResponse]:
+) -> Response[HTTPValidationError | MaintenanceWindowOut]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -69,7 +69,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: MaintenanceWindowUpdate,
-) -> Response[HTTPValidationError | MaintenanceWindowResponse]:
+) -> Response[HTTPValidationError | MaintenanceWindowOut]:
     """Update maintenance window
 
      Update an existing maintenance window. Caller must be MEMBER+ of the window's organization. Changing
@@ -84,7 +84,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | MaintenanceWindowResponse]
+        Response[HTTPValidationError | MaintenanceWindowOut]
     """
 
     kwargs = _get_kwargs(
@@ -104,7 +104,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: MaintenanceWindowUpdate,
-) -> HTTPValidationError | MaintenanceWindowResponse | None:
+) -> HTTPValidationError | MaintenanceWindowOut | None:
     """Update maintenance window
 
      Update an existing maintenance window. Caller must be MEMBER+ of the window's organization. Changing
@@ -119,7 +119,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | MaintenanceWindowResponse
+        HTTPValidationError | MaintenanceWindowOut
     """
 
     return sync_detailed(
@@ -134,7 +134,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: MaintenanceWindowUpdate,
-) -> Response[HTTPValidationError | MaintenanceWindowResponse]:
+) -> Response[HTTPValidationError | MaintenanceWindowOut]:
     """Update maintenance window
 
      Update an existing maintenance window. Caller must be MEMBER+ of the window's organization. Changing
@@ -149,7 +149,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[HTTPValidationError | MaintenanceWindowResponse]
+        Response[HTTPValidationError | MaintenanceWindowOut]
     """
 
     kwargs = _get_kwargs(
@@ -167,7 +167,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: MaintenanceWindowUpdate,
-) -> HTTPValidationError | MaintenanceWindowResponse | None:
+) -> HTTPValidationError | MaintenanceWindowOut | None:
     """Update maintenance window
 
      Update an existing maintenance window. Caller must be MEMBER+ of the window's organization. Changing
@@ -182,7 +182,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        HTTPValidationError | MaintenanceWindowResponse
+        HTTPValidationError | MaintenanceWindowOut
     """
 
     return (

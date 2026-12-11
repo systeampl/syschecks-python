@@ -14,35 +14,35 @@ T = TypeVar("T", bound="AgentRegistrationTokenResponse")
 class AgentRegistrationTokenResponse:
     """
     Attributes:
-        token (str):
         expires_at (str):
         install_curl (str):
         install_docker (str):
+        token (str):
     """
 
-    token: str
     expires_at: str
     install_curl: str
     install_docker: str
+    token: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        token = self.token
-
         expires_at = self.expires_at
 
         install_curl = self.install_curl
 
         install_docker = self.install_docker
 
+        token = self.token
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "token": token,
                 "expires_at": expires_at,
                 "install_curl": install_curl,
                 "install_docker": install_docker,
+                "token": token,
             }
         )
 
@@ -51,19 +51,19 @@ class AgentRegistrationTokenResponse:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        token = d.pop("token")
-
         expires_at = d.pop("expires_at")
 
         install_curl = d.pop("install_curl")
 
         install_docker = d.pop("install_docker")
 
+        token = d.pop("token")
+
         agent_registration_token_response = cls(
-            token=token,
             expires_at=expires_at,
             install_curl=install_curl,
             install_docker=install_docker,
+            token=token,
         )
 
         agent_registration_token_response.additional_properties = d

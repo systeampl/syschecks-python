@@ -63,7 +63,7 @@ def sync_detailed(
 ) -> Response[Any | HTTPValidationError]:
     """Mark Unavailable
 
-     Mark current user as unavailable — auto-assigns next rotation participant.
+     Hand the caller's current shift to the next participant, until the shift ends (max 24h).
 
     Args:
         org_id (int):
@@ -97,7 +97,7 @@ def sync(
 ) -> Any | HTTPValidationError | None:
     """Mark Unavailable
 
-     Mark current user as unavailable — auto-assigns next rotation participant.
+     Hand the caller's current shift to the next participant, until the shift ends (max 24h).
 
     Args:
         org_id (int):
@@ -126,7 +126,7 @@ async def asyncio_detailed(
 ) -> Response[Any | HTTPValidationError]:
     """Mark Unavailable
 
-     Mark current user as unavailable — auto-assigns next rotation participant.
+     Hand the caller's current shift to the next participant, until the shift ends (max 24h).
 
     Args:
         org_id (int):
@@ -158,7 +158,7 @@ async def asyncio(
 ) -> Any | HTTPValidationError | None:
     """Mark Unavailable
 
-     Mark current user as unavailable — auto-assigns next rotation participant.
+     Hand the caller's current shift to the next participant, until the shift ends (max 24h).
 
     Args:
         org_id (int):

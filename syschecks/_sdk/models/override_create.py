@@ -16,24 +16,24 @@ T = TypeVar("T", bound="OverrideCreate")
 class OverrideCreate:
     """
     Attributes:
-        user_id (int):
-        start_time (str):
         end_time (str):
+        start_time (str):
+        user_id (int):
         reason (None | str | Unset):
     """
 
-    user_id: int
-    start_time: str
     end_time: str
+    start_time: str
+    user_id: int
     reason: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        user_id = self.user_id
+        end_time = self.end_time
 
         start_time = self.start_time
 
-        end_time = self.end_time
+        user_id = self.user_id
 
         reason: None | str | Unset
         if isinstance(self.reason, Unset):
@@ -45,9 +45,9 @@ class OverrideCreate:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "user_id": user_id,
-                "start_time": start_time,
                 "end_time": end_time,
+                "start_time": start_time,
+                "user_id": user_id,
             }
         )
         if reason is not UNSET:
@@ -58,11 +58,11 @@ class OverrideCreate:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        user_id = d.pop("user_id")
+        end_time = d.pop("end_time")
 
         start_time = d.pop("start_time")
 
-        end_time = d.pop("end_time")
+        user_id = d.pop("user_id")
 
         def _parse_reason(data: object) -> None | str | Unset:
             if data is None:
@@ -74,9 +74,9 @@ class OverrideCreate:
         reason = _parse_reason(d.pop("reason", UNSET))
 
         override_create = cls(
-            user_id=user_id,
-            start_time=start_time,
             end_time=end_time,
+            start_time=start_time,
+            user_id=user_id,
             reason=reason,
         )
 

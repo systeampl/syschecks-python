@@ -13,7 +13,6 @@ from .resources.incidents import Incidents, AsyncIncidents
 from .resources.integration_keys import IntegrationKeys, AsyncIntegrationKeys
 from .resources.lifecycle import Lifecycle, AsyncLifecycle
 from .resources.maintenance import Maintenance, AsyncMaintenance
-from .resources.metrics import Metrics, AsyncMetrics
 from .resources.notification_channels import NotificationChannels, AsyncNotificationChannels
 from .resources.oncall import Oncall, AsyncOncall
 from .resources.organizations import Organizations, AsyncOrganizations
@@ -65,7 +64,6 @@ class SyschecksClient:
         self.integration_keys = IntegrationKeys(self._client)
         self.lifecycle = Lifecycle(self._client)
         self.maintenance = Maintenance(self._client)
-        self.metrics = Metrics(self._client)
         self.notification_channels = NotificationChannels(self._client)
         self.oncall = Oncall(self._client)
         self.organizations = Organizations(self._client)
@@ -113,7 +111,6 @@ class AsyncSyschecksClient:
         self.integration_keys = AsyncIntegrationKeys(self._client)
         self.lifecycle = AsyncLifecycle(self._client)
         self.maintenance = AsyncMaintenance(self._client)
-        self.metrics = AsyncMetrics(self._client)
         self.notification_channels = AsyncNotificationChannels(self._client)
         self.oncall = AsyncOncall(self._client)
         self.organizations = AsyncOrganizations(self._client)
