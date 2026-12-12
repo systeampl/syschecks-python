@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
 the public surface may change before `1.0`.
 
+## [0.1.0a13] - 2026-12-12
+
+Regenerated `CheckCreate` from the fail-closed curated OpenAPI spec (`healtchecks/tools/openapi/syschecks-openapi.json`, `backend_source_sha: c517771afda6a14301eb6e105db057afb4fbc66e`, `curated_sha256: 6296a0c86cc5d24488456d9921aefa1b6fff31fbcb6fabdc1108521ce2569d45`).
+
+### Added
+- `CheckCreate.escalation_policy_id` (`int | None | Unset`) so checks can be assigned an active organization escalation policy at creation time (`POST /api/checks/`).
+
 ## [0.1.0a12] - 2026-12-11
 
 ### Fixed

@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from typing_extensions import Self
 
 from ..models.auth_method import AuthMethod
 from ..models.schedule_type import ScheduleType
@@ -85,6 +84,7 @@ class CheckCreate:
         dns_server (None | str | Unset):
         dns_soa_alert_on_change (bool | None | Unset):  Default: False.
         dns_txt_monitoring_enabled (bool | None | Unset):  Default: False.
+        escalation_policy_id (int | None | Unset):
         expected_status_codes (list[int] | Unset):
         flap_detection_enabled (bool | None | Unset):  Default: False.
         flap_threshold (int | None | Unset):  Default: 5.
@@ -196,6 +196,7 @@ class CheckCreate:
     dns_server: None | str | Unset = UNSET
     dns_soa_alert_on_change: bool | None | Unset = False
     dns_txt_monitoring_enabled: bool | None | Unset = False
+    escalation_policy_id: int | None | Unset = UNSET
     expected_status_codes: list[int] | Unset = UNSET
     flap_detection_enabled: bool | None | Unset = False
     flap_threshold: int | None | Unset = 5
@@ -571,6 +572,12 @@ class CheckCreate:
             dns_txt_monitoring_enabled = UNSET
         else:
             dns_txt_monitoring_enabled = self.dns_txt_monitoring_enabled
+
+        escalation_policy_id: int | None | Unset
+        if isinstance(self.escalation_policy_id, Unset):
+            escalation_policy_id = UNSET
+        else:
+            escalation_policy_id = self.escalation_policy_id
 
         expected_status_codes: list[int] | Unset = UNSET
         if not isinstance(self.expected_status_codes, Unset):
@@ -1037,6 +1044,8 @@ class CheckCreate:
             field_dict["dns_soa_alert_on_change"] = dns_soa_alert_on_change
         if dns_txt_monitoring_enabled is not UNSET:
             field_dict["dns_txt_monitoring_enabled"] = dns_txt_monitoring_enabled
+        if escalation_policy_id is not UNSET:
+            field_dict["escalation_policy_id"] = escalation_policy_id
         if expected_status_codes is not UNSET:
             field_dict["expected_status_codes"] = expected_status_codes
         if flap_detection_enabled is not UNSET:
@@ -1718,6 +1727,17 @@ class CheckCreate:
             d.pop("dns_txt_monitoring_enabled", UNSET)
         )
 
+        def _parse_escalation_policy_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        escalation_policy_id = _parse_escalation_policy_id(
+            d.pop("escalation_policy_id", UNSET)
+        )
+
         expected_status_codes = cast(list[int], d.pop("expected_status_codes", UNSET))
 
         def _parse_flap_detection_enabled(data: object) -> bool | None | Unset:
@@ -2391,6 +2411,7 @@ class CheckCreate:
             dns_server=dns_server,
             dns_soa_alert_on_change=dns_soa_alert_on_change,
             dns_txt_monitoring_enabled=dns_txt_monitoring_enabled,
+            escalation_policy_id=escalation_policy_id,
             expected_status_codes=expected_status_codes,
             flap_detection_enabled=flap_detection_enabled,
             flap_threshold=flap_threshold,

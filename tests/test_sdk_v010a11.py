@@ -334,3 +334,19 @@ def test_security_boundary_no_admin_models_or_forbidden_routes():
                 leaked_routes.append((str(py_file.relative_to(sdk_root)), fp))
 
     assert not leaked_routes, f"Forbidden routes found in generated SDK: {leaked_routes}"
+
+
+def test_check_create_includes_escalation_policy_id():
+    payload = models.CheckCreate(
+        name="API Health",
+        project_id=93,
+        escalation_policy_id=42,
+    )
+    d = payload.to_dict()
+    assert d["escalation_policy_id"] == 42
+
+    parsed = models.CheckCreate.from_dict(d)
+    assert parsed.escalation_policy_id == 42
+
+    omitted = models.CheckCreate(name="No Policy", project_id=93).to_dict()
+    assert "escalation_policy_id" not in omitted
