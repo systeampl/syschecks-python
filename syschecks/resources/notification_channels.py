@@ -24,8 +24,8 @@ class NotificationChannels:
     def create_channel(self, *, body: NotificationChannelCreate) -> HTTPValidationError | NotificationChannelResponse | None:
         return _create_channel.sync(client=self._client, body=body)
 
-    def delete_channel(self, channel_id: int) -> Any | HTTPValidationError | None:
-        return _delete_channel.sync(client=self._client, channel_id=channel_id)
+    def delete_channel(self, channel_id: int, *, acknowledge_zero_routes: bool | Unset = False) -> Any | HTTPValidationError | None:
+        return _delete_channel.sync(client=self._client, channel_id=channel_id, acknowledge_zero_routes=acknowledge_zero_routes)
 
     def get_channel(self, channel_id: int) -> HTTPValidationError | NotificationChannelResponse | None:
         return _get_channel.sync(client=self._client, channel_id=channel_id)
@@ -36,8 +36,8 @@ class NotificationChannels:
     def test_channel(self, channel_id: int) -> ChannelTestResponse | HTTPValidationError | None:
         return _test_channel.sync(client=self._client, channel_id=channel_id)
 
-    def update_channel(self, channel_id: int, *, body: NotificationChannelUpdate) -> HTTPValidationError | NotificationChannelResponse | None:
-        return _update_channel.sync(client=self._client, channel_id=channel_id, body=body)
+    def update_channel(self, channel_id: int, *, body: NotificationChannelUpdate, acknowledge_zero_routes: bool | Unset = False) -> HTTPValidationError | NotificationChannelResponse | None:
+        return _update_channel.sync(client=self._client, channel_id=channel_id, body=body, acknowledge_zero_routes=acknowledge_zero_routes)
 
 
 class AsyncNotificationChannels:
@@ -47,8 +47,8 @@ class AsyncNotificationChannels:
     async def create_channel(self, *, body: NotificationChannelCreate) -> HTTPValidationError | NotificationChannelResponse | None:
         return await _create_channel.asyncio(client=self._client, body=body)
 
-    async def delete_channel(self, channel_id: int) -> Any | HTTPValidationError | None:
-        return await _delete_channel.asyncio(client=self._client, channel_id=channel_id)
+    async def delete_channel(self, channel_id: int, *, acknowledge_zero_routes: bool | Unset = False) -> Any | HTTPValidationError | None:
+        return await _delete_channel.asyncio(client=self._client, channel_id=channel_id, acknowledge_zero_routes=acknowledge_zero_routes)
 
     async def get_channel(self, channel_id: int) -> HTTPValidationError | NotificationChannelResponse | None:
         return await _get_channel.asyncio(client=self._client, channel_id=channel_id)
@@ -59,5 +59,5 @@ class AsyncNotificationChannels:
     async def test_channel(self, channel_id: int) -> ChannelTestResponse | HTTPValidationError | None:
         return await _test_channel.asyncio(client=self._client, channel_id=channel_id)
 
-    async def update_channel(self, channel_id: int, *, body: NotificationChannelUpdate) -> HTTPValidationError | NotificationChannelResponse | None:
-        return await _update_channel.asyncio(client=self._client, channel_id=channel_id, body=body)
+    async def update_channel(self, channel_id: int, *, body: NotificationChannelUpdate, acknowledge_zero_routes: bool | Unset = False) -> HTTPValidationError | NotificationChannelResponse | None:
+        return await _update_channel.asyncio(client=self._client, channel_id=channel_id, body=body, acknowledge_zero_routes=acknowledge_zero_routes)

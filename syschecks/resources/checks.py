@@ -11,6 +11,8 @@ from syschecks._sdk.models.check_create import CheckCreate
 from syschecks._sdk.models.check_log_paginated_response import CheckLogPaginatedResponse
 from syschecks._sdk.models.check_preferences_update import CheckPreferencesUpdate
 from syschecks._sdk.models.check_response import CheckResponse
+from syschecks._sdk.models.check_run_now_response import CheckRunNowResponse
+from syschecks._sdk.models.check_run_response import CheckRunResponse
 from syschecks._sdk.models.check_update import CheckUpdate
 from syschecks._sdk.models.dns_hijack_alert_config import DnsHijackAlertConfig
 from syschecks._sdk.models.dns_multi_record_config import DnsMultiRecordConfig
@@ -48,6 +50,7 @@ from .._sdk.api.checks import get_check_logs as _get_check_logs
 from .._sdk.api.checks import get_check_pagespeed_history as _get_check_pagespeed_history
 from .._sdk.api.checks import get_check_preferences as _get_check_preferences
 from .._sdk.api.checks import get_check_provider_dependencies as _get_check_provider_dependencies
+from .._sdk.api.checks import get_check_run as _get_check_run
 from .._sdk.api.checks import get_check_sla as _get_check_sla
 from .._sdk.api.checks import get_check_slo as _get_check_slo
 from .._sdk.api.checks import get_check_stats as _get_check_stats
@@ -152,6 +155,9 @@ class Checks:
     def get_check_provider_dependencies(self, check_id: int) -> Any | HTTPValidationError | None:
         return _get_check_provider_dependencies.sync(client=self._client, check_id=check_id)
 
+    def get_check_run(self, check_id: int, run_id: str) -> CheckRunResponse | HTTPValidationError | None:
+        return _get_check_run.sync(client=self._client, check_id=check_id, run_id=run_id)
+
     def get_check_sla(self, check_id: int) -> Any | HTTPValidationError | None:
         return _get_check_sla.sync(client=self._client, check_id=check_id)
 
@@ -206,7 +212,7 @@ class Checks:
     def resolve_check_incident(self, check_id: int, log_id: int) -> Any | HTTPValidationError | None:
         return _resolve_check_incident.sync(client=self._client, check_id=check_id, log_id=log_id)
 
-    def run_check_now(self, check_id: int) -> Any | HTTPValidationError | None:
+    def run_check_now(self, check_id: int) -> CheckRunNowResponse | HTTPValidationError | None:
         return _run_check_now.sync(client=self._client, check_id=check_id)
 
     def send_test_alert(self, check_id: int, *, body: TestAlertRequest) -> Any | HTTPValidationError | None:
@@ -313,6 +319,9 @@ class AsyncChecks:
     async def get_check_provider_dependencies(self, check_id: int) -> Any | HTTPValidationError | None:
         return await _get_check_provider_dependencies.asyncio(client=self._client, check_id=check_id)
 
+    async def get_check_run(self, check_id: int, run_id: str) -> CheckRunResponse | HTTPValidationError | None:
+        return await _get_check_run.asyncio(client=self._client, check_id=check_id, run_id=run_id)
+
     async def get_check_sla(self, check_id: int) -> Any | HTTPValidationError | None:
         return await _get_check_sla.asyncio(client=self._client, check_id=check_id)
 
@@ -367,7 +376,7 @@ class AsyncChecks:
     async def resolve_check_incident(self, check_id: int, log_id: int) -> Any | HTTPValidationError | None:
         return await _resolve_check_incident.asyncio(client=self._client, check_id=check_id, log_id=log_id)
 
-    async def run_check_now(self, check_id: int) -> Any | HTTPValidationError | None:
+    async def run_check_now(self, check_id: int) -> CheckRunNowResponse | HTTPValidationError | None:
         return await _run_check_now.asyncio(client=self._client, check_id=check_id)
 
     async def send_test_alert(self, check_id: int, *, body: TestAlertRequest) -> Any | HTTPValidationError | None:

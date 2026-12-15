@@ -4,6 +4,46 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
 the public surface may change before `1.0`.
 
+## [0.1.0a14] - 2026-12-15
+
+Regenerated from the curated OpenAPI spec of `pawel-cygal/healtchecks` PR #416 rebased on main
+(`healtchecks/tools/openapi/syschecks-openapi.json`, `curated_sha256: c45c5ccc6a56f29067debd7c7725f99f9c64a2dcd9bde035b28aee3194c5e198`).
+It equals main's spec plus `CheckStatus.UNKNOWN`. Release this before the server can return
+`UNKNOWN` (backend flag `AGENT_UNKNOWN_STATUS_ENABLED`, default off).
+
+### Fixed
+- **Enum values added by the server no longer raise.** 0.1.0a13 parsed every enum strictly, so a
+  check or check log with a status it did not know (for example `UNKNOWN`), or an organization on
+  the new `SCALE` plan, failed with `ValueError` in `from_dict`. Every generated string enum now
+  has a tolerant `_missing_`: an unknown value becomes a pseudo-member of the enum (`name` and
+  `value` are the received string, it compares equal to that string, the same value always gives
+  the same object, and it is not listed by iteration or `__members__`). The behaviour comes from
+  the generator template `scripts/templates/str_enum.py.jinja`, so regeneration keeps it. A
+  side effect: constructing an enum from an unknown string yourself no longer raises either; the
+  server still validates request values.
+
+### Added
+- `CheckStatus.UNKNOWN`: a check that runs only on private agents with no fresh result for more
+  than 3x its interval (grey "no data"; left out of uptime and SLA).
+- `PlanType.SCALE`.
+- `checks.get_check_run(check_id, run_id)` (`GET /api/checks/{check_id}/runs/{run_id}`) with
+  `CheckRunResponse`, `CheckRunResponseStatus`, `CheckRunResult`.
+- `CheckResponse`: `badge_id`, `effective_interval`, `interval_clamped`, `escalation_policy_name`,
+  `paused_reason`.
+- `ComponentCreate` / `ComponentEdit`: `show_incident_history`.
+- `StatusPageCreate` / `StatusPageUpdate` / `StatusPageResponse`: `inbound_integration_ids`,
+  `support_label`, `support_url`.
+- `SloResponse.meets_target`.
+- `notification_channels.update_channel` / `delete_channel`: optional `acknowledge_zero_routes`
+  query parameter.
+
+### Changed
+- `checks.run_check_now` returns a typed `CheckRunNowResponse` (with `run_id` and
+  `CheckRunNowResponseStatus`) instead of the raw JSON `dict`. Read `resp.run_id` instead of
+  `resp["run_id"]`.
+- Generated models import `Self` from `typing` instead of `typing_extensions` (Python >= 3.11 is
+  already required; no behaviour change).
+
 ## [0.1.0a13] - 2026-12-12
 
 Regenerated `CheckCreate` from the fail-closed curated OpenAPI spec (`healtchecks/tools/openapi/syschecks-openapi.json`, `backend_source_sha: c517771afda6a14301eb6e105db057afb4fbc66e`, `curated_sha256: 6296a0c86cc5d24488456d9921aefa1b6fff31fbcb6fabdc1108521ce2569d45`).

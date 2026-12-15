@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Regenerate the Syschecks Python SDK from the curated OpenAPI spec.
 #
-#   1. openapi-python-client -> syschecks/_sdk   (typed HTTP core + models)
+#   1. openapi-python-client -> syschecks/_sdk   (typed HTTP core + models; custom templates in
+#      scripts/templates, e.g. tolerant str enums that do not raise on a new server value)
 #   2. gen_facade.py         -> syschecks/resources/, client.py, __init__.py
 #
 # The spec itself is the source of truth in healtchecks/tools/openapi/syschecks-openapi.json.
@@ -30,7 +31,8 @@ rm -rf "$ROOT/syschecks/_sdk"
   openapi-python-client generate \
     --path "$SPEC" \
     --config "$ROOT/scripts/opc-config.yaml" \
-    --meta none --overwrite )
+    --meta none --overwrite \
+    --custom-template-path "$ROOT/scripts/templates" )
 
 echo ">> facade: gen_facade.py -> syschecks/resources"
 python3 "$ROOT/scripts/gen_facade.py"

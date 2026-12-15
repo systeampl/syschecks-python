@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -20,6 +19,7 @@ class StatusPageUpdate:
         check_ids (list[int] | None | Unset):
         custom_domain (None | str | Unset):
         description (None | str | Unset):
+        inbound_integration_ids (list[int] | None | Unset):
         inbound_min_severity (None | str | Unset):
         is_active (bool | None | Unset):
         is_public (bool | None | Unset):
@@ -28,6 +28,8 @@ class StatusPageUpdate:
         organization_id (int | None | Unset):
         show_inbound_incidents (bool | None | Unset):
         slug (None | str | Unset):
+        support_label (None | str | Unset):
+        support_url (None | str | Unset):
         theme (None | str | Unset):
     """
 
@@ -35,6 +37,7 @@ class StatusPageUpdate:
     check_ids: list[int] | None | Unset = UNSET
     custom_domain: None | str | Unset = UNSET
     description: None | str | Unset = UNSET
+    inbound_integration_ids: list[int] | None | Unset = UNSET
     inbound_min_severity: None | str | Unset = UNSET
     is_active: bool | None | Unset = UNSET
     is_public: bool | None | Unset = UNSET
@@ -43,6 +46,8 @@ class StatusPageUpdate:
     organization_id: int | None | Unset = UNSET
     show_inbound_incidents: bool | None | Unset = UNSET
     slug: None | str | Unset = UNSET
+    support_label: None | str | Unset = UNSET
+    support_url: None | str | Unset = UNSET
     theme: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -73,6 +78,15 @@ class StatusPageUpdate:
             description = UNSET
         else:
             description = self.description
+
+        inbound_integration_ids: list[int] | None | Unset
+        if isinstance(self.inbound_integration_ids, Unset):
+            inbound_integration_ids = UNSET
+        elif isinstance(self.inbound_integration_ids, list):
+            inbound_integration_ids = self.inbound_integration_ids
+
+        else:
+            inbound_integration_ids = self.inbound_integration_ids
 
         inbound_min_severity: None | str | Unset
         if isinstance(self.inbound_min_severity, Unset):
@@ -122,6 +136,18 @@ class StatusPageUpdate:
         else:
             slug = self.slug
 
+        support_label: None | str | Unset
+        if isinstance(self.support_label, Unset):
+            support_label = UNSET
+        else:
+            support_label = self.support_label
+
+        support_url: None | str | Unset
+        if isinstance(self.support_url, Unset):
+            support_url = UNSET
+        else:
+            support_url = self.support_url
+
         theme: None | str | Unset
         if isinstance(self.theme, Unset):
             theme = UNSET
@@ -139,6 +165,8 @@ class StatusPageUpdate:
             field_dict["custom_domain"] = custom_domain
         if description is not UNSET:
             field_dict["description"] = description
+        if inbound_integration_ids is not UNSET:
+            field_dict["inbound_integration_ids"] = inbound_integration_ids
         if inbound_min_severity is not UNSET:
             field_dict["inbound_min_severity"] = inbound_min_severity
         if is_active is not UNSET:
@@ -155,6 +183,10 @@ class StatusPageUpdate:
             field_dict["show_inbound_incidents"] = show_inbound_incidents
         if slug is not UNSET:
             field_dict["slug"] = slug
+        if support_label is not UNSET:
+            field_dict["support_label"] = support_label
+        if support_url is not UNSET:
+            field_dict["support_url"] = support_url
         if theme is not UNSET:
             field_dict["theme"] = theme
 
@@ -207,6 +239,25 @@ class StatusPageUpdate:
             return cast(None | str | Unset, data)
 
         description = _parse_description(d.pop("description", UNSET))
+
+        def _parse_inbound_integration_ids(data: object) -> list[int] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                inbound_integration_ids_type_0 = cast(list[int], data)
+
+                return inbound_integration_ids_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[int] | None | Unset, data)
+
+        inbound_integration_ids = _parse_inbound_integration_ids(
+            d.pop("inbound_integration_ids", UNSET)
+        )
 
         def _parse_inbound_min_severity(data: object) -> None | str | Unset:
             if data is None:
@@ -284,6 +335,24 @@ class StatusPageUpdate:
 
         slug = _parse_slug(d.pop("slug", UNSET))
 
+        def _parse_support_label(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        support_label = _parse_support_label(d.pop("support_label", UNSET))
+
+        def _parse_support_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        support_url = _parse_support_url(d.pop("support_url", UNSET))
+
         def _parse_theme(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -298,6 +367,7 @@ class StatusPageUpdate:
             check_ids=check_ids,
             custom_domain=custom_domain,
             description=description,
+            inbound_integration_ids=inbound_integration_ids,
             inbound_min_severity=inbound_min_severity,
             is_active=is_active,
             is_public=is_public,
@@ -306,6 +376,8 @@ class StatusPageUpdate:
             organization_id=organization_id,
             show_inbound_incidents=show_inbound_incidents,
             slug=slug,
+            support_label=support_label,
+            support_url=support_url,
             theme=theme,
         )
 

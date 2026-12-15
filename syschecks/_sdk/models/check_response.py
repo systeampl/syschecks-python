@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from typing_extensions import Self
 
 from ..models.auth_method import AuthMethod
 from ..models.check_status import CheckStatus
@@ -80,6 +79,7 @@ class CheckResponse:
         auth_method (AuthMethod | Unset):
         auth_password (None | str | Unset):
         auth_username (None | str | Unset):
+        badge_id (None | str | Unset):
         bot_ua_comparison_enabled (bool | None | Unset):
         bot_ua_interval (int | None | Unset):
         bot_ua_state (BotUaStateResponse | None | Unset):
@@ -140,7 +140,9 @@ class CheckResponse:
         domain_alert_enabled (bool | None | Unset):  Default: False.
         domain_expiry (None | str | Unset):
         domain_registrar (None | str | Unset):
+        effective_interval (int | None | Unset):
         escalation_policy_id (int | None | Unset):
+        escalation_policy_name (None | str | Unset):
         expected_status_codes (list[int] | Unset):
         flap_detection_enabled (bool | None | Unset):  Default: False.
         flap_threshold (int | None | Unset):  Default: 5.
@@ -162,9 +164,10 @@ class CheckResponse:
         http_form_login_enabled (bool | None | Unset):  Default: False.
         http_form_login_success_text (None | str | Unset):
         http_form_login_url (None | str | Unset):
-        http_headers (CheckResponseHttpHeadersType0 | None | Unset):
+        http_headers (CheckResponseHttpHeadersType0 | None | Unset): Header names; every value is '********'.
         http_method (None | str | Unset):  Default: 'GET'.
         interval (int | Unset):  Default: 86400.
+        interval_clamped (bool | Unset):  Default: False.
         is_active (bool | Unset):  Default: True.
         last_duration (int | None | Unset):
         last_ping (None | str | Unset):
@@ -208,6 +211,7 @@ class CheckResponse:
         pagespeed_results (CheckResponsePagespeedResultsType0 | None | Unset):
         pagespeed_score (int | None | Unset):
         paused_at (None | str | Unset):
+        paused_reason (None | str | Unset):
         ping_count (int | None | Unset):  Default: 3.
         port (int | None | Unset):
         project_id (int | None | Unset):
@@ -266,6 +270,7 @@ class CheckResponse:
     auth_method: AuthMethod | Unset = UNSET
     auth_password: None | str | Unset = UNSET
     auth_username: None | str | Unset = UNSET
+    badge_id: None | str | Unset = UNSET
     bot_ua_comparison_enabled: bool | None | Unset = UNSET
     bot_ua_interval: int | None | Unset = UNSET
     bot_ua_state: BotUaStateResponse | None | Unset = UNSET
@@ -326,7 +331,9 @@ class CheckResponse:
     domain_alert_enabled: bool | None | Unset = False
     domain_expiry: None | str | Unset = UNSET
     domain_registrar: None | str | Unset = UNSET
+    effective_interval: int | None | Unset = UNSET
     escalation_policy_id: int | None | Unset = UNSET
+    escalation_policy_name: None | str | Unset = UNSET
     expected_status_codes: list[int] | Unset = UNSET
     flap_detection_enabled: bool | None | Unset = False
     flap_threshold: int | None | Unset = 5
@@ -351,6 +358,7 @@ class CheckResponse:
     http_headers: CheckResponseHttpHeadersType0 | None | Unset = UNSET
     http_method: None | str | Unset = "GET"
     interval: int | Unset = 86400
+    interval_clamped: bool | Unset = False
     is_active: bool | Unset = True
     last_duration: int | None | Unset = UNSET
     last_ping: None | str | Unset = UNSET
@@ -394,6 +402,7 @@ class CheckResponse:
     pagespeed_results: CheckResponsePagespeedResultsType0 | None | Unset = UNSET
     pagespeed_score: int | None | Unset = UNSET
     paused_at: None | str | Unset = UNSET
+    paused_reason: None | str | Unset = UNSET
     ping_count: int | None | Unset = 3
     port: int | None | Unset = UNSET
     project_id: int | None | Unset = UNSET
@@ -594,6 +603,12 @@ class CheckResponse:
             auth_username = UNSET
         else:
             auth_username = self.auth_username
+
+        badge_id: None | str | Unset
+        if isinstance(self.badge_id, Unset):
+            badge_id = UNSET
+        else:
+            badge_id = self.badge_id
 
         bot_ua_comparison_enabled: bool | None | Unset
         if isinstance(self.bot_ua_comparison_enabled, Unset):
@@ -975,11 +990,23 @@ class CheckResponse:
         else:
             domain_registrar = self.domain_registrar
 
+        effective_interval: int | None | Unset
+        if isinstance(self.effective_interval, Unset):
+            effective_interval = UNSET
+        else:
+            effective_interval = self.effective_interval
+
         escalation_policy_id: int | None | Unset
         if isinstance(self.escalation_policy_id, Unset):
             escalation_policy_id = UNSET
         else:
             escalation_policy_id = self.escalation_policy_id
+
+        escalation_policy_name: None | str | Unset
+        if isinstance(self.escalation_policy_name, Unset):
+            escalation_policy_name = UNSET
+        else:
+            escalation_policy_name = self.escalation_policy_name
 
         expected_status_codes: list[int] | Unset = UNSET
         if not isinstance(self.expected_status_codes, Unset):
@@ -1119,6 +1146,8 @@ class CheckResponse:
             http_method = self.http_method
 
         interval = self.interval
+
+        interval_clamped = self.interval_clamped
 
         is_active = self.is_active
 
@@ -1381,6 +1410,12 @@ class CheckResponse:
         else:
             paused_at = self.paused_at
 
+        paused_reason: None | str | Unset
+        if isinstance(self.paused_reason, Unset):
+            paused_reason = UNSET
+        else:
+            paused_reason = self.paused_reason
+
         ping_count: int | None | Unset
         if isinstance(self.ping_count, Unset):
             ping_count = UNSET
@@ -1618,6 +1653,8 @@ class CheckResponse:
             field_dict["auth_password"] = auth_password
         if auth_username is not UNSET:
             field_dict["auth_username"] = auth_username
+        if badge_id is not UNSET:
+            field_dict["badge_id"] = badge_id
         if bot_ua_comparison_enabled is not UNSET:
             field_dict["bot_ua_comparison_enabled"] = bot_ua_comparison_enabled
         if bot_ua_interval is not UNSET:
@@ -1738,8 +1775,12 @@ class CheckResponse:
             field_dict["domain_expiry"] = domain_expiry
         if domain_registrar is not UNSET:
             field_dict["domain_registrar"] = domain_registrar
+        if effective_interval is not UNSET:
+            field_dict["effective_interval"] = effective_interval
         if escalation_policy_id is not UNSET:
             field_dict["escalation_policy_id"] = escalation_policy_id
+        if escalation_policy_name is not UNSET:
+            field_dict["escalation_policy_name"] = escalation_policy_name
         if expected_status_codes is not UNSET:
             field_dict["expected_status_codes"] = expected_status_codes
         if flap_detection_enabled is not UNSET:
@@ -1792,6 +1833,8 @@ class CheckResponse:
             field_dict["http_method"] = http_method
         if interval is not UNSET:
             field_dict["interval"] = interval
+        if interval_clamped is not UNSET:
+            field_dict["interval_clamped"] = interval_clamped
         if is_active is not UNSET:
             field_dict["is_active"] = is_active
         if last_duration is not UNSET:
@@ -1878,6 +1921,8 @@ class CheckResponse:
             field_dict["pagespeed_score"] = pagespeed_score
         if paused_at is not UNSET:
             field_dict["paused_at"] = paused_at
+        if paused_reason is not UNSET:
+            field_dict["paused_reason"] = paused_reason
         if ping_count is not UNSET:
             field_dict["ping_count"] = ping_count
         if port is not UNSET:
@@ -2229,6 +2274,15 @@ class CheckResponse:
             return cast(None | str | Unset, data)
 
         auth_username = _parse_auth_username(d.pop("auth_username", UNSET))
+
+        def _parse_badge_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        badge_id = _parse_badge_id(d.pop("badge_id", UNSET))
 
         def _parse_bot_ua_comparison_enabled(data: object) -> bool | None | Unset:
             if data is None:
@@ -2900,6 +2954,17 @@ class CheckResponse:
 
         domain_registrar = _parse_domain_registrar(d.pop("domain_registrar", UNSET))
 
+        def _parse_effective_interval(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        effective_interval = _parse_effective_interval(
+            d.pop("effective_interval", UNSET)
+        )
+
         def _parse_escalation_policy_id(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -2909,6 +2974,17 @@ class CheckResponse:
 
         escalation_policy_id = _parse_escalation_policy_id(
             d.pop("escalation_policy_id", UNSET)
+        )
+
+        def _parse_escalation_policy_name(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        escalation_policy_name = _parse_escalation_policy_name(
+            d.pop("escalation_policy_name", UNSET)
         )
 
         expected_status_codes = cast(list[int], d.pop("expected_status_codes", UNSET))
@@ -3143,6 +3219,8 @@ class CheckResponse:
         http_method = _parse_http_method(d.pop("http_method", UNSET))
 
         interval = d.pop("interval", UNSET)
+
+        interval_clamped = d.pop("interval_clamped", UNSET)
 
         is_active = d.pop("is_active", UNSET)
 
@@ -3595,6 +3673,15 @@ class CheckResponse:
 
         paused_at = _parse_paused_at(d.pop("paused_at", UNSET))
 
+        def _parse_paused_reason(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        paused_reason = _parse_paused_reason(d.pop("paused_reason", UNSET))
+
         def _parse_ping_count(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -3927,6 +4014,7 @@ class CheckResponse:
             auth_method=auth_method,
             auth_password=auth_password,
             auth_username=auth_username,
+            badge_id=badge_id,
             bot_ua_comparison_enabled=bot_ua_comparison_enabled,
             bot_ua_interval=bot_ua_interval,
             bot_ua_state=bot_ua_state,
@@ -3987,7 +4075,9 @@ class CheckResponse:
             domain_alert_enabled=domain_alert_enabled,
             domain_expiry=domain_expiry,
             domain_registrar=domain_registrar,
+            effective_interval=effective_interval,
             escalation_policy_id=escalation_policy_id,
+            escalation_policy_name=escalation_policy_name,
             expected_status_codes=expected_status_codes,
             flap_detection_enabled=flap_detection_enabled,
             flap_threshold=flap_threshold,
@@ -4012,6 +4102,7 @@ class CheckResponse:
             http_headers=http_headers,
             http_method=http_method,
             interval=interval,
+            interval_clamped=interval_clamped,
             is_active=is_active,
             last_duration=last_duration,
             last_ping=last_ping,
@@ -4055,6 +4146,7 @@ class CheckResponse:
             pagespeed_results=pagespeed_results,
             pagespeed_score=pagespeed_score,
             paused_at=paused_at,
+            paused_reason=paused_reason,
             ping_count=ping_count,
             port=port,
             project_id=project_id,
