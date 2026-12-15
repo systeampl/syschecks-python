@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -32,9 +31,12 @@ class StatusPageResponse:
         custom_domain_verified (bool | Unset):  Default: False.
         custom_domain_verified_at (None | str | Unset):
         custom_domain_warning (None | str | Unset):
+        inbound_integration_ids (list[int] | Unset):
         inbound_min_severity (str | Unset):  Default: 'critical'.
         organization_id (int | None | Unset):
         show_inbound_incidents (bool | Unset):  Default: False.
+        support_label (None | str | Unset):
+        support_url (None | str | Unset):
         theme (None | str | Unset):
     """
 
@@ -54,9 +56,12 @@ class StatusPageResponse:
     custom_domain_verified: bool | Unset = False
     custom_domain_verified_at: None | str | Unset = UNSET
     custom_domain_warning: None | str | Unset = UNSET
+    inbound_integration_ids: list[int] | Unset = UNSET
     inbound_min_severity: str | Unset = "critical"
     organization_id: int | None | Unset = UNSET
     show_inbound_incidents: bool | Unset = False
+    support_label: None | str | Unset = UNSET
+    support_url: None | str | Unset = UNSET
     theme: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -108,6 +113,10 @@ class StatusPageResponse:
         else:
             custom_domain_warning = self.custom_domain_warning
 
+        inbound_integration_ids: list[int] | Unset = UNSET
+        if not isinstance(self.inbound_integration_ids, Unset):
+            inbound_integration_ids = self.inbound_integration_ids
+
         inbound_min_severity = self.inbound_min_severity
 
         organization_id: int | None | Unset
@@ -117,6 +126,18 @@ class StatusPageResponse:
             organization_id = self.organization_id
 
         show_inbound_incidents = self.show_inbound_incidents
+
+        support_label: None | str | Unset
+        if isinstance(self.support_label, Unset):
+            support_label = UNSET
+        else:
+            support_label = self.support_label
+
+        support_url: None | str | Unset
+        if isinstance(self.support_url, Unset):
+            support_url = UNSET
+        else:
+            support_url = self.support_url
 
         theme: None | str | Unset
         if isinstance(self.theme, Unset):
@@ -150,12 +171,18 @@ class StatusPageResponse:
             field_dict["custom_domain_verified_at"] = custom_domain_verified_at
         if custom_domain_warning is not UNSET:
             field_dict["custom_domain_warning"] = custom_domain_warning
+        if inbound_integration_ids is not UNSET:
+            field_dict["inbound_integration_ids"] = inbound_integration_ids
         if inbound_min_severity is not UNSET:
             field_dict["inbound_min_severity"] = inbound_min_severity
         if organization_id is not UNSET:
             field_dict["organization_id"] = organization_id
         if show_inbound_incidents is not UNSET:
             field_dict["show_inbound_incidents"] = show_inbound_incidents
+        if support_label is not UNSET:
+            field_dict["support_label"] = support_label
+        if support_url is not UNSET:
+            field_dict["support_url"] = support_url
         if theme is not UNSET:
             field_dict["theme"] = theme
 
@@ -236,6 +263,10 @@ class StatusPageResponse:
             d.pop("custom_domain_warning", UNSET)
         )
 
+        inbound_integration_ids = cast(
+            list[int], d.pop("inbound_integration_ids", UNSET)
+        )
+
         inbound_min_severity = d.pop("inbound_min_severity", UNSET)
 
         def _parse_organization_id(data: object) -> int | None | Unset:
@@ -248,6 +279,24 @@ class StatusPageResponse:
         organization_id = _parse_organization_id(d.pop("organization_id", UNSET))
 
         show_inbound_incidents = d.pop("show_inbound_incidents", UNSET)
+
+        def _parse_support_label(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        support_label = _parse_support_label(d.pop("support_label", UNSET))
+
+        def _parse_support_url(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        support_url = _parse_support_url(d.pop("support_url", UNSET))
 
         def _parse_theme(data: object) -> None | str | Unset:
             if data is None:
@@ -275,9 +324,12 @@ class StatusPageResponse:
             custom_domain_verified=custom_domain_verified,
             custom_domain_verified_at=custom_domain_verified_at,
             custom_domain_warning=custom_domain_warning,
+            inbound_integration_ids=inbound_integration_ids,
             inbound_min_severity=inbound_min_severity,
             organization_id=organization_id,
             show_inbound_incidents=show_inbound_incidents,
+            support_label=support_label,
+            support_url=support_url,
             theme=theme,
         )
 

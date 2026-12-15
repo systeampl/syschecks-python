@@ -9,21 +9,29 @@ from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
 from ...models.notification_channel_response import NotificationChannelResponse
 from ...models.notification_channel_update import NotificationChannelUpdate
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     channel_id: int,
     *,
     body: NotificationChannelUpdate,
+    acknowledge_zero_routes: bool | Unset = False,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["acknowledge_zero_routes"] = acknowledge_zero_routes
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/api/notification-channels/{channel_id}".format(
             channel_id=quote(str(channel_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -69,6 +77,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: NotificationChannelUpdate,
+    acknowledge_zero_routes: bool | Unset = False,
 ) -> Response[HTTPValidationError | NotificationChannelResponse]:
     """Update Channel
 
@@ -76,6 +85,7 @@ def sync_detailed(
 
     Args:
         channel_id (int):
+        acknowledge_zero_routes (bool | Unset):  Default: False.
         body (NotificationChannelUpdate):
 
     Raises:
@@ -89,6 +99,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         channel_id=channel_id,
         body=body,
+        acknowledge_zero_routes=acknowledge_zero_routes,
     )
 
     response = client.get_httpx_client().request(
@@ -103,6 +114,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: NotificationChannelUpdate,
+    acknowledge_zero_routes: bool | Unset = False,
 ) -> HTTPValidationError | NotificationChannelResponse | None:
     """Update Channel
 
@@ -110,6 +122,7 @@ def sync(
 
     Args:
         channel_id (int):
+        acknowledge_zero_routes (bool | Unset):  Default: False.
         body (NotificationChannelUpdate):
 
     Raises:
@@ -124,6 +137,7 @@ def sync(
         channel_id=channel_id,
         client=client,
         body=body,
+        acknowledge_zero_routes=acknowledge_zero_routes,
     ).parsed
 
 
@@ -132,6 +146,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: NotificationChannelUpdate,
+    acknowledge_zero_routes: bool | Unset = False,
 ) -> Response[HTTPValidationError | NotificationChannelResponse]:
     """Update Channel
 
@@ -139,6 +154,7 @@ async def asyncio_detailed(
 
     Args:
         channel_id (int):
+        acknowledge_zero_routes (bool | Unset):  Default: False.
         body (NotificationChannelUpdate):
 
     Raises:
@@ -152,6 +168,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         channel_id=channel_id,
         body=body,
+        acknowledge_zero_routes=acknowledge_zero_routes,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -164,6 +181,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: NotificationChannelUpdate,
+    acknowledge_zero_routes: bool | Unset = False,
 ) -> HTTPValidationError | NotificationChannelResponse | None:
     """Update Channel
 
@@ -171,6 +189,7 @@ async def asyncio(
 
     Args:
         channel_id (int):
+        acknowledge_zero_routes (bool | Unset):  Default: False.
         body (NotificationChannelUpdate):
 
     Raises:
@@ -186,5 +205,6 @@ async def asyncio(
             channel_id=channel_id,
             client=client,
             body=body,
+            acknowledge_zero_routes=acknowledge_zero_routes,
         )
     ).parsed

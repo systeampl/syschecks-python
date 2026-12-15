@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -22,6 +21,7 @@ class ComponentCreate:
         geo_location_id (int | None | Unset):
         group_id (int | None | Unset):
         name (None | str | Unset):
+        show_incident_history (bool | Unset):  Default: True.
         show_latency (bool | Unset):  Default: True.
         show_uptime (bool | Unset):  Default: True.
         status (None | str | Unset):
@@ -33,6 +33,7 @@ class ComponentCreate:
     geo_location_id: int | None | Unset = UNSET
     group_id: int | None | Unset = UNSET
     name: None | str | Unset = UNSET
+    show_incident_history: bool | Unset = True
     show_latency: bool | Unset = True
     show_uptime: bool | Unset = True
     status: None | str | Unset = UNSET
@@ -75,6 +76,8 @@ class ComponentCreate:
         else:
             name = self.name
 
+        show_incident_history = self.show_incident_history
+
         show_latency = self.show_latency
 
         show_uptime = self.show_uptime
@@ -100,6 +103,8 @@ class ComponentCreate:
             field_dict["group_id"] = group_id
         if name is not UNSET:
             field_dict["name"] = name
+        if show_incident_history is not UNSET:
+            field_dict["show_incident_history"] = show_incident_history
         if show_latency is not UNSET:
             field_dict["show_latency"] = show_latency
         if show_uptime is not UNSET:
@@ -167,6 +172,8 @@ class ComponentCreate:
 
         name = _parse_name(d.pop("name", UNSET))
 
+        show_incident_history = d.pop("show_incident_history", UNSET)
+
         show_latency = d.pop("show_latency", UNSET)
 
         show_uptime = d.pop("show_uptime", UNSET)
@@ -187,6 +194,7 @@ class ComponentCreate:
             geo_location_id=geo_location_id,
             group_id=group_id,
             name=name,
+            show_incident_history=show_incident_history,
             show_latency=show_latency,
             show_uptime=show_uptime,
             status=status,

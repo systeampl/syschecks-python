@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from typing_extensions import Self
 
 from ..models.auth_method import AuthMethod
 from ..models.schedule_type import ScheduleType
@@ -109,7 +108,8 @@ class CheckUpdate:
         http_form_login_enabled (bool | None | Unset):
         http_form_login_success_text (None | str | Unset):
         http_form_login_url (None | str | Unset):
-        http_headers (CheckUpdateHttpHeadersType0 | None | Unset):
+        http_headers (CheckUpdateHttpHeadersType0 | None | Unset): Complete header set. For a stored name, null, '' or
+            '********' keeps the stored value; names left out are removed; {} removes all.
         http_method (None | str | Unset):
         interval (int | None | Unset):
         is_active (bool | None | Unset):

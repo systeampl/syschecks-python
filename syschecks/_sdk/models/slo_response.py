@@ -1,11 +1,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
-from typing_extensions import Self
 
 from ..types import UNSET, Unset
 
@@ -37,6 +36,7 @@ class SLOResponse:
         exhausted_alert_active (bool | Unset):  Default: False.
         last_computed_at (None | str | Unset):
         latency_threshold_ms (int | None | Unset):
+        meets_target (bool | None | Unset):
         updated_at (None | str | Unset):
         warn_alert_active (bool | Unset):  Default: False.
     """
@@ -62,6 +62,7 @@ class SLOResponse:
     exhausted_alert_active: bool | Unset = False
     last_computed_at: None | str | Unset = UNSET
     latency_threshold_ms: int | None | Unset = UNSET
+    meets_target: bool | None | Unset = UNSET
     updated_at: None | str | Unset = UNSET
     warn_alert_active: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -137,6 +138,12 @@ class SLOResponse:
         else:
             latency_threshold_ms = self.latency_threshold_ms
 
+        meets_target: bool | None | Unset
+        if isinstance(self.meets_target, Unset):
+            meets_target = UNSET
+        else:
+            meets_target = self.meets_target
+
         updated_at: None | str | Unset
         if isinstance(self.updated_at, Unset):
             updated_at = UNSET
@@ -181,6 +188,8 @@ class SLOResponse:
             field_dict["last_computed_at"] = last_computed_at
         if latency_threshold_ms is not UNSET:
             field_dict["latency_threshold_ms"] = latency_threshold_ms
+        if meets_target is not UNSET:
+            field_dict["meets_target"] = meets_target
         if updated_at is not UNSET:
             field_dict["updated_at"] = updated_at
         if warn_alert_active is not UNSET:
@@ -290,6 +299,15 @@ class SLOResponse:
             d.pop("latency_threshold_ms", UNSET)
         )
 
+        def _parse_meets_target(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        meets_target = _parse_meets_target(d.pop("meets_target", UNSET))
+
         def _parse_updated_at(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -323,6 +341,7 @@ class SLOResponse:
             exhausted_alert_active=exhausted_alert_active,
             last_computed_at=last_computed_at,
             latency_threshold_ms=latency_threshold_ms,
+            meets_target=meets_target,
             updated_at=updated_at,
             warn_alert_active=warn_alert_active,
         )
