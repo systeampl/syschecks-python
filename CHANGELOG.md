@@ -6,6 +6,8 @@ the public surface may change before `1.0`.
 
 ## [Unreleased]
 
+## [0.1.0a15] - 2026-12-21
+
 ### Added
 - **Run Now helpers** (`sc.checks`, sync and async):
   - `run_check_now(check_id)` returns the queued run (`CheckRunNowResponse`), now with
