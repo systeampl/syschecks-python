@@ -65,7 +65,7 @@ from syschecks import CheckRunWaitTimeout, RateLimitedError
 try:
     started = sc.checks.run_check_now(42)
 except RateLimitedError as exc:
-    print(f"{exc.detail} (try again in {exc.retry_after} s)")
+    print(exc.detail, exc.retry_after)  # the detail already says "Try again in N seconds."
 else:
     # locations is set for checks run by geo locations or private agents
     print(started.run_id, started.status, started.locations)
@@ -79,7 +79,9 @@ else:
 - `run_check_now(check_id)` queues the run (`POST /api/checks/{id}/run-now`) and returns it
   (`run_id`, `status`, `requested_at`, `deadline_at`, `locations`).
 - `get_check_run(check_id, run_id)` reads it once (`GET /api/checks/{id}/runs/{run_id}`).
-- `wait_for_check_run(check_id, run_id, timeout=240, poll_interval=3)` polls until the run is
+- `wait_for_check_run(check_id, run_id, timeout=240, poll_interval=3)` polls (never more often
+  than every 3 s: a smaller `poll_interval` is raised to 3, because the status endpoint allows 30
+  requests a minute) until the run is
   `succeeded`, `failed` or `timeout`, and raises `CheckRunWaitTimeout` (a `TimeoutError`
   carrying the last `run`) if it is still `queued`/`running` after `timeout` seconds. The server
   times a run out at its `deadline_at` (3 minutes for checks run by agents).

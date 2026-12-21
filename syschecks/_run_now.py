@@ -34,8 +34,10 @@ from ._sdk.models.http_validation_error import HTTPValidationError
 TERMINAL_STATUSES = frozenset({"succeeded", "failed", "timeout"})
 # The server times a run out at its deadline_at (3 minutes for checks run by agents).
 DEFAULT_WAIT_TIMEOUT = 240.0
-# GET /runs/{run_id} is limited to 30 requests a minute per user.
+# GET /runs/{run_id} is limited to 30 requests a minute per user: a shorter poll_interval is
+# raised to this floor, so a single wait never polls faster than 20 a minute.
 DEFAULT_POLL_INTERVAL = 3.0
+MIN_POLL_INTERVAL = 3.0
 
 _IN_SECONDS = re.compile(r"in (\d+) seconds")
 
@@ -151,6 +153,7 @@ def wait_for_check_run(
     timeout: float = DEFAULT_WAIT_TIMEOUT,
     poll_interval: float = DEFAULT_POLL_INTERVAL,
 ) -> CheckRunResponse:
+    poll_interval = max(poll_interval, MIN_POLL_INTERVAL)
     deadline = _monotonic() + timeout
     last = None
     while True:
@@ -178,6 +181,7 @@ async def await_for_check_run(
     timeout: float = DEFAULT_WAIT_TIMEOUT,
     poll_interval: float = DEFAULT_POLL_INTERVAL,
 ) -> CheckRunResponse:
+    poll_interval = max(poll_interval, MIN_POLL_INTERVAL)
     deadline = _monotonic() + timeout
     last = None
     while True:

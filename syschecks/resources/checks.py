@@ -248,7 +248,7 @@ class Checks:
         return _update_ssl_alerts.sync(client=self._client, check_id=check_id, ssl_alert_enabled=ssl_alert_enabled, ssl_alert_days=ssl_alert_days, ssl_alert_channel_ids=ssl_alert_channel_ids)
 
     def wait_for_check_run(self, check_id: int, run_id: str, *, timeout: float = DEFAULT_WAIT_TIMEOUT, poll_interval: float = DEFAULT_POLL_INTERVAL) -> CheckRunResponse:
-        """Poll a run until succeeded, failed or timeout; CheckRunWaitTimeout after `timeout` s."""
+        """Poll a run (every poll_interval s, at least 3) until terminal; CheckRunWaitTimeout after `timeout` s."""
         return _run_now.wait_for_check_run(self._client, check_id, run_id, timeout=timeout, poll_interval=poll_interval)
 
 
@@ -418,5 +418,5 @@ class AsyncChecks:
         return await _update_ssl_alerts.asyncio(client=self._client, check_id=check_id, ssl_alert_enabled=ssl_alert_enabled, ssl_alert_days=ssl_alert_days, ssl_alert_channel_ids=ssl_alert_channel_ids)
 
     async def wait_for_check_run(self, check_id: int, run_id: str, *, timeout: float = DEFAULT_WAIT_TIMEOUT, poll_interval: float = DEFAULT_POLL_INTERVAL) -> CheckRunResponse:
-        """Poll a run until succeeded, failed or timeout; CheckRunWaitTimeout after `timeout` s."""
+        """Poll a run (every poll_interval s, at least 3) until terminal; CheckRunWaitTimeout after `timeout` s."""
         return await _run_now.await_for_check_run(self._client, check_id, run_id, timeout=timeout, poll_interval=poll_interval)

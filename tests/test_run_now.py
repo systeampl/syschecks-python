@@ -207,6 +207,24 @@ def test_wait_for_check_run_backs_off_on_poll_429(fake_clock):
     assert fake_clock["sleeps"] == [10]
 
 
+@pytest.mark.parametrize("requested", [0, 0.5, 1, 2.9])
+def test_wait_for_check_run_never_polls_faster_than_the_floor(fake_clock, requested):
+    states = iter([_run("running"), _run("running"), _run("succeeded", result={"status": "up"})])
+    run = _client(lambda req: httpx.Response(200, json=next(states))).checks.wait_for_check_run(
+        42, RUN_ID, poll_interval=requested
+    )
+    assert run.status == "succeeded"
+    assert fake_clock["sleeps"] == [_run_now.MIN_POLL_INTERVAL] * 2
+
+
+def test_wait_keeps_polling_through_repeated_poll_429s(fake_clock):
+    limited = httpx.Response(429, json={"detail": "Rate limit exceeded: 30 per 1 minute"}, headers={"Retry-After": "5"})
+    responses = iter([limited, limited, httpx.Response(200, json=_run("succeeded", result={"status": "up"}))])
+    run = _client(lambda req: next(responses)).checks.wait_for_check_run(42, RUN_ID)
+    assert run.status == "succeeded"
+    assert fake_clock["sleeps"] == [5, 5]
+
+
 def test_wait_for_check_run_times_out_with_last_run(fake_clock):
     handler = lambda req: httpx.Response(200, json=_run("running"))  # noqa: E731
     with pytest.raises(CheckRunWaitTimeout) as exc:
@@ -233,7 +251,7 @@ def test_async_run_now_and_wait(fake_clock):
     started, run = asyncio.run(scenario())
     assert started.locations == 3
     assert run.status == "succeeded"
-    assert fake_clock["sleeps"] == [1]
+    assert fake_clock["sleeps"] == [3]  # poll_interval=1 is raised to the 3 s floor
 
 
 def test_async_run_check_now_429():

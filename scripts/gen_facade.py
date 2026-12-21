@@ -249,7 +249,7 @@ RUN_NOW_SYNC = """\
         return _run_now.run_check_now(self._client, check_id)
 
     def wait_for_check_run(self, check_id: int, run_id: str, *, timeout: float = DEFAULT_WAIT_TIMEOUT, poll_interval: float = DEFAULT_POLL_INTERVAL) -> CheckRunResponse:
-        \"\"\"Poll a run until succeeded, failed or timeout; CheckRunWaitTimeout after `timeout` s.\"\"\"
+        \"\"\"Poll a run (every poll_interval s, at least 3) until terminal; CheckRunWaitTimeout after `timeout` s.\"\"\"
         return _run_now.wait_for_check_run(self._client, check_id, run_id, timeout=timeout, poll_interval=poll_interval)
 """
 RUN_NOW_ASYNC = """\
@@ -262,7 +262,7 @@ RUN_NOW_ASYNC = """\
         return await _run_now.arun_check_now(self._client, check_id)
 
     async def wait_for_check_run(self, check_id: int, run_id: str, *, timeout: float = DEFAULT_WAIT_TIMEOUT, poll_interval: float = DEFAULT_POLL_INTERVAL) -> CheckRunResponse:
-        \"\"\"Poll a run until succeeded, failed or timeout; CheckRunWaitTimeout after `timeout` s.\"\"\"
+        \"\"\"Poll a run (every poll_interval s, at least 3) until terminal; CheckRunWaitTimeout after `timeout` s.\"\"\"
         return await _run_now.await_for_check_run(self._client, check_id, run_id, timeout=timeout, poll_interval=poll_interval)
 """
 

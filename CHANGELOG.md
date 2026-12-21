@@ -14,7 +14,9 @@ the public surface may change before `1.0`.
   - `get_check_run(check_id, run_id)` reads the run.
   - `wait_for_check_run(check_id, run_id, *, timeout=240, poll_interval=3)` polls until
     `succeeded`, `failed` or `timeout`; raises `CheckRunWaitTimeout` (a `TimeoutError` with the
-    last `run`) when the run is still pending after `timeout` seconds.
+    last `run`) when the run is still pending after `timeout` seconds. `poll_interval` has a floor
+    of 3 s (`MIN_POLL_INTERVAL`; the status endpoint allows 30 requests a minute); a poll that gets
+    HTTP 429 waits `Retry-After` and keeps polling until the timeout.
 - `RateLimitedError` (subclass of `SyschecksError`, exported from `syschecks`): raised on HTTP 429
   by these methods, with `retry_after` (seconds, from `Retry-After`) and the server's `detail`.
   Covers the per-check cooldown, a pending run, and the per-user (5/min) and per-organization
