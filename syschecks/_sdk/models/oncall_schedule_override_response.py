@@ -15,28 +15,32 @@ T = TypeVar("T", bound="OncallScheduleOverrideResponse")
 class OncallScheduleOverrideResponse:
     """
     Attributes:
-        created_by_id (int):
         id (int):
         user_id (int):
+        created_by_id (int | None | Unset):
         end_time (None | str | Unset):
         reason (None | str | Unset):
         start_time (None | str | Unset):
     """
 
-    created_by_id: int
     id: int
     user_id: int
+    created_by_id: int | None | Unset = UNSET
     end_time: None | str | Unset = UNSET
     reason: None | str | Unset = UNSET
     start_time: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        created_by_id = self.created_by_id
-
         id = self.id
 
         user_id = self.user_id
+
+        created_by_id: int | None | Unset
+        if isinstance(self.created_by_id, Unset):
+            created_by_id = UNSET
+        else:
+            created_by_id = self.created_by_id
 
         end_time: None | str | Unset
         if isinstance(self.end_time, Unset):
@@ -60,11 +64,12 @@ class OncallScheduleOverrideResponse:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "created_by_id": created_by_id,
                 "id": id,
                 "user_id": user_id,
             }
         )
+        if created_by_id is not UNSET:
+            field_dict["created_by_id"] = created_by_id
         if end_time is not UNSET:
             field_dict["end_time"] = end_time
         if reason is not UNSET:
@@ -77,11 +82,18 @@ class OncallScheduleOverrideResponse:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
-        created_by_id = d.pop("created_by_id")
-
         id = d.pop("id")
 
         user_id = d.pop("user_id")
+
+        def _parse_created_by_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        created_by_id = _parse_created_by_id(d.pop("created_by_id", UNSET))
 
         def _parse_end_time(data: object) -> None | str | Unset:
             if data is None:
@@ -111,9 +123,9 @@ class OncallScheduleOverrideResponse:
         start_time = _parse_start_time(d.pop("start_time", UNSET))
 
         oncall_schedule_override_response = cls(
-            created_by_id=created_by_id,
             id=id,
             user_id=user_id,
+            created_by_id=created_by_id,
             end_time=end_time,
             reason=reason,
             start_time=start_time,

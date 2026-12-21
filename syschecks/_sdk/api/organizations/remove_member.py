@@ -7,13 +7,21 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     org_id: int,
     user_id: int,
+    *,
+    force: bool | Unset = False,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["force"] = force
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
@@ -21,6 +29,7 @@ def _get_kwargs(
             org_id=quote(str(org_id), safe=""),
             user_id=quote(str(user_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -60,6 +69,7 @@ def sync_detailed(
     user_id: int,
     *,
     client: AuthenticatedClient,
+    force: bool | Unset = False,
 ) -> Response[Any | HTTPValidationError]:
     """Remove Member
 
@@ -68,6 +78,7 @@ def sync_detailed(
     Args:
         org_id (int):
         user_id (int):
+        force (bool | Unset): Superadmin only: remove the payer anyway (audited) Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -80,6 +91,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         org_id=org_id,
         user_id=user_id,
+        force=force,
     )
 
     response = client.get_httpx_client().request(
@@ -94,6 +106,7 @@ def sync(
     user_id: int,
     *,
     client: AuthenticatedClient,
+    force: bool | Unset = False,
 ) -> Any | HTTPValidationError | None:
     """Remove Member
 
@@ -102,6 +115,7 @@ def sync(
     Args:
         org_id (int):
         user_id (int):
+        force (bool | Unset): Superadmin only: remove the payer anyway (audited) Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -115,6 +129,7 @@ def sync(
         org_id=org_id,
         user_id=user_id,
         client=client,
+        force=force,
     ).parsed
 
 
@@ -123,6 +138,7 @@ async def asyncio_detailed(
     user_id: int,
     *,
     client: AuthenticatedClient,
+    force: bool | Unset = False,
 ) -> Response[Any | HTTPValidationError]:
     """Remove Member
 
@@ -131,6 +147,7 @@ async def asyncio_detailed(
     Args:
         org_id (int):
         user_id (int):
+        force (bool | Unset): Superadmin only: remove the payer anyway (audited) Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,6 +160,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         org_id=org_id,
         user_id=user_id,
+        force=force,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -155,6 +173,7 @@ async def asyncio(
     user_id: int,
     *,
     client: AuthenticatedClient,
+    force: bool | Unset = False,
 ) -> Any | HTTPValidationError | None:
     """Remove Member
 
@@ -163,6 +182,7 @@ async def asyncio(
     Args:
         org_id (int):
         user_id (int):
+        force (bool | Unset): Superadmin only: remove the payer anyway (audited) Default: False.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -177,5 +197,6 @@ async def asyncio(
             org_id=org_id,
             user_id=user_id,
             client=client,
+            force=force,
         )
     ).parsed

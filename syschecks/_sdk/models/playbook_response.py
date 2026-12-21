@@ -6,6 +6,8 @@ from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
 if TYPE_CHECKING:
     from ..models.playbook_response_trigger_conditions_type_0 import (
         PlaybookResponseTriggerConditionsType0,
@@ -20,7 +22,6 @@ class PlaybookResponse:
     """
     Attributes:
         created_at (str):
-        created_by_id (int):
         description (None | str):
         id (int):
         is_active (bool):
@@ -32,10 +33,10 @@ class PlaybookResponse:
         trigger_conditions (None | PlaybookResponseTriggerConditionsType0):
         trigger_type (str):
         updated_at (str):
+        created_by_id (int | None | Unset):
     """
 
     created_at: str
-    created_by_id: int
     description: None | str
     id: int
     is_active: bool
@@ -47,6 +48,7 @@ class PlaybookResponse:
     trigger_conditions: None | PlaybookResponseTriggerConditionsType0
     trigger_type: str
     updated_at: str
+    created_by_id: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -55,8 +57,6 @@ class PlaybookResponse:
         )
 
         created_at = self.created_at
-
-        created_by_id = self.created_by_id
 
         description: None | str
         description = self.description
@@ -86,12 +86,17 @@ class PlaybookResponse:
 
         updated_at = self.updated_at
 
+        created_by_id: int | None | Unset
+        if isinstance(self.created_by_id, Unset):
+            created_by_id = UNSET
+        else:
+            created_by_id = self.created_by_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "created_at": created_at,
-                "created_by_id": created_by_id,
                 "description": description,
                 "id": id,
                 "is_active": is_active,
@@ -105,6 +110,8 @@ class PlaybookResponse:
                 "updated_at": updated_at,
             }
         )
+        if created_by_id is not UNSET:
+            field_dict["created_by_id"] = created_by_id
 
         return field_dict
 
@@ -116,8 +123,6 @@ class PlaybookResponse:
 
         d = dict(src_dict)
         created_at = d.pop("created_at")
-
-        created_by_id = d.pop("created_by_id")
 
         def _parse_description(data: object) -> None | str:
             if data is None:
@@ -168,9 +173,17 @@ class PlaybookResponse:
 
         updated_at = d.pop("updated_at")
 
+        def _parse_created_by_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        created_by_id = _parse_created_by_id(d.pop("created_by_id", UNSET))
+
         playbook_response = cls(
             created_at=created_at,
-            created_by_id=created_by_id,
             description=description,
             id=id,
             is_active=is_active,
@@ -182,6 +195,7 @@ class PlaybookResponse:
             trigger_conditions=trigger_conditions,
             trigger_type=trigger_type,
             updated_at=updated_at,
+            created_by_id=created_by_id,
         )
 
         playbook_response.additional_properties = d

@@ -96,6 +96,9 @@ from .cloud_provider_status_item import CloudProviderStatusItem
 from .cloud_provider_status_item_scheduled_maintenances_item import (
     CloudProviderStatusItemScheduledMaintenancesItem,
 )
+from .cloud_status_event import CloudStatusEvent
+from .cloud_status_history_response import CloudStatusHistoryResponse
+from .cloud_status_incident_ref import CloudStatusIncidentRef
 from .cloud_subscription_upsert import CloudSubscriptionUpsert
 from .component_create import ComponentCreate
 from .component_edit import ComponentEdit
@@ -241,6 +244,7 @@ from .project_response import ProjectResponse
 from .project_role import ProjectRole
 from .project_update import ProjectUpdate
 from .report_generate_request import ReportGenerateRequest
+from .report_generate_request_period import ReportGenerateRequestPeriod
 from .report_response import ReportResponse
 from .report_status_response import ReportStatusResponse
 from .resource_assign import ResourceAssign
@@ -249,8 +253,10 @@ from .schedule_create import ScheduleCreate
 from .schedule_type import ScheduleType
 from .schedule_update import ScheduleUpdate
 from .scheduled_report_create import ScheduledReportCreate
+from .scheduled_report_create_period import ScheduledReportCreatePeriod
 from .scheduled_report_response import ScheduledReportResponse
 from .scheduled_report_update import ScheduledReportUpdate
+from .scheduled_report_update_period_type_0 import ScheduledReportUpdatePeriodType0
 from .service_create import ServiceCreate
 from .service_create_metadata_json_type_0 import ServiceCreateMetadataJsonType0
 from .service_dependency_ref import ServiceDependencyRef
@@ -366,6 +372,9 @@ __all__ = (
     "CloudIncident",
     "CloudProviderStatusItem",
     "CloudProviderStatusItemScheduledMaintenancesItem",
+    "CloudStatusEvent",
+    "CloudStatusHistoryResponse",
+    "CloudStatusIncidentRef",
     "CloudSubscriptionUpsert",
     "ComponentCreate",
     "ComponentEdit",
@@ -481,6 +490,7 @@ __all__ = (
     "ProjectRole",
     "ProjectUpdate",
     "ReportGenerateRequest",
+    "ReportGenerateRequestPeriod",
     "ReportResponse",
     "ReportStatusResponse",
     "ResourceAssign",
@@ -496,8 +506,10 @@ __all__ = (
     "ScheduleType",
     "ScheduleUpdate",
     "ScheduledReportCreate",
+    "ScheduledReportCreatePeriod",
     "ScheduledReportResponse",
     "ScheduledReportUpdate",
+    "ScheduledReportUpdatePeriodType0",
     "ServiceCreate",
     "ServiceCreateMetadataJsonType0",
     "ServiceDependencyRef",

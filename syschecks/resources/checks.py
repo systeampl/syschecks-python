@@ -50,7 +50,6 @@ from .._sdk.api.checks import get_check_logs as _get_check_logs
 from .._sdk.api.checks import get_check_pagespeed_history as _get_check_pagespeed_history
 from .._sdk.api.checks import get_check_preferences as _get_check_preferences
 from .._sdk.api.checks import get_check_provider_dependencies as _get_check_provider_dependencies
-from .._sdk.api.checks import get_check_run as _get_check_run
 from .._sdk.api.checks import get_check_sla as _get_check_sla
 from .._sdk.api.checks import get_check_slo as _get_check_slo
 from .._sdk.api.checks import get_check_stats as _get_check_stats
@@ -69,7 +68,6 @@ from .._sdk.api.checks import refresh_check_slo as _refresh_check_slo
 from .._sdk.api.checks import remove_check as _remove_check
 from .._sdk.api.checks import remove_check_dependency as _remove_check_dependency
 from .._sdk.api.checks import resolve_check_incident as _resolve_check_incident
-from .._sdk.api.checks import run_check_now as _run_check_now
 from .._sdk.api.checks import send_test_alert as _send_test_alert
 from .._sdk.api.checks import set_check_channels as _set_check_channels
 from .._sdk.api.checks import update_check as _update_check
@@ -80,6 +78,8 @@ from .._sdk.api.checks import update_dns_hijack_alerts as _update_dns_hijack_ale
 from .._sdk.api.checks import update_dns_multi_record as _update_dns_multi_record
 from .._sdk.api.checks import update_domain_alerts as _update_domain_alerts
 from .._sdk.api.checks import update_ssl_alerts as _update_ssl_alerts
+from .. import _run_now
+from .._run_now import DEFAULT_POLL_INTERVAL, DEFAULT_WAIT_TIMEOUT
 
 
 class Checks:
@@ -156,7 +156,8 @@ class Checks:
         return _get_check_provider_dependencies.sync(client=self._client, check_id=check_id)
 
     def get_check_run(self, check_id: int, run_id: str) -> CheckRunResponse | HTTPValidationError | None:
-        return _get_check_run.sync(client=self._client, check_id=check_id, run_id=run_id)
+        """Read a Run Now run. Raises RateLimitedError (retry_after) on 429."""
+        return _run_now.get_check_run(self._client, check_id, run_id)
 
     def get_check_sla(self, check_id: int) -> Any | HTTPValidationError | None:
         return _get_check_sla.sync(client=self._client, check_id=check_id)
@@ -213,7 +214,8 @@ class Checks:
         return _resolve_check_incident.sync(client=self._client, check_id=check_id, log_id=log_id)
 
     def run_check_now(self, check_id: int) -> CheckRunNowResponse | HTTPValidationError | None:
-        return _run_check_now.sync(client=self._client, check_id=check_id)
+        """Queue an immediate run. Raises RateLimitedError (retry_after) on 429."""
+        return _run_now.run_check_now(self._client, check_id)
 
     def send_test_alert(self, check_id: int, *, body: TestAlertRequest) -> Any | HTTPValidationError | None:
         return _send_test_alert.sync(client=self._client, check_id=check_id, body=body)
@@ -244,6 +246,10 @@ class Checks:
 
     def update_ssl_alerts(self, check_id: int, *, ssl_alert_enabled: bool, ssl_alert_days: str | Unset = '30,14,3', ssl_alert_channel_ids: str | Unset | None = UNSET) -> Any | HTTPValidationError | None:
         return _update_ssl_alerts.sync(client=self._client, check_id=check_id, ssl_alert_enabled=ssl_alert_enabled, ssl_alert_days=ssl_alert_days, ssl_alert_channel_ids=ssl_alert_channel_ids)
+
+    def wait_for_check_run(self, check_id: int, run_id: str, *, timeout: float = DEFAULT_WAIT_TIMEOUT, poll_interval: float = DEFAULT_POLL_INTERVAL) -> CheckRunResponse:
+        """Poll a run until succeeded, failed or timeout; CheckRunWaitTimeout after `timeout` s."""
+        return _run_now.wait_for_check_run(self._client, check_id, run_id, timeout=timeout, poll_interval=poll_interval)
 
 
 class AsyncChecks:
@@ -320,7 +326,8 @@ class AsyncChecks:
         return await _get_check_provider_dependencies.asyncio(client=self._client, check_id=check_id)
 
     async def get_check_run(self, check_id: int, run_id: str) -> CheckRunResponse | HTTPValidationError | None:
-        return await _get_check_run.asyncio(client=self._client, check_id=check_id, run_id=run_id)
+        """Read a Run Now run. Raises RateLimitedError (retry_after) on 429."""
+        return await _run_now.aget_check_run(self._client, check_id, run_id)
 
     async def get_check_sla(self, check_id: int) -> Any | HTTPValidationError | None:
         return await _get_check_sla.asyncio(client=self._client, check_id=check_id)
@@ -377,7 +384,8 @@ class AsyncChecks:
         return await _resolve_check_incident.asyncio(client=self._client, check_id=check_id, log_id=log_id)
 
     async def run_check_now(self, check_id: int) -> CheckRunNowResponse | HTTPValidationError | None:
-        return await _run_check_now.asyncio(client=self._client, check_id=check_id)
+        """Queue an immediate run. Raises RateLimitedError (retry_after) on 429."""
+        return await _run_now.arun_check_now(self._client, check_id)
 
     async def send_test_alert(self, check_id: int, *, body: TestAlertRequest) -> Any | HTTPValidationError | None:
         return await _send_test_alert.asyncio(client=self._client, check_id=check_id, body=body)
@@ -408,3 +416,7 @@ class AsyncChecks:
 
     async def update_ssl_alerts(self, check_id: int, *, ssl_alert_enabled: bool, ssl_alert_days: str | Unset = '30,14,3', ssl_alert_channel_ids: str | Unset | None = UNSET) -> Any | HTTPValidationError | None:
         return await _update_ssl_alerts.asyncio(client=self._client, check_id=check_id, ssl_alert_enabled=ssl_alert_enabled, ssl_alert_days=ssl_alert_days, ssl_alert_channel_ids=ssl_alert_channel_ids)
+
+    async def wait_for_check_run(self, check_id: int, run_id: str, *, timeout: float = DEFAULT_WAIT_TIMEOUT, poll_interval: float = DEFAULT_POLL_INTERVAL) -> CheckRunResponse:
+        """Poll a run until succeeded, failed or timeout; CheckRunWaitTimeout after `timeout` s."""
+        return await _run_now.await_for_check_run(self._client, check_id, run_id, timeout=timeout, poll_interval=poll_interval)

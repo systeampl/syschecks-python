@@ -6,6 +6,9 @@ from typing import Any, Self, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.scheduled_report_update_period_type_0 import (
+    ScheduledReportUpdatePeriodType0,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ScheduledReportUpdate")
@@ -19,7 +22,7 @@ class ScheduledReportUpdate:
         format_ (None | str | Unset):
         is_active (bool | None | Unset):
         name (None | str | Unset):
-        period (None | str | Unset):
+        period (None | ScheduledReportUpdatePeriodType0 | Unset):
         schedule (None | str | Unset):
         scope (None | str | Unset):
         scope_check_ids (list[int] | None | Unset):
@@ -33,7 +36,7 @@ class ScheduledReportUpdate:
     format_: None | str | Unset = UNSET
     is_active: bool | None | Unset = UNSET
     name: None | str | Unset = UNSET
-    period: None | str | Unset = UNSET
+    period: None | ScheduledReportUpdatePeriodType0 | Unset = UNSET
     schedule: None | str | Unset = UNSET
     scope: None | str | Unset = UNSET
     scope_check_ids: list[int] | None | Unset = UNSET
@@ -71,6 +74,8 @@ class ScheduledReportUpdate:
         period: None | str | Unset
         if isinstance(self.period, Unset):
             period = UNSET
+        elif isinstance(self.period, ScheduledReportUpdatePeriodType0):
+            period = self.period.value
         else:
             period = self.period
 
@@ -192,12 +197,22 @@ class ScheduledReportUpdate:
 
         name = _parse_name(d.pop("name", UNSET))
 
-        def _parse_period(data: object) -> None | str | Unset:
+        def _parse_period(
+            data: object,
+        ) -> None | ScheduledReportUpdatePeriodType0 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
-            return cast(None | str | Unset, data)
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                period_type_0 = ScheduledReportUpdatePeriodType0(data)
+
+                return period_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ScheduledReportUpdatePeriodType0 | Unset, data)
 
         period = _parse_period(d.pop("period", UNSET))
 

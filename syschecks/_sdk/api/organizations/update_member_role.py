@@ -9,7 +9,7 @@ from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
 from ...models.membership_response import MembershipResponse
 from ...models.membership_update import MembershipUpdate
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
@@ -17,8 +17,15 @@ def _get_kwargs(
     user_id: int,
     *,
     body: MembershipUpdate,
+    force: bool | Unset = False,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["force"] = force
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "put",
@@ -26,6 +33,7 @@ def _get_kwargs(
             org_id=quote(str(org_id), safe=""),
             user_id=quote(str(user_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -72,6 +80,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     body: MembershipUpdate,
+    force: bool | Unset = False,
 ) -> Response[HTTPValidationError | MembershipResponse]:
     """Update Member Role
 
@@ -80,6 +89,7 @@ def sync_detailed(
     Args:
         org_id (int):
         user_id (int):
+        force (bool | Unset): Superadmin only: demote the payer anyway (audited) Default: False.
         body (MembershipUpdate):
 
     Raises:
@@ -94,6 +104,7 @@ def sync_detailed(
         org_id=org_id,
         user_id=user_id,
         body=body,
+        force=force,
     )
 
     response = client.get_httpx_client().request(
@@ -109,6 +120,7 @@ def sync(
     *,
     client: AuthenticatedClient,
     body: MembershipUpdate,
+    force: bool | Unset = False,
 ) -> HTTPValidationError | MembershipResponse | None:
     """Update Member Role
 
@@ -117,6 +129,7 @@ def sync(
     Args:
         org_id (int):
         user_id (int):
+        force (bool | Unset): Superadmin only: demote the payer anyway (audited) Default: False.
         body (MembershipUpdate):
 
     Raises:
@@ -132,6 +145,7 @@ def sync(
         user_id=user_id,
         client=client,
         body=body,
+        force=force,
     ).parsed
 
 
@@ -141,6 +155,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     body: MembershipUpdate,
+    force: bool | Unset = False,
 ) -> Response[HTTPValidationError | MembershipResponse]:
     """Update Member Role
 
@@ -149,6 +164,7 @@ async def asyncio_detailed(
     Args:
         org_id (int):
         user_id (int):
+        force (bool | Unset): Superadmin only: demote the payer anyway (audited) Default: False.
         body (MembershipUpdate):
 
     Raises:
@@ -163,6 +179,7 @@ async def asyncio_detailed(
         org_id=org_id,
         user_id=user_id,
         body=body,
+        force=force,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -176,6 +193,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     body: MembershipUpdate,
+    force: bool | Unset = False,
 ) -> HTTPValidationError | MembershipResponse | None:
     """Update Member Role
 
@@ -184,6 +202,7 @@ async def asyncio(
     Args:
         org_id (int):
         user_id (int):
+        force (bool | Unset): Superadmin only: demote the payer anyway (audited) Default: False.
         body (MembershipUpdate):
 
     Raises:
@@ -200,5 +219,6 @@ async def asyncio(
             user_id=user_id,
             client=client,
             body=body,
+            force=force,
         )
     ).parsed
