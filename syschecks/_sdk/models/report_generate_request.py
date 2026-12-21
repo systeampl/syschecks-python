@@ -6,6 +6,7 @@ from typing import Any, Self, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.report_generate_request_period import ReportGenerateRequestPeriod
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ReportGenerateRequest")
@@ -18,7 +19,7 @@ class ReportGenerateRequest:
         scope (str):
         scope_id (int):
         format_ (str | Unset):  Default: 'pdf'.
-        period (str | Unset):  Default: '30d'.
+        period (ReportGenerateRequestPeriod | Unset):  Default: ReportGenerateRequestPeriod.VALUE_2.
         scope_check_ids (list[int] | None | Unset):
         sections (list[str] | None | Unset):
         timezone (None | str | Unset):  Default: 'UTC'.
@@ -27,7 +28,7 @@ class ReportGenerateRequest:
     scope: str
     scope_id: int
     format_: str | Unset = "pdf"
-    period: str | Unset = "30d"
+    period: ReportGenerateRequestPeriod | Unset = ReportGenerateRequestPeriod.VALUE_2
     scope_check_ids: list[int] | None | Unset = UNSET
     sections: list[str] | None | Unset = UNSET
     timezone: None | str | Unset = "UTC"
@@ -40,7 +41,9 @@ class ReportGenerateRequest:
 
         format_ = self.format_
 
-        period = self.period
+        period: str | Unset = UNSET
+        if not isinstance(self.period, Unset):
+            period = self.period.value
 
         scope_check_ids: list[int] | None | Unset
         if isinstance(self.scope_check_ids, Unset):
@@ -96,7 +99,12 @@ class ReportGenerateRequest:
 
         format_ = d.pop("format", UNSET)
 
-        period = d.pop("period", UNSET)
+        _period = d.pop("period", UNSET)
+        period: ReportGenerateRequestPeriod | Unset
+        if isinstance(_period, Unset):
+            period = UNSET
+        else:
+            period = ReportGenerateRequestPeriod(_period)
 
         def _parse_scope_check_ids(data: object) -> list[int] | None | Unset:
             if data is None:

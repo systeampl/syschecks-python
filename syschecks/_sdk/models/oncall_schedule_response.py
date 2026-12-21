@@ -28,7 +28,6 @@ T = TypeVar("T", bound="OncallScheduleResponse")
 class OncallScheduleResponse:
     """
     Attributes:
-        created_by_id (int):
         id (int):
         is_active (bool):
         name (str):
@@ -36,6 +35,7 @@ class OncallScheduleResponse:
         rotation_type (str):
         timezone (str):
         created_at (None | str | Unset):
+        created_by_id (int | None | Unset):
         current_oncall (None | OncallScheduleCurrentUserResponse | Unset):
         layers (list[OncallScheduleLayerResponse] | Unset):
         overrides (list[OncallScheduleOverrideResponse] | None | Unset):
@@ -49,7 +49,6 @@ class OncallScheduleResponse:
         updated_at (None | str | Unset):
     """
 
-    created_by_id: int
     id: int
     is_active: bool
     name: str
@@ -57,6 +56,7 @@ class OncallScheduleResponse:
     rotation_type: str
     timezone: str
     created_at: None | str | Unset = UNSET
+    created_by_id: int | None | Unset = UNSET
     current_oncall: None | OncallScheduleCurrentUserResponse | Unset = UNSET
     layers: list[OncallScheduleLayerResponse] | Unset = UNSET
     overrides: list[OncallScheduleOverrideResponse] | None | Unset = UNSET
@@ -75,8 +75,6 @@ class OncallScheduleResponse:
             OncallScheduleCurrentUserResponse,
         )
 
-        created_by_id = self.created_by_id
-
         id = self.id
 
         is_active = self.is_active
@@ -94,6 +92,12 @@ class OncallScheduleResponse:
             created_at = UNSET
         else:
             created_at = self.created_at
+
+        created_by_id: int | None | Unset
+        if isinstance(self.created_by_id, Unset):
+            created_by_id = UNSET
+        else:
+            created_by_id = self.created_by_id
 
         current_oncall: dict[str, Any] | None | Unset
         if isinstance(self.current_oncall, Unset):
@@ -175,7 +179,6 @@ class OncallScheduleResponse:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "created_by_id": created_by_id,
                 "id": id,
                 "is_active": is_active,
                 "name": name,
@@ -186,6 +189,8 @@ class OncallScheduleResponse:
         )
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
+        if created_by_id is not UNSET:
+            field_dict["created_by_id"] = created_by_id
         if current_oncall is not UNSET:
             field_dict["current_oncall"] = current_oncall
         if layers is not UNSET:
@@ -225,8 +230,6 @@ class OncallScheduleResponse:
         )
 
         d = dict(src_dict)
-        created_by_id = d.pop("created_by_id")
-
         id = d.pop("id")
 
         is_active = d.pop("is_active")
@@ -247,6 +250,15 @@ class OncallScheduleResponse:
             return cast(None | str | Unset, data)
 
         created_at = _parse_created_at(d.pop("created_at", UNSET))
+
+        def _parse_created_by_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        created_by_id = _parse_created_by_id(d.pop("created_by_id", UNSET))
 
         def _parse_current_oncall(
             data: object,
@@ -379,7 +391,6 @@ class OncallScheduleResponse:
         updated_at = _parse_updated_at(d.pop("updated_at", UNSET))
 
         oncall_schedule_response = cls(
-            created_by_id=created_by_id,
             id=id,
             is_active=is_active,
             name=name,
@@ -387,6 +398,7 @@ class OncallScheduleResponse:
             rotation_type=rotation_type,
             timezone=timezone,
             created_at=created_at,
+            created_by_id=created_by_id,
             current_oncall=current_oncall,
             layers=layers,
             overrides=overrides,

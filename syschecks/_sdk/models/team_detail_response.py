@@ -19,7 +19,6 @@ T = TypeVar("T", bound="TeamDetailResponse")
 class TeamDetailResponse:
     """
     Attributes:
-        created_by_id (int):
         id (int):
         integration_key_count (int):
         is_active (bool):
@@ -32,11 +31,11 @@ class TeamDetailResponse:
         schedule_count (int):
         slug (str):
         created_at (None | str | Unset):
+        created_by_id (int | None | Unset):
         description (None | str | Unset):
         updated_at (None | str | Unset):
     """
 
-    created_by_id: int
     id: int
     integration_key_count: int
     is_active: bool
@@ -49,13 +48,12 @@ class TeamDetailResponse:
     schedule_count: int
     slug: str
     created_at: None | str | Unset = UNSET
+    created_by_id: int | None | Unset = UNSET
     description: None | str | Unset = UNSET
     updated_at: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        created_by_id = self.created_by_id
-
         id = self.id
 
         integration_key_count = self.integration_key_count
@@ -87,6 +85,12 @@ class TeamDetailResponse:
         else:
             created_at = self.created_at
 
+        created_by_id: int | None | Unset
+        if isinstance(self.created_by_id, Unset):
+            created_by_id = UNSET
+        else:
+            created_by_id = self.created_by_id
+
         description: None | str | Unset
         if isinstance(self.description, Unset):
             description = UNSET
@@ -103,7 +107,6 @@ class TeamDetailResponse:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
-                "created_by_id": created_by_id,
                 "id": id,
                 "integration_key_count": integration_key_count,
                 "is_active": is_active,
@@ -119,6 +122,8 @@ class TeamDetailResponse:
         )
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
+        if created_by_id is not UNSET:
+            field_dict["created_by_id"] = created_by_id
         if description is not UNSET:
             field_dict["description"] = description
         if updated_at is not UNSET:
@@ -131,8 +136,6 @@ class TeamDetailResponse:
         from ..models.team_member_response import TeamMemberResponse
 
         d = dict(src_dict)
-        created_by_id = d.pop("created_by_id")
-
         id = d.pop("id")
 
         integration_key_count = d.pop("integration_key_count")
@@ -169,6 +172,15 @@ class TeamDetailResponse:
 
         created_at = _parse_created_at(d.pop("created_at", UNSET))
 
+        def _parse_created_by_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        created_by_id = _parse_created_by_id(d.pop("created_by_id", UNSET))
+
         def _parse_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -188,7 +200,6 @@ class TeamDetailResponse:
         updated_at = _parse_updated_at(d.pop("updated_at", UNSET))
 
         team_detail_response = cls(
-            created_by_id=created_by_id,
             id=id,
             integration_key_count=integration_key_count,
             is_active=is_active,
@@ -201,6 +212,7 @@ class TeamDetailResponse:
             schedule_count=schedule_count,
             slug=slug,
             created_at=created_at,
+            created_by_id=created_by_id,
             description=description,
             updated_at=updated_at,
         )

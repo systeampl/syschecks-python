@@ -143,14 +143,14 @@ class Organizations:
     def list_project_members(self, org_id: int, project_id: int) -> HTTPValidationError | list[ProjectMembershipResponse] | None:
         return _list_project_members.sync(client=self._client, org_id=org_id, project_id=project_id)
 
-    def remove_member(self, org_id: int, user_id: int) -> Any | HTTPValidationError | None:
-        return _remove_member.sync(client=self._client, org_id=org_id, user_id=user_id)
+    def remove_member(self, org_id: int, user_id: int, *, force: bool | Unset = False) -> Any | HTTPValidationError | None:
+        return _remove_member.sync(client=self._client, org_id=org_id, user_id=user_id, force=force)
 
     def remove_project_member(self, org_id: int, project_id: int, user_id: int) -> Any | HTTPValidationError | None:
         return _remove_project_member.sync(client=self._client, org_id=org_id, project_id=project_id, user_id=user_id)
 
-    def update_member_role(self, org_id: int, user_id: int, *, body: MembershipUpdate) -> HTTPValidationError | MembershipResponse | None:
-        return _update_member_role.sync(client=self._client, org_id=org_id, user_id=user_id, body=body)
+    def update_member_role(self, org_id: int, user_id: int, *, body: MembershipUpdate, force: bool | Unset = False) -> HTTPValidationError | MembershipResponse | None:
+        return _update_member_role.sync(client=self._client, org_id=org_id, user_id=user_id, body=body, force=force)
 
     def update_organization(self, org_id: int, *, body: OrganizationUpdate) -> HTTPValidationError | OrganizationWithPlanResponse | None:
         return _update_organization.sync(client=self._client, org_id=org_id, body=body)
@@ -247,14 +247,14 @@ class AsyncOrganizations:
     async def list_project_members(self, org_id: int, project_id: int) -> HTTPValidationError | list[ProjectMembershipResponse] | None:
         return await _list_project_members.asyncio(client=self._client, org_id=org_id, project_id=project_id)
 
-    async def remove_member(self, org_id: int, user_id: int) -> Any | HTTPValidationError | None:
-        return await _remove_member.asyncio(client=self._client, org_id=org_id, user_id=user_id)
+    async def remove_member(self, org_id: int, user_id: int, *, force: bool | Unset = False) -> Any | HTTPValidationError | None:
+        return await _remove_member.asyncio(client=self._client, org_id=org_id, user_id=user_id, force=force)
 
     async def remove_project_member(self, org_id: int, project_id: int, user_id: int) -> Any | HTTPValidationError | None:
         return await _remove_project_member.asyncio(client=self._client, org_id=org_id, project_id=project_id, user_id=user_id)
 
-    async def update_member_role(self, org_id: int, user_id: int, *, body: MembershipUpdate) -> HTTPValidationError | MembershipResponse | None:
-        return await _update_member_role.asyncio(client=self._client, org_id=org_id, user_id=user_id, body=body)
+    async def update_member_role(self, org_id: int, user_id: int, *, body: MembershipUpdate, force: bool | Unset = False) -> HTTPValidationError | MembershipResponse | None:
+        return await _update_member_role.asyncio(client=self._client, org_id=org_id, user_id=user_id, body=body, force=force)
 
     async def update_organization(self, org_id: int, *, body: OrganizationUpdate) -> HTTPValidationError | OrganizationWithPlanResponse | None:
         return await _update_organization.asyncio(client=self._client, org_id=org_id, body=body)

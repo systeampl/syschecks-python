@@ -6,6 +6,7 @@ from typing import Any, Self, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.scheduled_report_create_period import ScheduledReportCreatePeriod
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="ScheduledReportCreate")
@@ -21,7 +22,7 @@ class ScheduledReportCreate:
         scope (str):
         scope_id (int):
         format_ (str | Unset):  Default: 'pdf'.
-        period (str | Unset):  Default: '7d'.
+        period (ScheduledReportCreatePeriod | Unset):  Default: ScheduledReportCreatePeriod.VALUE_1.
         scope_check_ids (list[int] | None | Unset):
         sections (list[str] | None | Unset):
         send_hour (int | Unset):  Default: 6.
@@ -34,7 +35,7 @@ class ScheduledReportCreate:
     scope: str
     scope_id: int
     format_: str | Unset = "pdf"
-    period: str | Unset = "7d"
+    period: ScheduledReportCreatePeriod | Unset = ScheduledReportCreatePeriod.VALUE_1
     scope_check_ids: list[int] | None | Unset = UNSET
     sections: list[str] | None | Unset = UNSET
     send_hour: int | Unset = 6
@@ -54,7 +55,9 @@ class ScheduledReportCreate:
 
         format_ = self.format_
 
-        period = self.period
+        period: str | Unset = UNSET
+        if not isinstance(self.period, Unset):
+            period = self.period.value
 
         scope_check_ids: list[int] | None | Unset
         if isinstance(self.scope_check_ids, Unset):
@@ -119,7 +122,12 @@ class ScheduledReportCreate:
 
         format_ = d.pop("format", UNSET)
 
-        period = d.pop("period", UNSET)
+        _period = d.pop("period", UNSET)
+        period: ScheduledReportCreatePeriod | Unset
+        if isinstance(_period, Unset):
+            period = UNSET
+        else:
+            period = ScheduledReportCreatePeriod(_period)
 
         def _parse_scope_check_ids(data: object) -> list[int] | None | Unset:
             if data is None:

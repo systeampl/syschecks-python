@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 from syschecks._sdk.models.cloud_provider_status_item import CloudProviderStatusItem
+from syschecks._sdk.models.cloud_status_history_response import CloudStatusHistoryResponse
 from syschecks._sdk.models.cloud_subscription_upsert import CloudSubscriptionUpsert
 from syschecks._sdk.models.custom_status_page_create import CustomStatusPageCreate
 from syschecks._sdk.models.custom_status_page_update import CustomStatusPageUpdate
 from syschecks._sdk.models.early_warnings_response import EarlyWarningsResponse
 from syschecks._sdk.models.http_validation_error import HTTPValidationError
+from syschecks._sdk.types import Unset
 from typing import Any
 from .._sdk.api.cloud_status import create_custom_status_page as _create_custom_status_page
 from .._sdk.api.cloud_status import delete_cloud_subscription as _delete_cloud_subscription
@@ -14,6 +16,7 @@ from .._sdk.api.cloud_status import delete_custom_status_page as _delete_custom_
 from .._sdk.api.cloud_status import get_check_cloud_context as _get_check_cloud_context
 from .._sdk.api.cloud_status import get_cloud_correlation as _get_cloud_correlation
 from .._sdk.api.cloud_status import get_cloud_status_detail as _get_cloud_status_detail
+from .._sdk.api.cloud_status import get_cloud_status_history as _get_cloud_status_history
 from .._sdk.api.cloud_status import get_early_warnings as _get_early_warnings
 from .._sdk.api.cloud_status import list_cloud_statuses as _list_cloud_statuses
 from .._sdk.api.cloud_status import list_cloud_subscriptions as _list_cloud_subscriptions
@@ -44,6 +47,9 @@ class CloudStatus:
 
     def get_cloud_status_detail(self, provider: str) -> Any | HTTPValidationError | None:
         return _get_cloud_status_detail.sync(client=self._client, provider=provider)
+
+    def get_cloud_status_history(self, provider: str, *, days: int | Unset = 30) -> CloudStatusHistoryResponse | HTTPValidationError | None:
+        return _get_cloud_status_history.sync(client=self._client, provider=provider, days=days)
 
     def get_early_warnings(self) -> EarlyWarningsResponse | None:
         return _get_early_warnings.sync(client=self._client)
@@ -88,6 +94,9 @@ class AsyncCloudStatus:
 
     async def get_cloud_status_detail(self, provider: str) -> Any | HTTPValidationError | None:
         return await _get_cloud_status_detail.asyncio(client=self._client, provider=provider)
+
+    async def get_cloud_status_history(self, provider: str, *, days: int | Unset = 30) -> CloudStatusHistoryResponse | HTTPValidationError | None:
+        return await _get_cloud_status_history.asyncio(client=self._client, provider=provider, days=days)
 
     async def get_early_warnings(self) -> EarlyWarningsResponse | None:
         return await _get_early_warnings.asyncio(client=self._client)

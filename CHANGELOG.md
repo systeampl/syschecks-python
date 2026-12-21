@@ -4,6 +4,43 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
 the public surface may change before `1.0`.
 
+## [Unreleased]
+
+### Added
+- **Run Now helpers** (`sc.checks`, sync and async):
+  - `run_check_now(check_id)` returns the queued run (`CheckRunNowResponse`), now with
+    `locations` (how many geo locations or private agents will run it; `None` for checks the
+    server runs itself).
+  - `get_check_run(check_id, run_id)` reads the run.
+  - `wait_for_check_run(check_id, run_id, *, timeout=240, poll_interval=3)` polls until
+    `succeeded`, `failed` or `timeout`; raises `CheckRunWaitTimeout` (a `TimeoutError` with the
+    last `run`) when the run is still pending after `timeout` seconds. `poll_interval` has a floor
+    of 3 s (`MIN_POLL_INTERVAL`; the status endpoint allows 30 requests a minute); a poll that gets
+    HTTP 429 waits `Retry-After` and keeps polling until the timeout.
+- `RateLimitedError` (subclass of `SyschecksError`, exported from `syschecks`): raised on HTTP 429
+  by these methods, with `retry_after` (seconds, from `Retry-After`) and the server's `detail`.
+  Covers the per-check cooldown, a pending run, and the per-user (5/min) and per-organization
+  (30/min) Run Now limits. Hand-written in `syschecks/_run_now.py` and wired in by
+  `scripts/gen_facade.py`, so regeneration keeps it.
+
+### Changed
+- Regenerated from the curated OpenAPI spec on `pawel-cygal/healtchecks` main
+  (`tools/openapi/syschecks-openapi.json`, after PR #599). Besides Run Now this brings:
+  - `cloud_status.get_cloud_status_history(provider, days=30)` with `CloudStatusHistoryResponse`,
+    `CloudStatusEvent`, `CloudStatusIncidentRef`.
+  - `organizations.remove_member` / `update_member_role`: optional `force` (superadmin only).
+  - `UserResponse.has_password_login`.
+  - `created_by_id` is optional/nullable on `PlaybookResponse`, `TeamResponse`,
+    `TeamDetailResponse`, `TeamWithCountsResponse`, `OncallScheduleResponse`,
+    `OncallScheduleOverrideResponse`.
+  - Report `period` is now an enum: `ReportGenerateRequestPeriod`, `ScheduledReportCreatePeriod`,
+    `ScheduledReportUpdatePeriodType0` (`24h`, `7d`, `30d`, `90d`). Pass the enum member (for
+    example `ReportGenerateRequestPeriod("7d")`); a plain string is no longer accepted there.
+
+### Fixed
+- `run_check_now` no longer returns `None` on HTTP 429 (the generated code does once the spec
+  documents the 429), and `get_check_run` keeps the `Retry-After` value on 429.
+
 ## [0.1.0a14] - 2026-12-15
 
 Regenerated from the curated OpenAPI spec of `pawel-cygal/healtchecks` PR #416 rebased on main

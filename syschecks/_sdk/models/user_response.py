@@ -33,6 +33,7 @@ class UserResponse:
         country (None | str | Unset):
         full_name (None | str | Unset):
         has_completed_onboarding (bool | Unset):  Default: False.
+        has_password_login (bool | Unset):  Default: True.
         is_mfa_enabled (bool | Unset):  Default: False.
         is_suspended (bool | Unset):  Default: False.
         is_verified (bool | Unset):  Default: False.
@@ -60,6 +61,7 @@ class UserResponse:
     country: None | str | Unset = UNSET
     full_name: None | str | Unset = UNSET
     has_completed_onboarding: bool | Unset = False
+    has_password_login: bool | Unset = True
     is_mfa_enabled: bool | Unset = False
     is_suspended: bool | Unset = False
     is_verified: bool | Unset = False
@@ -118,6 +120,8 @@ class UserResponse:
             full_name = self.full_name
 
         has_completed_onboarding = self.has_completed_onboarding
+
+        has_password_login = self.has_password_login
 
         is_mfa_enabled = self.is_mfa_enabled
 
@@ -202,6 +206,8 @@ class UserResponse:
             field_dict["full_name"] = full_name
         if has_completed_onboarding is not UNSET:
             field_dict["has_completed_onboarding"] = has_completed_onboarding
+        if has_password_login is not UNSET:
+            field_dict["has_password_login"] = has_password_login
         if is_mfa_enabled is not UNSET:
             field_dict["is_mfa_enabled"] = is_mfa_enabled
         if is_suspended is not UNSET:
@@ -296,6 +302,8 @@ class UserResponse:
         full_name = _parse_full_name(d.pop("full_name", UNSET))
 
         has_completed_onboarding = d.pop("has_completed_onboarding", UNSET)
+
+        has_password_login = d.pop("has_password_login", UNSET)
 
         is_mfa_enabled = d.pop("is_mfa_enabled", UNSET)
 
@@ -401,6 +409,7 @@ class UserResponse:
             country=country,
             full_name=full_name,
             has_completed_onboarding=has_completed_onboarding,
+            has_password_login=has_password_login,
             is_mfa_enabled=is_mfa_enabled,
             is_suspended=is_suspended,
             is_verified=is_verified,

@@ -155,6 +155,8 @@ def gen_group(tag: str) -> tuple[str, str]:
             if not (tag == "events" and op == "event_stream"):
                 SKIPPED.append(f"{tag}.{op} (SSE stream)")
             continue
+        if (tag, op) in RUN_NOW_OPS:
+            continue  # hand-written in syschecks/_run_now.py, injected below
         mod = importlib.import_module(f"syschecks._sdk.api.{tag}.{op}")
         # Prefer the typed `sync`; fall back to `sync_detailed` (Response[Any])
         # for endpoints whose backend route has no response_model yet. The
@@ -193,6 +195,18 @@ def gen_group(tag: str) -> tuple[str, str]:
             "        return _astream_events(self._client, timeout=timeout)\n"
         )
 
+    # Hand-written Run Now (a 429 must raise RateLimitedError with Retry-After;
+    # the generated code returns None or drops the header) plus the poll helper.
+    if tag == "checks":
+        stream_import += RUN_NOW_IMPORT
+        imports.add(("syschecks._sdk.models.check_run_now_response", "CheckRunNowResponse"))
+        imports.add(("syschecks._sdk.models.check_run_response", "CheckRunResponse"))
+        imports.add(("syschecks._sdk.models.http_validation_error", "HTTPValidationError"))
+        sync_methods.extend(_split_methods(RUN_NOW_SYNC))
+        async_methods.extend(_split_methods(RUN_NOW_ASYNC))
+        sync_methods.sort(key=_method_name)
+        async_methods.sort(key=_method_name)
+
     cls = pascal(tag)
     acls = f"Async{cls}"
     import_lines = "\n".join(
@@ -218,6 +232,47 @@ def gen_group(tag: str) -> tuple[str, str]:
         + "\n".join(async_methods)
     )
     return cls, acls, header + sync_body + "\n\n" + async_body
+
+
+RUN_NOW_OPS = {("checks", "run_check_now"), ("checks", "get_check_run")}
+RUN_NOW_IMPORT = (
+    "from .. import _run_now\n"
+    "from .._run_now import DEFAULT_POLL_INTERVAL, DEFAULT_WAIT_TIMEOUT\n"
+)
+RUN_NOW_SYNC = """\
+    def get_check_run(self, check_id: int, run_id: str) -> CheckRunResponse | HTTPValidationError | None:
+        \"\"\"Read a Run Now run. Raises RateLimitedError (retry_after) on 429.\"\"\"
+        return _run_now.get_check_run(self._client, check_id, run_id)
+
+    def run_check_now(self, check_id: int) -> CheckRunNowResponse | HTTPValidationError | None:
+        \"\"\"Queue an immediate run. Raises RateLimitedError (retry_after) on 429.\"\"\"
+        return _run_now.run_check_now(self._client, check_id)
+
+    def wait_for_check_run(self, check_id: int, run_id: str, *, timeout: float = DEFAULT_WAIT_TIMEOUT, poll_interval: float = DEFAULT_POLL_INTERVAL) -> CheckRunResponse:
+        \"\"\"Poll a run (every poll_interval s, at least 3) until terminal; CheckRunWaitTimeout after `timeout` s.\"\"\"
+        return _run_now.wait_for_check_run(self._client, check_id, run_id, timeout=timeout, poll_interval=poll_interval)
+"""
+RUN_NOW_ASYNC = """\
+    async def get_check_run(self, check_id: int, run_id: str) -> CheckRunResponse | HTTPValidationError | None:
+        \"\"\"Read a Run Now run. Raises RateLimitedError (retry_after) on 429.\"\"\"
+        return await _run_now.aget_check_run(self._client, check_id, run_id)
+
+    async def run_check_now(self, check_id: int) -> CheckRunNowResponse | HTTPValidationError | None:
+        \"\"\"Queue an immediate run. Raises RateLimitedError (retry_after) on 429.\"\"\"
+        return await _run_now.arun_check_now(self._client, check_id)
+
+    async def wait_for_check_run(self, check_id: int, run_id: str, *, timeout: float = DEFAULT_WAIT_TIMEOUT, poll_interval: float = DEFAULT_POLL_INTERVAL) -> CheckRunResponse:
+        \"\"\"Poll a run (every poll_interval s, at least 3) until terminal; CheckRunWaitTimeout after `timeout` s.\"\"\"
+        return await _run_now.await_for_check_run(self._client, check_id, run_id, timeout=timeout, poll_interval=poll_interval)
+"""
+
+
+def _split_methods(src: str) -> list:
+    return [m if m.endswith("\n") else m + "\n" for m in re.split(r"\n\n(?=    (?:async )?def )", src)]
+
+
+def _method_name(src: str) -> str:
+    return re.search(r"def (\w+)\(", src).group(1)
 
 
 SKIP_GROUPS = {"__pycache__", "default"}  # default = API root only, not a resource
@@ -327,6 +382,7 @@ from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as _version
 
 from ._sdk.errors import UnexpectedStatus as SyschecksError
+from ._run_now import CheckRunWaitTimeout, RateLimitedError
 from ._sdk.types import UNSET, Response, Unset
 from .client import AsyncSyschecksClient, SyschecksClient
 
@@ -339,6 +395,8 @@ __all__ = [
     "SyschecksClient",
     "AsyncSyschecksClient",
     "SyschecksError",
+    "RateLimitedError",
+    "CheckRunWaitTimeout",
     "Response",
     "UNSET",
     "Unset",
