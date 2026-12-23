@@ -1,10 +1,16 @@
 # Changelog
 
 All notable changes to this project are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/), and versions are alpha (`0.x`):
-the public surface may change before `1.0`.
+[Keep a Changelog](https://keepachangelog.com/), and versions are `0.x`:
+the public surface may still change before `1.0`.
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-23
+
+First release without a pre-release tag: `pip install syschecks` installs it without `--pre`.
+The code and the public API are the same as 0.1.0a15. The package classifier moves from Alpha to
+Beta.
 
 ## [0.1.0a15] - 2026-12-21
 
