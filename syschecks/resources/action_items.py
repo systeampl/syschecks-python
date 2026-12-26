@@ -3,9 +3,11 @@ from __future__ import annotations
 
 from syschecks._sdk.models.action_item_update import ActionItemUpdate
 from syschecks._sdk.models.http_validation_error import HTTPValidationError
+from syschecks._sdk.models.jira_ticket_create import JiraTicketCreate
 from syschecks._sdk.types import UNSET
 from syschecks._sdk.types import Unset
 from typing import Any
+from .._sdk.api.action_items import create_jira_ticket as _create_jira_ticket
 from .._sdk.api.action_items import get_action_items_summary as _get_action_items_summary
 from .._sdk.api.action_items import list_action_items as _list_action_items
 from .._sdk.api.action_items import update_action_item as _update_action_item
@@ -14,6 +16,9 @@ from .._sdk.api.action_items import update_action_item as _update_action_item
 class ActionItems:
     def __init__(self, client) -> None:
         self._client = client
+
+    def create_jira_ticket(self, org_id: int, item_id: int, *, body: JiraTicketCreate) -> Any | HTTPValidationError | None:
+        return _create_jira_ticket.sync(client=self._client, org_id=org_id, item_id=item_id, body=body)
 
     def get_action_items_summary(self, org_id: int) -> Any | HTTPValidationError | None:
         return _get_action_items_summary.sync(client=self._client, org_id=org_id)
@@ -28,6 +33,9 @@ class ActionItems:
 class AsyncActionItems:
     def __init__(self, client) -> None:
         self._client = client
+
+    async def create_jira_ticket(self, org_id: int, item_id: int, *, body: JiraTicketCreate) -> Any | HTTPValidationError | None:
+        return await _create_jira_ticket.asyncio(client=self._client, org_id=org_id, item_id=item_id, body=body)
 
     async def get_action_items_summary(self, org_id: int) -> Any | HTTPValidationError | None:
         return await _get_action_items_summary.asyncio(client=self._client, org_id=org_id)

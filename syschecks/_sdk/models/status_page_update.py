@@ -27,7 +27,8 @@ class StatusPageUpdate:
         name (None | str | Unset):
         organization_id (int | None | Unset):
         show_inbound_incidents (bool | None | Unset):
-        slug (None | str | Unset):
+        slug (None | str | Unset): Use 1-63 lowercase letters, digits and hyphens for the slug, for example my-services
+            (no capitals, spaces or underscores, no hyphen at the start or end, no double hyphens).
         support_label (None | str | Unset):
         support_url (None | str | Unset):
         theme (None | str | Unset):

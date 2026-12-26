@@ -17,6 +17,8 @@ class PostmortemUpdate:
     Attributes:
         action_items (list[Any] | None | Unset):
         impact (None | str | Unset):
+        lessons_learned (None | str | Unset):
+        resolution (None | str | Unset):
         root_cause (None | str | Unset):
         status (None | str | Unset):
         summary (None | str | Unset):
@@ -25,6 +27,8 @@ class PostmortemUpdate:
 
     action_items: list[Any] | None | Unset = UNSET
     impact: None | str | Unset = UNSET
+    lessons_learned: None | str | Unset = UNSET
+    resolution: None | str | Unset = UNSET
     root_cause: None | str | Unset = UNSET
     status: None | str | Unset = UNSET
     summary: None | str | Unset = UNSET
@@ -46,6 +50,18 @@ class PostmortemUpdate:
             impact = UNSET
         else:
             impact = self.impact
+
+        lessons_learned: None | str | Unset
+        if isinstance(self.lessons_learned, Unset):
+            lessons_learned = UNSET
+        else:
+            lessons_learned = self.lessons_learned
+
+        resolution: None | str | Unset
+        if isinstance(self.resolution, Unset):
+            resolution = UNSET
+        else:
+            resolution = self.resolution
 
         root_cause: None | str | Unset
         if isinstance(self.root_cause, Unset):
@@ -78,6 +94,10 @@ class PostmortemUpdate:
             field_dict["action_items"] = action_items
         if impact is not UNSET:
             field_dict["impact"] = impact
+        if lessons_learned is not UNSET:
+            field_dict["lessons_learned"] = lessons_learned
+        if resolution is not UNSET:
+            field_dict["resolution"] = resolution
         if root_cause is not UNSET:
             field_dict["root_cause"] = root_cause
         if status is not UNSET:
@@ -119,6 +139,24 @@ class PostmortemUpdate:
 
         impact = _parse_impact(d.pop("impact", UNSET))
 
+        def _parse_lessons_learned(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        lessons_learned = _parse_lessons_learned(d.pop("lessons_learned", UNSET))
+
+        def _parse_resolution(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        resolution = _parse_resolution(d.pop("resolution", UNSET))
+
         def _parse_root_cause(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -158,6 +196,8 @@ class PostmortemUpdate:
         postmortem_update = cls(
             action_items=action_items,
             impact=impact,
+            lessons_learned=lessons_learned,
+            resolution=resolution,
             root_cause=root_cause,
             status=status,
             summary=summary,

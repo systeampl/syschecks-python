@@ -4,6 +4,8 @@ from urllib.parse import quote
 
 import httpx
 
+from ...._files import json_or_bytes
+
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.body_upload_attachment_api_organizations_org_id_war_rooms_room_id_attachments_post import (
@@ -41,7 +43,7 @@ def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Any | HTTPValidationError | None:
     if response.status_code == 201:
-        response_201 = response.json()
+        response_201 = json_or_bytes(response)
         return response_201
 
     if response.status_code == 422:

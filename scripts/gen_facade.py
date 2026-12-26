@@ -14,6 +14,7 @@ For every endpoint we render a REAL typed signature (copied faithfully from the
 generated ``sync`` function, minus ``client``) so editors keep full autocomplete
 and type-checking -- no ``*args, **kwargs`` shortcut.
 """
+import enum
 import importlib
 import inspect
 import keyword
@@ -39,6 +40,13 @@ shutil.rmtree(PKG / "resources", ignore_errors=True)
 for _f in ("client.py", "models.py"):
     (PKG / _f).unlink(missing_ok=True)
 (PKG / "__init__.py").write_text("")
+
+# An untyped answer can be a file (CSV, PDF, Markdown): do not parse it as JSON. See _files.py.
+_UNTYPED = re.compile(r"(response_\d+) = response\.json\(\)\n(\s+return \1\n)")
+for _f in API.rglob("*.py"):
+    _src, _found = _UNTYPED.subn(r"\1 = json_or_bytes(response)\n\2", _f.read_text())
+    if _found:
+        _f.write_text(_src.replace("import httpx\n", "import httpx\n\nfrom ...._files import json_or_bytes\n", 1))
 
 from syschecks._sdk.types import Unset  # noqa: E402
 
@@ -101,6 +109,10 @@ def render_default(default, imports: set) -> str:
     if isinstance(default, Unset):
         imports.add(("syschecks._sdk.types", "UNSET"))
         return "UNSET"
+    if isinstance(default, enum.Enum):
+        cls = type(default)
+        imports.add((cls.__module__, cls.__name__))
+        return f"{cls.__name__}.{default.name}"
     if default is None or isinstance(default, (bool, int, float, str)):
         return repr(default)
     # Unknown sentinel/object -> safest is UNSET (never a real caller value).

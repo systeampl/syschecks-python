@@ -34,6 +34,7 @@ class PlaybookResponse:
         trigger_type (str):
         updated_at (str):
         created_by_id (int | None | Unset):
+        war_rooms_turned_on (bool | Unset):  Default: False.
     """
 
     created_at: str
@@ -49,6 +50,7 @@ class PlaybookResponse:
     trigger_type: str
     updated_at: str
     created_by_id: int | None | Unset = UNSET
+    war_rooms_turned_on: bool | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -92,6 +94,8 @@ class PlaybookResponse:
         else:
             created_by_id = self.created_by_id
 
+        war_rooms_turned_on = self.war_rooms_turned_on
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -112,6 +116,8 @@ class PlaybookResponse:
         )
         if created_by_id is not UNSET:
             field_dict["created_by_id"] = created_by_id
+        if war_rooms_turned_on is not UNSET:
+            field_dict["war_rooms_turned_on"] = war_rooms_turned_on
 
         return field_dict
 
@@ -182,6 +188,8 @@ class PlaybookResponse:
 
         created_by_id = _parse_created_by_id(d.pop("created_by_id", UNSET))
 
+        war_rooms_turned_on = d.pop("war_rooms_turned_on", UNSET)
+
         playbook_response = cls(
             created_at=created_at,
             description=description,
@@ -196,6 +204,7 @@ class PlaybookResponse:
             trigger_type=trigger_type,
             updated_at=updated_at,
             created_by_id=created_by_id,
+            war_rooms_turned_on=war_rooms_turned_on,
         )
 
         playbook_response.additional_properties = d
