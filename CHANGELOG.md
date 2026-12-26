@@ -6,6 +6,8 @@ the public surface may still change before `1.0`.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-26
+
 ### Added
 - Postmortems: review before publishing (`request_review`, `get_review`, `set_approval`,
   `add_comment`, `delete_comment`, `remove_reviewer`), publishing on a status page
