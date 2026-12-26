@@ -12,5 +12,5 @@ import httpx
 
 def json_or_bytes(response: httpx.Response) -> Any:
     """The parsed JSON body, or the raw ``bytes`` when the server sent a file."""
-    content_type = response.headers.get("content-type", "application/json")
-    return response.json() if "json" in content_type.lower() else response.content
+    media_type = response.headers.get("content-type", "application/json").split(";")[0]
+    return response.json() if "json" in media_type.lower() else response.content

@@ -38,7 +38,10 @@ def _file(content_type: str):
         lambda sc: sc.checks.export_check_incidents_csv(1),
     ],
 )
-@pytest.mark.parametrize("content_type", ["application/pdf", "text/csv; charset=utf-8", "text/markdown"])
+@pytest.mark.parametrize(
+    "content_type",
+    ["application/pdf", "text/csv; charset=utf-8", 'application/octet-stream; name="config.json"'],
+)
 def test_a_file_is_returned_as_bytes(call, content_type):
     assert call(SyschecksClient(**_options(_file(content_type)))) == PDF
 
