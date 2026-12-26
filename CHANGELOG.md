@@ -6,6 +6,22 @@ the public surface may still change before `1.0`.
 
 ## [Unreleased]
 
+### Added
+- Postmortems: review before publishing (`request_review`, `get_review`, `set_approval`,
+  `add_comment`, `delete_comment`, `remove_reviewer`), publishing on a status page
+  (`publish_on_status_page`, `list_publications`, `remove_from_status_page`), `customer_preview`,
+  and `export_postmortem(..., audience=ExportPostmortemAudience.CUSTOMER)`.
+- `action_items.create_jira_ticket` creates a Jira ticket from an action item.
+- `status_pages.get_private_postmortems` and `get_private_postmortem`.
+- `organizations.list_org_agent_registration_tokens` and `revoke_org_agent_registration_token`.
+- `checks.list_checks` and the check, cover request, project and service models have the fields the
+  server added since 0.1.0.
+
+### Fixed
+- File downloads return `bytes`. The postmortem export (PDF, Markdown), the report download, war
+  room attachments and the CSV exports (check logs, check incidents, audit log) raised
+  `JSONDecodeError`, because the answer was parsed as JSON.
+
 ## [0.1.0] - 2026-12-23
 
 First release without a pre-release tag: `pip install syschecks` installs it without `--pre`.

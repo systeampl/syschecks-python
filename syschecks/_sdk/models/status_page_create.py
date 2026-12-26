@@ -16,7 +16,8 @@ class StatusPageCreate:
     """
     Attributes:
         name (str):
-        slug (str):
+        slug (str): Use 1-63 lowercase letters, digits and hyphens for the slug, for example my-services (no capitals,
+            spaces or underscores, no hyphen at the start or end, no double hyphens).
         accent_color (None | str | Unset):
         check_ids (list[int] | Unset):
         custom_domain (None | str | Unset):

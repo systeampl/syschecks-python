@@ -95,6 +95,7 @@ class CheckResponse:
         content_match_selector (None | str | Unset):
         content_match_text (None | str | Unset):
         content_match_type (None | str | Unset):  Default: 'contains'.
+        content_unstable (bool | None | Unset):
         cron_expression (None | str | Unset):
         cron_timezone (None | str | Unset):  Default: 'UTC'.
         current_run_id (None | str | Unset):
@@ -222,6 +223,7 @@ class CheckResponse:
         schedule_type (ScheduleType | Unset):
         security_headers_grade (None | str | Unset):
         security_headers_score (int | None | Unset):
+        service_id (int | None | Unset):
         ssl_alert_channel_ids (None | str | Unset):
         ssl_alert_days (None | str | Unset):  Default: '30,14,3'.
         ssl_alert_enabled (bool | None | Unset):  Default: False.
@@ -286,6 +288,7 @@ class CheckResponse:
     content_match_selector: None | str | Unset = UNSET
     content_match_text: None | str | Unset = UNSET
     content_match_type: None | str | Unset = "contains"
+    content_unstable: bool | None | Unset = UNSET
     cron_expression: None | str | Unset = UNSET
     cron_timezone: None | str | Unset = "UTC"
     current_run_id: None | str | Unset = UNSET
@@ -413,6 +416,7 @@ class CheckResponse:
     schedule_type: ScheduleType | Unset = UNSET
     security_headers_grade: None | str | Unset = UNSET
     security_headers_score: int | None | Unset = UNSET
+    service_id: int | None | Unset = UNSET
     ssl_alert_channel_ids: None | str | Unset = UNSET
     ssl_alert_days: None | str | Unset = "30,14,3"
     ssl_alert_enabled: bool | None | Unset = False
@@ -708,6 +712,12 @@ class CheckResponse:
             content_match_type = UNSET
         else:
             content_match_type = self.content_match_type
+
+        content_unstable: bool | None | Unset
+        if isinstance(self.content_unstable, Unset):
+            content_unstable = UNSET
+        else:
+            content_unstable = self.content_unstable
 
         cron_expression: None | str | Unset
         if isinstance(self.cron_expression, Unset):
@@ -1477,6 +1487,12 @@ class CheckResponse:
         else:
             security_headers_score = self.security_headers_score
 
+        service_id: int | None | Unset
+        if isinstance(self.service_id, Unset):
+            service_id = UNSET
+        else:
+            service_id = self.service_id
+
         ssl_alert_channel_ids: None | str | Unset
         if isinstance(self.ssl_alert_channel_ids, Unset):
             ssl_alert_channel_ids = UNSET
@@ -1685,6 +1701,8 @@ class CheckResponse:
             field_dict["content_match_text"] = content_match_text
         if content_match_type is not UNSET:
             field_dict["content_match_type"] = content_match_type
+        if content_unstable is not UNSET:
+            field_dict["content_unstable"] = content_unstable
         if cron_expression is not UNSET:
             field_dict["cron_expression"] = cron_expression
         if cron_timezone is not UNSET:
@@ -1943,6 +1961,8 @@ class CheckResponse:
             field_dict["security_headers_grade"] = security_headers_grade
         if security_headers_score is not UNSET:
             field_dict["security_headers_score"] = security_headers_score
+        if service_id is not UNSET:
+            field_dict["service_id"] = service_id
         if ssl_alert_channel_ids is not UNSET:
             field_dict["ssl_alert_channel_ids"] = ssl_alert_channel_ids
         if ssl_alert_days is not UNSET:
@@ -2472,6 +2492,15 @@ class CheckResponse:
         content_match_type = _parse_content_match_type(
             d.pop("content_match_type", UNSET)
         )
+
+        def _parse_content_unstable(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        content_unstable = _parse_content_unstable(d.pop("content_unstable", UNSET))
 
         def _parse_cron_expression(data: object) -> None | str | Unset:
             if data is None:
@@ -3784,6 +3813,15 @@ class CheckResponse:
             d.pop("security_headers_score", UNSET)
         )
 
+        def _parse_service_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        service_id = _parse_service_id(d.pop("service_id", UNSET))
+
         def _parse_ssl_alert_channel_ids(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -4030,6 +4068,7 @@ class CheckResponse:
             content_match_selector=content_match_selector,
             content_match_text=content_match_text,
             content_match_type=content_match_type,
+            content_unstable=content_unstable,
             cron_expression=cron_expression,
             cron_timezone=cron_timezone,
             current_run_id=current_run_id,
@@ -4157,6 +4196,7 @@ class CheckResponse:
             schedule_type=schedule_type,
             security_headers_grade=security_headers_grade,
             security_headers_score=security_headers_score,
+            service_id=service_id,
             ssl_alert_channel_ids=ssl_alert_channel_ids,
             ssl_alert_days=ssl_alert_days,
             ssl_alert_enabled=ssl_alert_enabled,

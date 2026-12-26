@@ -4,6 +4,8 @@ from urllib.parse import quote
 
 import httpx
 
+from ...._files import json_or_bytes
+
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.cover_request_create import CoverRequestCreate
@@ -39,7 +41,7 @@ def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Any | HTTPValidationError | None:
     if response.status_code == 200:
-        response_200 = response.json()
+        response_200 = json_or_bytes(response)
         return response_200
 
     if response.status_code == 422:
@@ -76,7 +78,11 @@ def sync_detailed(
     Args:
         org_id (int):
         schedule_id (int):
-        body (CoverRequestCreate):
+        body (CoverRequestCreate): A planned request names its window. An urgent one ("I'm
+            unavailable") does not: it covers
+            the caller's current shift from now until it ends (at most 24 hours), and the times are
+            ignored. `target_user_ids` asks only those people (empty: everyone who could cover);
+            `emergency` (urgent only) tells the team leads or admins at once.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -111,7 +117,11 @@ def sync(
     Args:
         org_id (int):
         schedule_id (int):
-        body (CoverRequestCreate):
+        body (CoverRequestCreate): A planned request names its window. An urgent one ("I'm
+            unavailable") does not: it covers
+            the caller's current shift from now until it ends (at most 24 hours), and the times are
+            ignored. `target_user_ids` asks only those people (empty: everyone who could cover);
+            `emergency` (urgent only) tells the team leads or admins at once.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -141,7 +151,11 @@ async def asyncio_detailed(
     Args:
         org_id (int):
         schedule_id (int):
-        body (CoverRequestCreate):
+        body (CoverRequestCreate): A planned request names its window. An urgent one ("I'm
+            unavailable") does not: it covers
+            the caller's current shift from now until it ends (at most 24 hours), and the times are
+            ignored. `target_user_ids` asks only those people (empty: everyone who could cover);
+            `emergency` (urgent only) tells the team leads or admins at once.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -174,7 +188,11 @@ async def asyncio(
     Args:
         org_id (int):
         schedule_id (int):
-        body (CoverRequestCreate):
+        body (CoverRequestCreate): A planned request names its window. An urgent one ("I'm
+            unavailable") does not: it covers
+            the caller's current shift from now until it ends (at most 24 hours), and the times are
+            ignored. `target_user_ids` asks only those people (empty: everyone who could cover);
+            `emergency` (urgent only) tells the team leads or admins at once.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

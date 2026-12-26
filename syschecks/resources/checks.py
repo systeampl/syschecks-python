@@ -198,8 +198,8 @@ class Checks:
     def get_status_grid(self, *, check_ids: str | Unset = '', range_: str | Unset = '7d') -> Any | HTTPValidationError | None:
         return _get_status_grid.sync(client=self._client, check_ids=check_ids, range_=range_)
 
-    def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> HTTPValidationError | list[CheckResponse] | None:
-        return _list_checks.sync(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, limit=limit, offset=offset)
+    def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, project_id: int | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> HTTPValidationError | list[CheckResponse] | None:
+        return _list_checks.sync(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, project_id=project_id, limit=limit, offset=offset)
 
     def refresh_check_slo(self, check_id: int, slo_id: int) -> HTTPValidationError | SLOStatusResponse | None:
         return _refresh_check_slo.sync(client=self._client, check_id=check_id, slo_id=slo_id)
@@ -368,8 +368,8 @@ class AsyncChecks:
     async def get_status_grid(self, *, check_ids: str | Unset = '', range_: str | Unset = '7d') -> Any | HTTPValidationError | None:
         return await _get_status_grid.asyncio(client=self._client, check_ids=check_ids, range_=range_)
 
-    async def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> HTTPValidationError | list[CheckResponse] | None:
-        return await _list_checks.asyncio(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, limit=limit, offset=offset)
+    async def list_checks(self, *, status: bool | Unset | None = UNSET, sort_by: str | Unset | None = 'created_at', order: str | Unset | None = 'asc', user_id: int | Unset | None = UNSET, org_id: int | Unset | None = UNSET, org_ids: str | Unset | None = UNSET, project_id: int | Unset | None = UNSET, limit: int | Unset = 100, offset: int | Unset = 0) -> HTTPValidationError | list[CheckResponse] | None:
+        return await _list_checks.asyncio(client=self._client, status=status, sort_by=sort_by, order=order, user_id=user_id, org_id=org_id, org_ids=org_ids, project_id=project_id, limit=limit, offset=offset)
 
     async def refresh_check_slo(self, check_id: int, slo_id: int) -> HTTPValidationError | SLOStatusResponse | None:
         return await _refresh_check_slo.asyncio(client=self._client, check_id=check_id, slo_id=slo_id)

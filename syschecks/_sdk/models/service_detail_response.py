@@ -9,6 +9,7 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.service_check_ref import ServiceCheckRef
     from ..models.service_dependency_ref import ServiceDependencyRef
     from ..models.service_detail_response_metadata_json_type_0 import (
         ServiceDetailResponseMetadataJsonType0,
@@ -32,6 +33,7 @@ class ServiceDetailResponse:
         organization_id (int):
         slug (str):
         tier (str):
+        checks (list[ServiceCheckRef] | Unset):
         created_at (None | str | Unset):
         dependencies (list[ServiceDependencyRef] | Unset):
         dependents (list[ServiceDependencyRef] | Unset):
@@ -55,6 +57,7 @@ class ServiceDetailResponse:
     organization_id: int
     slug: str
     tier: str
+    checks: list[ServiceCheckRef] | Unset = UNSET
     created_at: None | str | Unset = UNSET
     dependencies: list[ServiceDependencyRef] | Unset = UNSET
     dependents: list[ServiceDependencyRef] | Unset = UNSET
@@ -89,6 +92,13 @@ class ServiceDetailResponse:
         slug = self.slug
 
         tier = self.tier
+
+        checks: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.checks, Unset):
+            checks = []
+            for checks_item_data in self.checks:
+                checks_item = checks_item_data.to_dict()
+                checks.append(checks_item)
 
         created_at: None | str | Unset
         if isinstance(self.created_at, Unset):
@@ -192,6 +202,8 @@ class ServiceDetailResponse:
                 "tier": tier,
             }
         )
+        if checks is not UNSET:
+            field_dict["checks"] = checks
         if created_at is not UNSET:
             field_dict["created_at"] = created_at
         if dependencies is not UNSET:
@@ -225,6 +237,7 @@ class ServiceDetailResponse:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.service_check_ref import ServiceCheckRef
         from ..models.service_dependency_ref import ServiceDependencyRef
         from ..models.service_detail_response_metadata_json_type_0 import (
             ServiceDetailResponseMetadataJsonType0,
@@ -247,6 +260,15 @@ class ServiceDetailResponse:
         slug = d.pop("slug")
 
         tier = d.pop("tier")
+
+        _checks = d.pop("checks", UNSET)
+        checks: list[ServiceCheckRef] | Unset = UNSET
+        if _checks is not UNSET:
+            checks = []
+            for checks_item_data in _checks:
+                checks_item = ServiceCheckRef.from_dict(checks_item_data)
+
+                checks.append(checks_item)
 
         def _parse_created_at(data: object) -> None | str | Unset:
             if data is None:
@@ -402,6 +424,7 @@ class ServiceDetailResponse:
             organization_id=organization_id,
             slug=slug,
             tier=tier,
+            checks=checks,
             created_at=created_at,
             dependencies=dependencies,
             dependents=dependents,

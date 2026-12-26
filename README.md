@@ -114,6 +114,17 @@ Nothing under `syschecks/` is hand-edited. Regenerate after a spec change:
 ./scripts/generate.sh path/to/spec.json
 ```
 
+### File downloads
+
+Exports and attachments return `bytes`:
+
+```python
+from pathlib import Path
+
+pdf = sc.postmortems.export_postmortem(org_id, postmortem_id, format_="pdf")
+Path("postmortem.pdf").write_bytes(pdf)
+```
+
 ### Streaming events
 
 The `/api/events` SSE stream is exposed as an iterator — sync and async:

@@ -40,6 +40,8 @@ from .._sdk.api.status_pages import edit_status_page_incident as _edit_status_pa
 from .._sdk.api.status_pages import get_domain_status as _get_domain_status
 from .._sdk.api.status_pages import get_private_daily_status as _get_private_daily_status
 from .._sdk.api.status_pages import get_private_incidents as _get_private_incidents
+from .._sdk.api.status_pages import get_private_postmortem as _get_private_postmortem
+from .._sdk.api.status_pages import get_private_postmortems as _get_private_postmortems
 from .._sdk.api.status_pages import get_private_status_page as _get_private_status_page
 from .._sdk.api.status_pages import get_private_uptime as _get_private_uptime
 from .._sdk.api.status_pages import get_status_page as _get_status_page
@@ -118,6 +120,12 @@ class StatusPages:
 
     def get_private_incidents(self, slug: str, *, days: int | Unset = 30, day: str | Unset | None = UNSET) -> Any | HTTPValidationError | None:
         return _get_private_incidents.sync(client=self._client, slug=slug, days=days, day=day)
+
+    def get_private_postmortem(self, slug: str, publication_id: int) -> Any | HTTPValidationError | None:
+        return _get_private_postmortem.sync(client=self._client, slug=slug, publication_id=publication_id)
+
+    def get_private_postmortems(self, slug: str) -> Any | HTTPValidationError | None:
+        return _get_private_postmortems.sync(client=self._client, slug=slug)
 
     def get_private_status_page(self, slug: str) -> Any | HTTPValidationError | None:
         return _get_private_status_page.sync(client=self._client, slug=slug)
@@ -228,6 +236,12 @@ class AsyncStatusPages:
 
     async def get_private_incidents(self, slug: str, *, days: int | Unset = 30, day: str | Unset | None = UNSET) -> Any | HTTPValidationError | None:
         return await _get_private_incidents.asyncio(client=self._client, slug=slug, days=days, day=day)
+
+    async def get_private_postmortem(self, slug: str, publication_id: int) -> Any | HTTPValidationError | None:
+        return await _get_private_postmortem.asyncio(client=self._client, slug=slug, publication_id=publication_id)
+
+    async def get_private_postmortems(self, slug: str) -> Any | HTTPValidationError | None:
+        return await _get_private_postmortems.asyncio(client=self._client, slug=slug)
 
     async def get_private_status_page(self, slug: str) -> Any | HTTPValidationError | None:
         return await _get_private_status_page.asyncio(client=self._client, slug=slug)

@@ -3,6 +3,8 @@ from typing import Any
 
 import httpx
 
+from ...._files import json_or_bytes
+
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.http_validation_error import HTTPValidationError
@@ -95,7 +97,7 @@ def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Any | HTTPValidationError | None:
     if response.status_code == 200:
-        response_200 = response.json()
+        response_200 = json_or_bytes(response)
         return response_200
 
     if response.status_code == 422:

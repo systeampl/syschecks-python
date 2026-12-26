@@ -145,6 +145,7 @@ class CheckUpdate:
         response_assertions (list[Any] | None | Unset):
         runbook_url (None | str | Unset):
         schedule_type (None | ScheduleType | Unset):
+        service_id (int | None | Unset):
         ssl_verify (bool | None | Unset):
         timeout (int | None | Unset):
         traceroute_on_timeout (bool | None | Unset):
@@ -259,6 +260,7 @@ class CheckUpdate:
     response_assertions: list[Any] | None | Unset = UNSET
     runbook_url: None | str | Unset = UNSET
     schedule_type: None | ScheduleType | Unset = UNSET
+    service_id: int | None | Unset = UNSET
     ssl_verify: bool | None | Unset = UNSET
     timeout: int | None | Unset = UNSET
     traceroute_on_timeout: bool | None | Unset = UNSET
@@ -970,6 +972,12 @@ class CheckUpdate:
         else:
             schedule_type = self.schedule_type
 
+        service_id: int | None | Unset
+        if isinstance(self.service_id, Unset):
+            service_id = UNSET
+        else:
+            service_id = self.service_id
+
         ssl_verify: bool | None | Unset
         if isinstance(self.ssl_verify, Unset):
             ssl_verify = UNSET
@@ -1221,6 +1229,8 @@ class CheckUpdate:
             field_dict["runbook_url"] = runbook_url
         if schedule_type is not UNSET:
             field_dict["schedule_type"] = schedule_type
+        if service_id is not UNSET:
+            field_dict["service_id"] = service_id
         if ssl_verify is not UNSET:
             field_dict["ssl_verify"] = ssl_verify
         if timeout is not UNSET:
@@ -2477,6 +2487,15 @@ class CheckUpdate:
 
         schedule_type = _parse_schedule_type(d.pop("schedule_type", UNSET))
 
+        def _parse_service_id(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        service_id = _parse_service_id(d.pop("service_id", UNSET))
+
         def _parse_ssl_verify(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -2632,6 +2651,7 @@ class CheckUpdate:
             response_assertions=response_assertions,
             runbook_url=runbook_url,
             schedule_type=schedule_type,
+            service_id=service_id,
             ssl_verify=ssl_verify,
             timeout=timeout,
             traceroute_on_timeout=traceroute_on_timeout,

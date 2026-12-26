@@ -18,6 +18,7 @@ def _get_kwargs(
     user_id: int | None | Unset = UNSET,
     org_id: int | None | Unset = UNSET,
     org_ids: None | str | Unset = UNSET,
+    project_id: int | None | Unset = UNSET,
     limit: int | Unset = 100,
     offset: int | Unset = 0,
 ) -> dict[str, Any]:
@@ -65,6 +66,13 @@ def _get_kwargs(
     else:
         json_org_ids = org_ids
     params["org_ids"] = json_org_ids
+
+    json_project_id: int | None | Unset
+    if isinstance(project_id, Unset):
+        json_project_id = UNSET
+    else:
+        json_project_id = project_id
+    params["project_id"] = json_project_id
 
     params["limit"] = limit
 
@@ -125,6 +133,7 @@ def sync_detailed(
     user_id: int | None | Unset = UNSET,
     org_id: int | None | Unset = UNSET,
     org_ids: None | str | Unset = UNSET,
+    project_id: int | None | Unset = UNSET,
     limit: int | Unset = 100,
     offset: int | Unset = 0,
 ) -> Response[HTTPValidationError | list[CheckResponse]]:
@@ -140,6 +149,7 @@ def sync_detailed(
         user_id (int | None | Unset):
         org_id (int | None | Unset):
         org_ids (None | str | Unset):
+        project_id (int | None | Unset):
         limit (int | Unset):  Default: 100.
         offset (int | Unset):  Default: 0.
 
@@ -158,6 +168,7 @@ def sync_detailed(
         user_id=user_id,
         org_id=org_id,
         org_ids=org_ids,
+        project_id=project_id,
         limit=limit,
         offset=offset,
     )
@@ -178,6 +189,7 @@ def sync(
     user_id: int | None | Unset = UNSET,
     org_id: int | None | Unset = UNSET,
     org_ids: None | str | Unset = UNSET,
+    project_id: int | None | Unset = UNSET,
     limit: int | Unset = 100,
     offset: int | Unset = 0,
 ) -> HTTPValidationError | list[CheckResponse] | None:
@@ -193,6 +205,7 @@ def sync(
         user_id (int | None | Unset):
         org_id (int | None | Unset):
         org_ids (None | str | Unset):
+        project_id (int | None | Unset):
         limit (int | Unset):  Default: 100.
         offset (int | Unset):  Default: 0.
 
@@ -212,6 +225,7 @@ def sync(
         user_id=user_id,
         org_id=org_id,
         org_ids=org_ids,
+        project_id=project_id,
         limit=limit,
         offset=offset,
     ).parsed
@@ -226,6 +240,7 @@ async def asyncio_detailed(
     user_id: int | None | Unset = UNSET,
     org_id: int | None | Unset = UNSET,
     org_ids: None | str | Unset = UNSET,
+    project_id: int | None | Unset = UNSET,
     limit: int | Unset = 100,
     offset: int | Unset = 0,
 ) -> Response[HTTPValidationError | list[CheckResponse]]:
@@ -241,6 +256,7 @@ async def asyncio_detailed(
         user_id (int | None | Unset):
         org_id (int | None | Unset):
         org_ids (None | str | Unset):
+        project_id (int | None | Unset):
         limit (int | Unset):  Default: 100.
         offset (int | Unset):  Default: 0.
 
@@ -259,6 +275,7 @@ async def asyncio_detailed(
         user_id=user_id,
         org_id=org_id,
         org_ids=org_ids,
+        project_id=project_id,
         limit=limit,
         offset=offset,
     )
@@ -277,6 +294,7 @@ async def asyncio(
     user_id: int | None | Unset = UNSET,
     org_id: int | None | Unset = UNSET,
     org_ids: None | str | Unset = UNSET,
+    project_id: int | None | Unset = UNSET,
     limit: int | Unset = 100,
     offset: int | Unset = 0,
 ) -> HTTPValidationError | list[CheckResponse] | None:
@@ -292,6 +310,7 @@ async def asyncio(
         user_id (int | None | Unset):
         org_id (int | None | Unset):
         org_ids (None | str | Unset):
+        project_id (int | None | Unset):
         limit (int | Unset):  Default: 100.
         offset (int | Unset):  Default: 0.
 
@@ -312,6 +331,7 @@ async def asyncio(
             user_id=user_id,
             org_id=org_id,
             org_ids=org_ids,
+            project_id=project_id,
             limit=limit,
             offset=offset,
         )
